@@ -47,7 +47,7 @@ const dong=h=>h.split(/\n|<br>/).filter(x=>x.trim());
 /* đoạn văn có chỗ trống: chỗ của câu này là mark.ok, chỗ khác là .gp; câu văn chứa nó nằm trong .tam để làm rõ */
 /* loạt câu rời có nhiều chỗ trống (psg.cau): slide chỉ hiện câu đang chữa, chữ to như câu thường; chỗ trống khác của câu đó mang số */
 function doan(e,x,cau){const o=n=>{const y=IT[e.id+'-'+n];return y===x?`<mark class="ok" data-n="${n}">${fmt(DA(y))}</mark>`:`<span class="gp" data-n="${n}">${fmt(DA(y))}</span>`},doi=h=>h.replace(/\{(\d+)\}/g,(m,n)=>o(n)),H=e.type==='cloze'?'':D.psg[e.id].html;if(e.au&&!e.cd)return doi(H);
- let P=e.type==='cloze'?[esc(e.text).replace(/\[\[(.*?)\]\]/g,'<u class="san">$1</u>')]:[...H.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map(m=>m[1]);if(!P.length)P=[H];
+ let P=e.type==='cloze'?esc(e.text).replace(/\[\[(.*?)\]\]/g,'<u class="san">$1</u>').split('\n\n'):[...H.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map(m=>m[1]);if(!P.length)P=[H];
  if(cau)return doi(P.find(p=>p.includes('{'+x.n+'}'))||'');
  return P.map(p=>`<p>${p.includes('{'+x.n+'}')?p.split(/(?<=[.!?][”"’')]?)\s+/).map(c=>c.includes('{'+x.n+'}')?`<span class="tam">${doi(c)}</span>`:doi(c)).join(' '):doi(p)}</p>`).join('')}
 const LOA_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>',boPas=h=>h.replace(/^<div class="passage">|<\/div>\s*$/g,'');
