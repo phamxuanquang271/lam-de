@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><script id="vchk">(function(){var V='20261226165129';window.__BUILD=V;
+<html lang="vi"><head><script id="vchk">(function(){var V='20261226183409';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -156,7 +156,7 @@ h1,h2,h3{font-family:var(--u);color:var(--pine);line-height:1.15;margin:0;text-w
 .o{position:relative;display:flex;gap:12px;align-items:baseline;padding:10px 14px;background:#fff;border:1px solid #bdb3a2;border-radius:10px;cursor:pointer;line-height:1.4}
 .o input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 
-.o b{font-weight:600;flex:none;width:1em}.o span b{font-weight:700}.o.ok span b,.o.no span b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}.o b.nh{width:1.7em}.o span{flex:1;min-width:0;overflow-wrap:break-word}
+.o b{font-weight:600;flex:none;width:1em}.o span b{font-weight:700}.o.ok span b,.o.no span b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}.o.tu{flex-wrap:wrap;row-gap:0;align-content:flex-start}.o .pa{flex:0 0 100%;padding-left:calc(1em + 12px);font-size:.9em;line-height:1.5}.o .pa .ipa,.o .pa em{flex:none;font-style:normal;font-weight:400!important;color:var(--mut)!important;text-decoration:none!important}.o .pa .ipa b{color:var(--pine)!important;font-weight:700;text-decoration:none!important}.o .pa em{color:var(--ink)!important}.o .pa .ipa{margin-right:.35em}.o b.nh{width:1.7em}.o span{flex:1;min-width:0;overflow-wrap:break-word}
 .o:hover{border-color:var(--pine)}.o:has(:focus-visible){outline:3px solid #e39a12;outline-offset:2px}
 .done .o{cursor:default}.done .o:hover{border-color:#bdb3a2}
 .o.ok,.done .o.ok:hover{background:var(--okb);border-color:var(--ok)}.o.ok b,.o.ok span{color:var(--ok)}.o.ok span{font-weight:600}
@@ -345,7 +345,7 @@ textarea{width:100%;border:1.5px solid var(--edge);background:#fff;border-radius
 <nav class="pop" id="menu" hidden><button data-go="home">Trang đầu</button><button data-go="res">Kết quả</button><button data-am></button></nav>
 <div class="pop" id="map" role="dialog" aria-label="Tất cả câu" hidden></div><div id="toast" role="status" hidden></div>
 <script>window.__FB={"apiKey":"AIzaSyDHsz_8Qt47_v88vM6rB9b02da2q3Ymw1g","authDomain":"ielts-selfstudy.firebaseapp.com","databaseURL":"https://ielts-selfstudy-default-rtdb.firebaseio.com","projectId":"ielts-selfstudy","storageBucket":"ielts-selfstudy.firebasestorage.app","messagingSenderId":"43736525563","appId":"1:43736525563:web:087e59b0e3f2af8e6e5e5e"};
-window.__LOPJS="lop.js?v=1144bd59";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&]teach=/.test(location.search))window.__hww=1;
+window.__LOPJS="lop.js?v=fcbe0979";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&]teach=/.test(location.search))window.__hww=1;
 window.__GOC="https://phamxuanquang271.github.io/homework/";window.__GOCD="https://phamxuanquang271.github.io/homework/";
 /* Chặn dán / kéo thả chữ vào ô nhập câu trả lời (tránh chép từ nguồn bên ngoài).
    Nội dung bài vẫn bôi đen, sao chép, chuột phải bình thường. Ô tìm kiếm (type=search) vẫn dán được.
@@ -1079,11 +1079,14 @@ return {cham,hoi,soat,lac}})();
 <script>/* PHẦN CHUNG của trang làm đề (trang.html) và màn dạy đề (day.js): đọc đề, chấm một câu, cách hiện chữ. Hai bên cùng gọi một chỗ nên máy thầy/cô và máy em luôn chấm giống nhau.
    __CHUNG(D)       đề D (gop.js) → mục lục các bài, các câu. Chỉ gọi một lần cho mỗi đề, vì hàm này ghi thêm vào D (x.k = '<bài>-<câu>', x.e = bài chứa câu, x.ld = phần đầu câu đề cho sẵn)
    __CHUNG(D).voi(S) các hàm chấm gắn với bài làm S của một em (a câu trả lời, g kết quả) */
+/* một từ của câu phát âm khi vào sổ từ: {w, f: dạng trong câu, m: nghĩa}. Dùng chung cho nút của thầy/cô (day.js) và của em (hoc.js) */
+window.__TUCUA=(x,i)=>{const t=x.tu[i],w=String(x.o[i]).replace(/<[^>]+>/g,'').trim(),g=t[7];return {w:g?g[0]:w,...(g?{f:w}:{}),m:{pos:t[4]||'',ipa:g?g[1]:t[0]+t[1]+t[2],vi:g?g[2]:t[3],en:'',ex:t[5]||'',exVi:t[6]||''}}};
 window.__CHUNG=D=>{
 const L='ABCDEFGHIJ';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),fmt=s=>esc(s).replace(/&lt;(\/?)(u|b|i)&gt;/g,'<$1$2>');
 const BL='<span class="bl" role="img" aria-label="chỗ trống"></span>',stem=s=>fmt(s).replace(/_{3,}/g,BL);  // gạch chỗ trống liền nét
-const ipa=s=>s.replace(/\/(?:[^\/<>]*[ɐ-ʯˈˌː][^\/<>]*|[a-z]{1,2})\//g,'<span class="ipa">$&</span>');  // cả cụm phiên âm một font
+const ipa=s=>s.replace(/\/(?:[^\/<>]*[ɐ-ʯˈˌːæðθŋ][^\/<>]*|[a-z]{1,2})\//g,'<span class="ipa">$&</span>');  // cả cụm phiên âm một font
+const paIpa=t=>`<span class="ipa">${esc(t[0])}<b>${esc(t[1])}</b>${esc(t[2])}</span>`;  // phiên âm của một từ ở câu phát âm, âm của chỗ in đậm được làm nổi (x.tu)
 const EX=[],IT={},ORD=[],LU=[],ty=x=>x.ty||x.e.type;   // LU: các bài viết
 D.secs.forEach(s=>s.ex.forEach(e=>{e.sec=s;EX.push(e);const i=e.inst.indexOf('<div class="passage">');if(i>=0){e.pas=e.inst.slice(i);e.inst=e.inst.slice(0,i)}
  e.items=e.items||[];e.lg=e.type==='nghe'||e.type==='gap'&&e.items.some(x=>x.a[0][0].includes(' '));if(e.type==='write')LU.push(e);  // bài điền cụm từ: ô rộng cho cả bài
@@ -1125,17 +1128,17 @@ const voi=S=>{
   const c=' '+norm(x.cau.join(''))+' ',T=x.sua[0][1].map(r=>norm(x.cau[0]+r+x.cau[2]));for(let i=c.indexOf(' '+a+' ');i>=0;i=c.indexOf(' '+a+' ',i+1))if(T.includes((c.slice(0,i)+' '+b+' '+c.slice(i+a.length+2)).replace(/\s+/g,' ').trim()))return true;return false};
  const check=(x,v)=>x.o?dd(x,v):ty(x)==='loi'?dungLoi(x,v):ty(x)==='nghe'?dungNghe(x,v):ty(x)==='rewrite'?[v,full(x,v)].some(t=>x.a.some(a=>rut(a)===rut(t))):x.a[0].some(a=>rut(a)===rut(v));   // viết tiếp: em gõ phần sau hay gõ lại cả câu đều nhận
  return {S,graded,right,coTL,loiO,giau,canon,check}};
-return {L,esc,fmt,BL,stem,ipa,EX,IT,ORD,LU,ty,norm,rut,dd,tach,iLoi,full,en,an,ngan,nhan,kem,giaiTM,voi}};
+return {L,esc,fmt,BL,stem,ipa,paIpa,EX,IT,ORD,LU,ty,norm,rut,dd,tach,iLoi,full,en,an,ngan,nhan,kem,giaiTM,voi}};
 
 /* HỌC CÙNG THẦY/CÔ trên trang làm đề (máy của em). Vai trò như kit/live.js ở các trang bài.
    hw_board/c_<MÃ>.live = {on, u, p, n, sid}: thầy/cô đang dạy đúng đề này (u = U) thì nạp lop.js (ink, mirror, congcu, kho) và màn hình em đi theo slide. Đang dạy đề khác thì hiện thanh mời sang đề đó.
    Giao làm trên lớp (kit/mirror.js gọi __LIV.task): {n, t, ks:[câu], bv:[bài viết], end, lock}. Em làm ngay trên trang này, chỉ thấy phần được giao, máy KHÔNG báo đúng sai; thầy/cô bấm "Chữa bài" thì mới chấm.
    Có mặt: live_progress/<uid>.data = {s:'on'|'blur'|'off'|'end', since, at, n, sum, log, sid, u, tk}, cùng khuôn với kit/live.js. */
-window.__HOC=({F,db,uid,cls,U,LU})=>{
+window.__HOC=({F,db,uid,cls,U,LU,DE})=>{
 const D_=(c,i)=>F.doc(db,c,i),mk=(id,c,h)=>{const e=document.createElement('div');e.id=id;e.className=c||'';e.innerHTML=h||'';return e};
 let CD=null,nap=null,B=null,gone=false,TT=null,TB=null,NOW=()=>Date.now(),dau=true;
 /* bốn tệp dạy học nặng hơn cả trang này: chỉ tải khi thật sự có buổi dạy */
-const mo=()=>nap||(nap=new Promise((ok,hong)=>{const s=document.createElement('script');s.src=window.__LOPJS;s.onerror=()=>{nap=null;s.remove();hong()};s.onload=()=>{const cu=window.__HWLESSON;window.__HWLESSON=U;window.FB=window.FB||{user:{uid}};try{window.__LOP_KIT()}finally{window.__HWLESSON=cu}ok()};document.head.append(s)}));
+const mo=()=>nap||(nap=new Promise((ok,hong)=>{const s=document.createElement('script');s.src=window.__LOPJS;s.onerror=()=>{nap=null;s.remove();hong()};s.onload=()=>{const cu=window.__HWLESSON;window.__HWLESSON=U;window.FB=window.FB||{user:{uid}};try{tuEm();window.__LOP_KIT()}finally{window.__HWLESSON=cu}ok()};document.head.append(s)}));
 /* ---------- có mặt ở trang ---------- */
 const BK='lvb:'+U+uid,where=()=>document.visibilityState==='hidden'?'off':document.hasFocus()?'on':'blur';
 function beat(s,force){if(!B||gone)return;const n=Date.now();s=s||where();if(s!==B.s){if(B.s==='off'){const d=n-B.since;B.sum+=d;B.log=[...B.log,[B.since,d]].slice(-20)}if(s==='off')B.n++;B.s=s;B.since=n}else if(!force)return;
@@ -1151,9 +1154,31 @@ window.__LIV={au(){},task(t,now){if(now)NOW=now;if(t&&TT&&TT.n===t.n){TT.end=t.e
   TT=t||null;if(!t)return;TB=mk('lopT','','<span></span><time role="timer" aria-live="off" hidden></time><button type="button" class="b">Em làm xong</button>');TB.setAttribute('role','status');TB.lastChild.before(nut);TB.lastChild.onclick=xong;document.body.prepend(TB);if(B&&B.tk===t.n){TB.classList.add('roi');TB.lastChild.textContent='Đã báo thầy/cô'}LU.lam.vao(t.ks||[],t.bv||[],t.n);gio()}};
 /* câu nghe: thầy/cô bấm "Nghe" trên slide thì máy em cũng phát đúng từ đó */
 let ng=0;window.__NGS={au(v){if(!v||!v.w||v.n===ng||NOW()-v.n>15e3)return;ng=v.n;LU.phat(v.w)},dt(){},host(){},end(){},room:()=>0};
+/* ---------- em tự thêm từ lúc đang học: chạm vào từ trên slide (kit/tu-em.js) ----------
+   Vào sổ từ chung của em (hw_progress.wb, cùng chỗ với từ thầy/cô thêm khi dạy đề), nên Góc học cho ôn như mọi từ. Mỗi từ một mã là chính từ đó, nên sổ không bao giờ có hai bản:
+   thầy/cô đã thêm thì em không phải thêm; em thêm trước rồi thầy/cô mới thêm thì giữ một, lấy nghĩa thầy/cô ghi (gopTu). em:1 = từ em tự thêm.
+   Từ đang chờ lưu nằm ở localStorage te:<uid>: rớt mạng thì có mạng lại là lưu tiếp. Chưa tra được nghĩa thì cứ lưu, Góc học tự tra sau. */
+const nid=w=>String(w).toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' -]+/g,' ').replace(/\s+/g,' ').trim(),KC='te:'+uid,cho=()=>{try{return JSON.parse(localStorage.getItem(KC))||[]}catch(e){return []}},datCho=L=>{try{L.length?localStorage.setItem(KC,JSON.stringify(L)):localStorage.removeItem(KC)}catch(e){}};
+let SO=new Map(),hang=Promise.resolve(),henC=0;
+/* cùng một từ: trùng thể gốc, hoặc trùng dạng gặp trong câu (beautified với beautify) */
+const cung=(x,id)=>x.id===id||!!x.f&&nid(x.f)===id,tuGV=w=>{const id=nid(w);return ((CD||{}).words||[]).find(z=>z&&z.w&&cung(z,id))},tuSO=w=>{const id=nid(w);return [...SO.values()].find(x=>cung(x,id))},emCo=(I,w)=>I.find(x=>x.em&&(cung(x,w.id)||!!w.f&&cung(x,nid(w.f)))),xep=f=>{const p=hang.then(f,f);hang=p.catch(()=>{});return p},doiTu=()=>{if(window.__TUEM&&__TUEM.ve)__TUEM.ve()};
+/* đọc, sửa, ghi trong một giao dịch; f trả về false thì không ghi. Dữ liệu cũ đọc hỏng thì dừng, không ghi đè */
+const ghiSo=async f=>{const d=await F.runTransaction(db,async tx=>{const r=D_('hw_progress',uid),s=await tx.get(r),d=s.exists()?JSON.parse(s.data().data):{};d.wb=d.wb||{};d.wb.items=d.wb.items||[];if(f(d,d.wb.items)!==false)tx.set(r,{data:JSON.stringify(d),updated:F.serverTimestamp()});return d});SO=new Map(d.wb.items.map(x=>[x.id,x]))};
+async function luuTu(p){let {w,f,m}=p;if(!m){const r=window.__TRANGHIA?await __TRANGHIA(w,p.ctx).catch(()=>null):null;if(r){if(r.w!==w)f=w;w=r.w;m=r.m}}const g=tuGV(w),id=nid(w);let co='';
+  if(g)co='gv';else await ghiSo((d,I)=>{if(I.some(x=>cung(x,id))){co='em';return false}I.push({id,w,...(f&&f!==w?{f}:{}),ctx:p.ctx||'',src:p.src,at:p.at,k:0,m:m?{pos:m.pos||'',ipa:m.ipa||'',vi:m.vi||'',en:m.en||'',ex:m.ex||'',exVi:m.exVi||''}:null,em:1})});
+  datCho(cho().filter(x=>x.at!==p.at));doiTu();return {w,m:g&&g.m||m,co}}
+const xaCho=()=>{clearTimeout(henC);cho().forEach(p=>xep(()=>cho().some(x=>x.at===p.at)?luuTu(p):0).catch(()=>{clearTimeout(henC);henC=setTimeout(xaCho,2e4)}))};addEventListener('online',xaCho);
+/* thầy/cô vừa thêm đúng từ em đã tự thêm: giữ một, lấy nghĩa của thầy/cô, ghi là đã nhận để Góc học không chép thêm */
+const gopTu=L=>xep(()=>ghiSo((d,I)=>{let doi=false;const g=d.wgot=d.wgot||{};L.forEach(w=>{const x=emCo(I,w);if(!x)return;doi=true;g[w.id]=w.ed||1;if(x.id!==w.id){if(I.some(y=>y!==x&&y.id===w.id))return void I.splice(I.indexOf(x),1);x.f=x.f||x.w;x.w=w.w;x.id=w.id}if(w.m&&w.m.vi)x.m=w.m;delete x.em});return doi})).catch(()=>{});
+function tuEm(){if(window.__TUEM)return;const IT={};DE.secs.forEach(s=>s.ex.forEach(e=>(e.items||[]).forEach(x=>IT[e.id+'-'+x.n]=x)));
+  window.__TUEM={co:w=>tuGV(w)?'gv':tuSO(w)||cho().some(x=>nid(x.w)===nid(w))?'em':'',tuEm:w=>!!(tuSO(w)||{}).em,
+   them({w,ctx,san,biet}){const p={w:san?san.w:biet?biet.w:w,f:san?san.f||'':biet&&biet.w!==w?w:'',m:san?san.m:biet?biet.m:null,ctx:ctx||'',src:'Em tự thêm · '+DE.ten,at:Date.now()};datCho([...cho(),p]);return xep(()=>luuTu(p)).catch(()=>{clearTimeout(henC);henC=setTimeout(xaCho,2e4);return {w:p.w,m:p.m}})},
+   bo:w=>{const id=nid(w);datCho(cho().filter(x=>nid(x.w)!==id));return xep(()=>ghiSo((d,I)=>{const i=I.findIndex(x=>x.em&&cung(x,id));if(i<0)return false;I.splice(i,1)}))},
+   san(o){const s=o&&o.closest('.sl[data-k]'),x=s&&IT[s.dataset.k],b=o&&o.querySelector('.ts');return x&&x.tu&&b?{...__TUCUA(x,+b.dataset.ts),an:!o.querySelector('.pa.on')}:null}};
+  F.getDoc(D_('hw_progress',uid)).then(s=>{const d=s.exists()?JSON.parse(s.data().data):{};SO=new Map([...((d.wb||{}).items||[]).map(x=>[x.id,x]),...SO]);doiTu()}).catch(()=>{});xaCho()}
 /* từ thầy/cô vừa thêm khi dạy (hw_board/c_<MÃ>.words): báo ngay trên máy em, kèm nghĩa. Từ vào sổ từ chung của em khi mở Góc học (classWords) */
-let TUC=null,tt=0;function tuMoi(d){const L=(d.words||[]).filter(w=>w&&w.w&&w.u===U.split('~')[0]),cu=TUC;TUC=new Set(L.map(w=>w.id));const N=cu?L.filter(w=>!cu.has(w.id)):[];if(!N.length)return;let e=document.getElementById('tuB');if(!e){e=mk('tuB');e.setAttribute('role','status')}
-  e.textContent='Thầy/cô vừa thêm vào sổ từ của em: ';N.slice(-3).forEach((w,i)=>{const b=document.createElement('b');b.textContent=w.w;b.lang='en';e.append(i?', ':'',b,w.m&&w.m.vi?' ('+w.m.vi+')':'')});(document.querySelector('#mrD[open]')||document.body).append(e);e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,7000)}
+let TUC=null,tt=0;function tuMoi(d){const L=(d.words||[]).filter(w=>w&&w.w&&w.u===U.split('~')[0]),cu=TUC;TUC=new Set(L.map(w=>w.id));const N1=cu?L.filter(w=>!cu.has(w.id)):[],co=N1.filter(w=>emCo([...SO.values()],w)),N=N1.filter(w=>!co.includes(w));doiTu();if(!N1.length)return;if(co.length)gopTu(co);let e=document.getElementById('tuB');if(!e){e=mk('tuB');e.setAttribute('role','status')}
+  e.textContent=N.length?'Thầy/cô vừa thêm vào sổ từ của em: ':'Thầy/cô cũng thêm từ này, sổ từ của em chỉ giữ một: ';(N.length?N:co).slice(-3).forEach((w,i)=>{const b=document.createElement('b');b.textContent=w.w;b.lang='en';e.append(i?', ':'',b,w.m&&w.m.vi?' ('+w.m.vi+')':'')});(document.querySelector('#mrD[open]')||document.body).append(e);e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,7000)}
 /* ---------- buổi dạy ---------- */
 let MB=null;const moi=v=>{if(!v){if(MB){MB.remove();MB=null}return}if(!MB){MB=document.createElement('a');MB.id='lopM';document.body.append(MB)}MB.href=v.p;MB.textContent='';const s=document.createElement('span');s.textContent='Thầy/cô đang dạy: '+(v.n||'đề khác');const b=document.createElement('b');b.textContent='Vào';MB.append(s,b)};
 function onC(d){if(!d)return;CD=d;tuMoi(d);const v=d.live||{},con=!!(v.on&&Date.now()-v.at<6e5),on=con&&v.u===U;if(on&&!window.__LIVE)LU.bao('Đang học cùng thầy/cô. Thầy/cô thấy bài em làm, và biết khi em rời trang này.');window.__LIVE=on;coMat(on,v.sid||0);
@@ -1164,7 +1189,7 @@ return {len(r){if(window.__CCS&&r)__CCS.rep(r.rep)}}};
 <script>
 /* ================= LÀM ĐỀ: chạy sau khi đã có đề (D) và bài làm (LUU.S), xem phần dưới ================= */
 window.__LAMDE=(D,LUU)=>{
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],XEM=!!LUU.xem,CH=__CHUNG(D),{L,esc,fmt,BL,stem,ipa,EX,IT,ORD,LU,ty,norm,rut,dd,tach,iLoi,full,en,an,ngan,nhan,kem,giaiTM}=CH;   // đọc đề, chấm câu: chung.js
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],XEM=!!LUU.xem,CH=__CHUNG(D),{L,esc,fmt,BL,stem,ipa,paIpa,EX,IT,ORD,LU,ty,norm,rut,dd,tach,iLoi,full,en,an,ngan,nhan,kem,giaiTM}=CH;   // đọc đề, chấm câu: chung.js
 let S=LUU.S;   // bài làm của em: a câu trả lời · g kết quả (1 đúng, 0 sai, 2 xem đáp án mà chưa làm) · d kết quả lần đầu · u câu trả lời lần đầu · c chấm lại · h, t hỏi thêm · f đánh dấu · v bài viết, nb lúc nộp · m, m1 mốc giờ sửa, giờ làm lần đầu · o giáo viên chấm lại
 const {right,graded,coTL,canon,check,loiO,giau}=CH.voi(S);
 const save=k=>{if(k)S.m[k]=Date.now();if(LOP&&LOP.ks.has(k))S.lp[k]=LOP.n;LUU.ghi(k)};
@@ -1218,7 +1243,7 @@ const gkHTML=x=>{const k=x.k,g=G[k],v=S.a[k],em=v&&(g.s||{})[v]?v:'',con=Object.
   (XEM?'':S.h[k]===3?hoiHTML(x):`<div class="hh"><span>Em hiểu câu này chưa?</span><button class="b" data-hh="2" data-k="${k}">Em hiểu rồi</button><button class="b" data-hh="3" data-k="${k}">Vẫn chưa hiểu</button></div>`)+'</div>'};
 function qHTML(x){const g=graded(x),v=S.a[x.k]||'';let t='',b='';
  if(x.o){const o0=x.o.map(o=>o.replace(/<[^>]+>/g,'')),m=Math.max(...o0.map(o=>o.length)),lw=Math.max(...o0.join(' ').split(' ').map(w=>w.length));t=x.e.type==='cloze'?'':stem(x.t);
-  b=`<fieldset class="os ${m>30?'one':m>14?'mid':x.o.length===3&&m<11?'ba':lw>9?'mi':''}" lang="${x.vi?'vi':'en'}" aria-label="Câu ${x.n}">`+x.o.map((o,i)=>{const l=L[i],c=g&&dd(x,l)?'ok':g&&l===v?'no':'';return `<label class="o ${c}"><input type="radio" name="${x.k}" value="${l}" ${v===l?'checked':''} ${g||KH()?'disabled':''}>${x.e.tr?'':`<b${x.e.nh?' class="nh"':''}>${nhan(x,l)}</b>`}<span>${fmt(o)}</span>${c?`<i class="vh">${c==='ok'?'Đúng':'Sai'}</i>`:''}</label>`}).join('')+'</fieldset>'}
+  b=`<fieldset class="os ${m>30?'one':m>14?'mid':x.o.length===3&&m<11?'ba':lw>9?'mi':''}" lang="${x.vi?'vi':'en'}" aria-label="Câu ${x.n}">`+x.o.map((o,i)=>{const l=L[i],c=g&&dd(x,l)?'ok':g&&l===v?'no':'';return `<label class="o ${c}${g&&x.tu?' tu':''}"><input type="radio" name="${x.k}" value="${l}" ${v===l?'checked':''} ${g||KH()?'disabled':''}>${x.e.tr?'':`<b${x.e.nh?' class="nh"':''}>${nhan(x,l)}</b>`}<span>${fmt(o)}</span>${c?`<i class="vh">${c==='ok'?'Đúng':'Sai'}</i>`:''}${g&&x.tu?`<div class="pa">${paIpa(x.tu[i])} <em lang="vi">${esc(x.tu[i][3])}</em></div>`:''}</label>`}).join('')+'</fieldset>'}
  else if(ty(x)==='nghe')b=`<div class="ng"><button class="b pl" data-ph="${x.k}" aria-label="Nghe câu ${x.n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>Nghe</button>${gin(x)}</div>`;
  else if(ty(x)==='loi'){const p=tach(v),o=(i,n)=>`<label><span>${n}</span><input class="g ${g?right(x)?'ok':'no':''}" data-k="${x.k}" data-i="${i}" ${i?'':`id="g-${x.k}"`} lang="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Câu ${x.n}, ${n.toLowerCase()}" value="${esc(p[i])}" ${g||KH()?'readonly':''}></label>`;t=x.t?fmt(x.t):'';b=`<div class="lo">${o(0,'Chỗ sai')}<i aria-hidden="true">→</i>${o(1,'Sửa thành')}</div>`}
  else if(ty(x)==='gap')t=fmt(x.t).replace('___',gin(x));
@@ -1539,7 +1564,7 @@ else(async()=>{let A,F,initializeApp;
     const LU=chay(D,S,{nx:nhanXet(),ten:(ME||{}).name||'',ghi(k){LS.set(KM,S);if(!k)return;if(!S.tg.b)S.tg.b=Date.now();ban=true;clearTimeout(hen);hen=setTimeout(luu,window.__LIVE?500:1500)},ngay(){if(het(D,S)&&!S.tg.x)S.tg.x=Date.now();ban=true;luu()}});
     nut.onclick=()=>{ban=true;luu()};addEventListener('online',luu);addEventListener('pagehide',luu);addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')luu()});if(ban)luu();
     /* đang học cùng thầy/cô, và thầy/cô vừa chấm lại hay nhận xét: cập nhật ngay, không phải tải lại trang */
-    const HOC=ME&&ME.cls&&window.__HOC?__HOC({F,db,uid,cls:ME.cls,U:BO+'~'+MA,LU}):null;let cuR=JSON.stringify([(R||{}).ov,(R||{}).notes]);
+    const HOC=ME&&ME.cls&&window.__HOC?__HOC({F,db,uid,cls:ME.cls,U:BO+'~'+MA,LU,DE:D}):null;let cuR=JSON.stringify([(R||{}).ov,(R||{}).notes]);
     F.onSnapshot(Dc(BO+'_review',uid),s=>{const r=s.exists()?s.data():{},k=JSON.stringify([r.ov,r.notes]);if(HOC)HOC.len(r);if(k===cuR)return;cuR=k;const bo=Object.keys((R||{}).ov||{}).filter(x=>x.startsWith(MA+'-')&&!(x in(r.ov||{})));R={...(R||{}),ov:r.ov||{},notes:r.notes||{}};
       bo.forEach(x=>{const c=x.slice(MA.length+1).replace(':','-');delete S.o[c];const y=LU.lam&&LU.lam.cham(c);if(y!==undefined){S.g[c]=S.d[c]=y}});chamLai(S);LU.nx=nhanXet();LS.set(KM,S);LU.ve()},()=>{});
     /* số giây em thật sự làm: trang đang hiện và có thao tác trong 90 giây vừa rồi */
