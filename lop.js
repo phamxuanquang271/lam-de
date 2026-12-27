@@ -1771,7 +1771,8 @@ addEventListener('pointerdown',truoc,true);addEventListener('keydown',truoc,true
 const coMat=s=>!!((B.log().on||{})[s.id]>0||s.b||s.got),ma36=n=>'buoi'+t0.toString(36)+(n?'x'+n:'')+'_review';
 /* mở lại sau khi tải lại trang: đọc xem buổi này đã lưu những gì, để không ghi quá cỡ một tài liệu */
 async function moEm(u){if(M[u])return M[u];const m={pt:1,co:[0],s:{},r:'',x:''},o=await T.doc('buoi_review',u),e=o&&jp((o.b||{})[t0]);if(e){m.pt=e.pt||1;m.ns=e.ns;m.sl={};for(let i=0;i<m.pt;i++){const d=await T.doc(ma36(i),u)||{};m.co[i]=J(d).length;for(const k in d.s||{}){m.s[k]={pt:i,n:d.s[k].length};m.sl[k]=1}}}return M[u]=m}
-const daCo=(u,k)=>{const L=jp(localStorage.getItem('lb:co'))||{};return !!L[u+k]},nhoCo=(u,k)=>{try{const L=jp(localStorage.getItem('lb:co'))||{};L[u+k]=1;localStorage.setItem('lb:co',J(L))}catch(e){}};
+/* đã ghi hình, kiểu dáng nào cho em nào: nhớ trong thẻ, để tải lại trang không ghi lại. Trang dạy thay localStorage bằng bộ nhớ tạm (viewshim.js) nên không dùng được */
+const daCo=(u,k)=>!!(jp(sessionStorage.getItem('lb:co'))||{})[u+k],nhoCo=(u,k)=>{try{const L=jp(sessionStorage.getItem('lb:co'))||{};L[u+k]=1;sessionStorage.setItem('lb:co',J(L))}catch(e){}};
 async function nho1(u,k){if(daCo(u,k))return;const x=KHO[k];if(!x)return;if(k[0]==='k'){x.z=x.z||await gz(x.s);if(x.z.length<1e6)await T.note('b'+k+'_review',u,{c:x.z})}
   else{if(x.s.length>9e5&&!x.z)x.z=await new Promise(r=>{const i=new Image();i.onload=()=>{const q=Math.min(1,1500/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*q;c.height=i.height*q;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.82))};i.onerror=()=>r('');i.src=x.s});const s=x.z||x.s;if(s&&s.length<1e6)await T.note('b'+k+'_review',u,{s})}nhoCo(u,k)}
 function bao(s){const d=B.data(s),v=coMat(s)?0:1;return {...d,...(v?{min:0,v:1,wr:[],ls:[],act:[],ex:null}:{}),tx:B.tx(s)}}
