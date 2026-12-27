@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><script id="vchk">(function(){var V='20261227050019';window.__BUILD=V;
+<html lang="vi"><head><script id="vchk">(function(){var V='20261227080205';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -140,7 +140,7 @@ h1,h2,h3{font-family:var(--u);color:var(--pine);line-height:1.15;margin:0;text-w
 #main{min-height:0;overflow:auto;outline:0}
 .col{max-width:47em;margin:0 auto;padding:30px 28px 48px}
 .hd{margin-bottom:8px}.hd h2{font-size:1.25em;font-weight:700}.hd p{margin:8px 0 0;color:var(--mut);font-size:.9em;max-width:70ch}
-.hd p b{color:var(--ink)}
+.hd p b{color:var(--ink)}.hd .dw{margin-top:12px;max-width:70ch}.hd .dw p{color:var(--ink);font-size:1em;line-height:1.6;max-width:none;margin:0 0 .55em}
 .q{display:grid;grid-template-columns:2.1em minmax(0,1fr) 40px;padding:20px 0 6px;scroll-margin:12px;container-type:inline-size;outline:0}
 .q.nt .os{margin-top:0}.q.nt .n{padding-top:.5em}
 .er .et b{color:var(--coral)}
@@ -356,7 +356,7 @@ textarea{width:100%;border:1.5px solid var(--edge);background:#fff;border-radius
 <nav class="pop" id="menu" hidden><button data-go="home">Trang đầu</button><button data-go="res">Kết quả</button><button data-am></button></nav>
 <div class="pop" id="map" role="dialog" aria-label="Tất cả câu" hidden></div><div id="toast" role="status" hidden></div>
 <script>window.__FB={"apiKey":"AIzaSyDHsz_8Qt47_v88vM6rB9b02da2q3Ymw1g","authDomain":"ielts-selfstudy.firebaseapp.com","databaseURL":"https://ielts-selfstudy-default-rtdb.firebaseio.com","projectId":"ielts-selfstudy","storageBucket":"ielts-selfstudy.firebasestorage.app","messagingSenderId":"43736525563","appId":"1:43736525563:web:087e59b0e3f2af8e6e5e5e"};
-window.__LOPJS="lop.js?v=ad1eb5b7";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&]teach=/.test(location.search))window.__hww=1;
+window.__LOPJS="lop.js?v=81a69c48";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&]teach=/.test(location.search))window.__hww=1;
 window.__GOC="https://phamxuanquang271.github.io/homework/";window.__GOCD="https://phamxuanquang271.github.io/homework/";
 /* Chặn dán / kéo thả chữ vào ô nhập câu trả lời (tránh chép từ nguồn bên ngoài).
    Nội dung bài vẫn bôi đen, sao chép, chuột phải bình thường. Ô tìm kiếm (type=search) vẫn dán được.
@@ -1510,7 +1510,7 @@ const gapBtn=x=>{const v=S.a[x.k],g=graded(x);return `<button class="gp ${g?righ
 const ino=x=>`<span class="ni"><small>${x.n}</small>${gin(x)}</span>${graded(x)&&!right(x)?` <span class="fix">${esc(canon(x))}</span>`:''}`;  // ô trống trong đoạn văn: số, chữ em điền, chữ đúng
 const inl=e=>D.psg[e.id].html.replace(/\{(\d+)\}/g,(m,n)=>{const x=IT[e.id+'-'+n];return `<span class="nw">${ino(x)}</span>`});
 const wl=p=>(LAI()?pit(p):p.it).filter(graded).map(x=>`<div class="w"><b>${x.n}</b><div>${lg(x)}${nx1(x)}</div></div>`).join('');   // bài điền vào đoạn văn: lời giải xếp dưới đoạn
-const hd=p=>`<div class="hd"><h2 tabindex="-1">${esc(ttl(p.e))}</h2>${p.i&&!LOP?'':`<p lang="en">${p.e.inst}</p>`}</div>`;
+const hd=p=>`<div class="hd"><h2 tabindex="-1">${esc(ttl(p.e))}</h2>${p.i&&!LOP?'':p.e.kind==='w'?`<div class="dw" lang="en">${p.e.inst.split('<br>').map(x=>`<p>${x}</p>`).join('')}</div>`:`<p lang="en">${p.e.inst}</p>`}</div>`;
 const ft=p=>{if(LOP)return `<div id="ft">${loiN(p.e)}</div>`;const n=p.e.items.filter(graded).length,l=p.i===p.of-1&&!XEM;return `<div id="ft">${loiN(p.e)}<div class="ft">${l&&n&&n<p.e.items.length?`<button class="b" data-rest>Xem đáp án ${p.e.items.length-n} câu còn lại</button>`:''}${l&&n?`<button class="b" data-redo>Làm lại bài này</button>`:''}</div></div>`};
 /* bài nghe: thanh nghe ở đầu bài, dính lại khi cuộn; làm xong cả bài thì xem được lời thoại (lời thoại có đáp án) */
 const NGH=window.__PHAT,ngE=()=>{const p=PG[S.at];return p&&p.e.au?p.e:null},mayN=p=>p.e.au?`<div class="mng" role="group" aria-label="Bài nghe">${thanhNghe()}</div>`:'',loiN=e=>e.au&&e.items.every(graded)&&!e.cd&&(window.__NGLOI||{})[e.au.f]&&!(LOP&&!LAI())?`<details class="ltn"><summary>Lời bài nghe</summary><div lang="en">${__NGLOI[e.au.f].map(([a,t])=>`<p>${a?`<b>${esc(a)}:</b> `:''}${esc(t)}</p>`).join('')}</div></details>`:'';
