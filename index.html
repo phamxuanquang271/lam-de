@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><script id="vchk">(function(){var V='20261227103727';window.__BUILD=V;
+<html lang="vi"><head><script id="vchk">(function(){var V='20261227110607';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -356,7 +356,7 @@ textarea{width:100%;border:1.5px solid var(--edge);background:#fff;border-radius
 <nav class="pop" id="menu" hidden><button data-go="home">Trang đầu</button><button data-go="res">Kết quả</button><button data-am></button></nav>
 <div class="pop" id="map" role="dialog" aria-label="Tất cả câu" hidden></div><div id="toast" role="status" hidden></div>
 <script>window.__FB={"apiKey":"AIzaSyDHsz_8Qt47_v88vM6rB9b02da2q3Ymw1g","authDomain":"ielts-selfstudy.firebaseapp.com","databaseURL":"https://ielts-selfstudy-default-rtdb.firebaseio.com","projectId":"ielts-selfstudy","storageBucket":"ielts-selfstudy.firebasestorage.app","messagingSenderId":"43736525563","appId":"1:43736525563:web:087e59b0e3f2af8e6e5e5e"};
-window.__LOPJS="lop.js?v=fc608537";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&]teach=/.test(location.search))window.__hww=1;
+window.__LOPJS="lop.js?v=051d74a8";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&]teach=/.test(location.search))window.__hww=1;
 window.__GOC="https://phamxuanquang271.github.io/homework/";window.__GOCD="https://phamxuanquang271.github.io/homework/";
 /* Chặn dán / kéo thả chữ vào ô nhập câu trả lời (tránh chép từ nguồn bên ngoài).
    Nội dung bài vẫn bôi đen, sao chép, chuột phải bình thường. Ô tìm kiếm (type=search) vẫn dán được.
@@ -1433,7 +1433,7 @@ let TUC=null,tt=0;function tuMoi(d){const L=(d.words||[]).filter(w=>w&&w.w&&w.u=
   e.textContent=N.length?'Thầy/cô vừa thêm vào sổ từ của em: ':'Thầy/cô cũng thêm từ này, sổ từ của em chỉ giữ một: ';(N.length?N:co).slice(-3).forEach((w,i)=>{const b=document.createElement('b');b.textContent=w.w;b.lang='en';e.append(i?', ':'',b,w.m&&w.m.vi?' ('+w.m.vi+')':'')});(document.querySelector('#mrD[open]')||document.body).append(e);e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,7000)}
 /* ---------- buổi dạy ---------- */
 let MB=null;const moi=v=>{if(!v){if(MB){MB.remove();MB=null}return}if(!MB){MB=document.createElement('a');MB.id='lopM';document.body.append(MB)}MB.href=v.p;MB.textContent='';const s=document.createElement('span');s.textContent='Thầy/cô đang dạy: '+(v.n||'đề khác');const b=document.createElement('b');b.textContent='Vào';MB.append(s,b)};
-function onC(d){if(!d)return;CD=d;tuMoi(d);const v=d.live||{},con=!!(v.on&&Date.now()-v.at<6e5),on=con&&v.u===U;if(on&&!window.__LIVE)LU.bao('Đang học cùng thầy/cô. Thầy/cô thấy bài em làm, và biết khi em rời trang này.');window.__LIVE=on;coMat(on,v.sid||0);
+function onC(d){if(!d)return;CD=d;window.__BDC=d.bd||{};if(window.__BAODONG)__BAODONG.nhan(d.bd);/* chuông rời tab: kit/bao-dong.js */tuMoi(d);const v=d.live||{},con=!!(v.on&&Date.now()-v.at<6e5),on=con&&v.u===U;if(on&&!window.__LIVE)LU.bao('Đang học cùng thầy/cô. Thầy/cô thấy bài em làm, và biết khi em rời trang này.');window.__LIVE=on;coMat(on,v.sid||0);
   if(on)mo().then(()=>{if(window.__LIVE)__MIR.follow(cls)}).catch(()=>LU.bao('Chưa vào được buổi học. Em kiểm tra mạng rồi tải lại trang nhé.'));else{if(window.__MIR)__MIR.follow('');if(dau)LU.lam.chot()}dau=false;moi(con&&!on&&/^\/[^/].*[?&]d=\w+$/.test(v.p||'')?v:null)}
 F.onSnapshot(D_('hw_board','c_'+cls),s=>onC(s.exists()?s.data():null),()=>{});
 return {len(r){if(window.__CCS&&r)__CCS.rep(r.rep)}}};
