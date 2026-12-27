@@ -289,7 +289,7 @@ async function guiNX(u,k){const st=STU.find(s=>s.id===u),v=$(`[data-nxt="${u}|${
 const gK={...g,id:MA,Q:g.Q||(D.vt||[]).map(x=>x||'')};let hen=0,daTick=new Set(),kqCu='';
 async function ghiKQ(){clearTimeout(hen);hen=0;if(!ON&&!ghiKQ.cuoi)return;const o={},T1=[];for(const s of STU){if(!s.nap||!s.thuoc||!window.__SC)continue;const z=__SC.kqTu({raw:s.raw,ov:s.ov},gK);if(z)o[s.id]=z}
  TR.forEach(t=>{if(S.xong[t.i])t.ks.forEach(k=>{const x=IT[k],id=idc(x);if(!daTick.has(id)&&STU.some(s=>{const r=kq(s,x);return r.co&&!r.ok}))T1.push(id)})});
- const k=JSON.stringify(o);try{if(k!==kqCu&&Object.keys(o).length){await F.setDoc(D_('hw_review','nhde'),{g:{[MA]:{kq:o,Q:gK.Q}}},{merge:true});kqCu=k}if(T1.length){await F.setDoc(D_('hw_review','lich'),{d:{[CODE+'|'+BO]:F.arrayUnion(...T1)}},{merge:true});T1.forEach(x=>daTick.add(x))}}catch(e){}}
+ const k=JSON.stringify(o);try{if(k!==kqCu&&Object.keys(o).length){await F.setDoc(D_('hw_review','nhde'),{g:{[MA]:{kq:o,Q:gK.Q}}},{merge:true});kqCu=k}if(T1.length){await F.setDoc(D_('hw_review','lich'),{d:{[CODE+'|'+BO]:F.arrayUnion(...T1)},m:{[CODE+'|'+BO]:Object.fromEntries(T1.map(x=>[x,Date.now()]))}},{merge:true});T1.forEach(x=>daTick.add(x))}}catch(e){}}
 const ghiSau=()=>{if(ON&&!hen)hen=setTimeout(ghiKQ,2500)};
 /* em nào chưa có đề (đề soạn để dạy trên lớp, hoặc đề chỉ giao cho bạn kia) thì gửi đề tới em đó, để em mở được và làm được trên lớp */
 async function guiDe(){const o=JSON.parse(Q.goc);['vt','sl','cd'].forEach(k=>delete o[k]);const s=JSON.stringify(o);await Promise.all(STU.filter(x=>!x.co).map(x=>put(x,{d:{[MA]:s}}).then(()=>x.co=true).catch(()=>{})))}
@@ -304,7 +304,7 @@ const T=T0=window.__TCH={fit,kho:()=>{if(!khM())return [1600,SH];const k=T.giu&&
  /* kit/wordbook.js hỏi và ghi từ của lớp qua has, get, add; em = tên em của lớp một em; tuU: kit/congcu.js lấy từ mới của buổi */
  tuU:BO,em:MOT,tok:()=>Q.tok(),has:w=>!!coTu(w),get:w=>{const z=coTu(w);return z&&z.m&&z.m.vi?z.m:null},
  add:p=>{const id=nid(p.w);if(S.tw===undefined)S.tw=1;return ghiTu(a=>{const o=a.find(z=>z.u===BO&&z.id===id)||{},m=p.m;return [...a.filter(z=>z!==o),{id,w:p.w,...(p.f&&p.f!==p.w?{f:p.f}:o.f?{f:o.f}:{}),ctx:nid(p.ctx||'')===id?'':p.ctx||o.ctx||'',src:o.src||'Thầy/cô thêm · '+D.ten,at:o.at||Date.now(),u:BO,de:o.de||MA,...(p.ed||o.ed?{ed:p.ed?Date.now():o.ed}:{}),m:m?{...(m.gv?{gv:1}:{}),pos:m.pos||'',ipa:m.ipa||'',vi:m.vi||'',en:m.en||'',ex:m.ex||'',exVi:m.exVi||''}:null}]})},
- wu:WU,vang:id=>!!S.vang[id],
+ wu:WU,vang:id=>!!S.vang[id],khoaRV:k=>idc(IT[k]),
  khoaCau:k=>{const x=IT[k],i=(D.vt||[]).indexOf(x.e.id+':'+x.n);return i<0?'':(g.K||[])[i]||''},
  begin(){ON=true;LV=null;if(MO2&&!S.gap){S.gap=1;S.ben=0;setTimeout(()=>{chu();fit()})}ben();guiDe();F.setDoc(D_('hw_review','nhde'),{g:{[MA]:{da:Date.now()}}},{merge:true}).catch(()=>{});ghiSau();return live().catch(()=>{})},
  end(){if(!ON)return;NGH.dung();ghiKQ.cuoi=1;ghiKQ();ghiKQ.cuoi=0;ON=false;TK=null;ve();F.updateDoc(D_('hw_board','c_'+CODE),{live:{on:0,u:U,at:Date.now()}}).catch(()=>{})},
@@ -993,7 +993,7 @@ ${'' /* báo cáo */}.ccR{background:#fff;border:1px solid #d9e3e8;border-radius
   const goiX=e=>{const to=WU?Object.fromEntries(Object.entries(e.to).map(([u,I])=>[u,I.filter(o=>o.w)])):e.to;return Object.values(to).some(I=>I.length)?{n:e.n,to,...(WU?{nx:1}:{})}:null};
   function phat(to){if(A)endQ();if(OB.size)home('');offKQ();const g=log(),n=Date.now();g.ex={n,to,u:{},cu:vong().map(e=>({n:e.n,to:e.to,u:e.u}))};Object.keys(ex).forEach(k=>delete ex[k]);keep();X.put('ex',goiX(g.ex));hearX();
     if(WU&&Object.values(to).some(I=>I.some(o=>o.q)))WU.giao(Object.fromEntries(Object.entries(to).map(([u,I])=>[u,I.filter(o=>o.q).map(o=>o.q)])),n);live();doiW();say('✓ Các em đang làm lại câu sai trên máy mình.')}
-  function hearX(){hx.forEach(f=>f&&f());const g=log();hx=stu().map(s=>X.hear(s.id,'ex',v=>{if(!v||v.n!==g.ex.n)return;ex[s.id]=g.ex.u[s.id]=v;keep();if(shown==='wl')veLive();else if(shown==='kq')veKQ()}))}
+  function hearX(){hx.forEach(f=>f&&f());const g=log();hx=stu().map(s=>X.hear(s.id,'ex',v=>{if(!v||v.n!==g.ex.n)return;ex[s.id]=g.ex.u[s.id]=v;keep();henCC();if(shown==='wl')veLive();else if(shown==='kq')veKQ()}))}
   const itN=o=>o.q?WU?H(T.lab(o.q)):`Câu ${H(T.lab(o.q))} · ${H(ask(o.q).t)}`:`Từ: ${H(o.w)}`,soN=o=>o.q?nhanK(o.q)[0]:o.w;
   function live(){win('🎯 Wrap up: các em đang làm lại','<div class="gr"></div>','wl');$w('.xt').innerHTML='<button type="button" class="go">🏁 Xem kết quả</button>';$w('.xt button').onclick=()=>WU&&X.busy()?X.thu():ketQua();veLive()}
   function veLive(){const e=log().ex,L=coMat(),b=$w('.bd'),y=b.scrollTop;$w('.gr').innerHTML=L.map(s=>{const I=e.to[s.id]||[],R=I.map(o=>kqV(e,s,o)),lam=R.filter(Boolean).length,xg=I.length&&daXong(e,s);
@@ -1029,6 +1029,25 @@ ${'' /* báo cáo */}.ccR{background:#fff;border:1px solid #d9e3e8;border-radius
   window.__CCREP=html;
   /* kit/luu-buoi.js tự lưu cả buổi về trang của em. tx = lời nhắn: chỉ có khi thầy/cô đã sửa hoặc đã bấm gửi, gợi ý của máy chưa ai xem thì không đưa cho em */
   window.__CCBUOI={log,data,tx:s=>{const g=log(),t=g.txt[s.id];return t&&((g.gui||{})[s.id]||J(t)!==J((g.tx0||{})[s.id]))?t:null}};
+  /* ---------- 7. câu đã chữa, câu làm lại ----------
+     User, 2026-12-27: đếm "đã chữa" theo từng câu, câu làm lại vẫn sai thì phải quay lại danh sách "Nên chữa" (kit/homework/teacher-nay.js daChua).
+     <bài>_review/<uid>  cc {<câu>: giờ chữa}  trang bài, chỉ câu em sai lần đầu: đã hiện đáp án, thầy/cô tự làm trên slide, hoặc có nét bút trên câu đó · ccv = từ giờ này trở đi tính theo từng câu
+                         lai {<câu>: '1|giờ' đúng, '0|giờ' vẫn sai}  kết quả làm lại lần cuối ở wrap up, cả trang bài lẫn đề
+     Đề: câu đã chữa vẫn tick ở hw_review/lich như cũ (lam-de/day.js). */
+  const SC1={};let mCC=new Map(),tCC=0;const nhoCC=k=>{if(!mCC.has(k))mCC.set(k,Date.now())};/* giờ = lúc hiện đáp án, không phải lúc ghi: để so với giờ phát wrap up */
+  const docCC=async s=>SC1[s.id]||(SC1[s.id]=T.doc(window.__HWLESSON.split('~')[0]+'_review',s.id).then(d=>({cc:(d&&d.cc)||{},lai:{...((d&&d.lai)||{})},ccv:d&&d.ccv||0})).catch(e=>{delete SC1[s.id];throw e}));
+  /* câu có nét bút, ghi chú nằm trên: nét neo vào chữ nào thì lấy câu chứa chữ đó */
+  function cauNet(){const D=T.deck(T.at().i),o=[];if(!T.ink||!D||!D.ks.length)return o;T.ink.db(T.at().i).forEach(({n})=>{const e=n&&n[0]&&(n[0].nodeType===3?n[0].parentElement:n[0]);if(!e||!e.isConnected)return;const h=BOOK?e.closest('li,tr,p'):e.closest('[id^="it-"],[id^="c-"]');if(!h)return;
+      const K=D.ks.filter(k=>BOOK?GR[k]&&GR[k].some(id=>(EL[id]||[]).some(x=>h.contains(x)))||(FBK[k]&&(FBK[k]===e||FBK[k].contains(e))):h.id==='it-'+k.replace(':','-')||h.id==='c-'+k.replace(':','-'));if(K.length<3)o.push(...K)});return o}
+  function thuCC(){if(!T.cauMo||!X.on()||X.busy())return;try{/* đáp án mở sẵn lúc xem trước chỉ tính khi slide đó đã chiếu trong buổi */const da=new Set(Object.keys(log().seen).flatMap(i=>(T.deck(+i)||{ks:[]}).ks));T.cauMo().forEach(k=>{if(da.has(k))nhoCC(k)});if(T.ans&&T.deck(T.at().i)&&T.at().i<9000)T.ans(T.at().i).forEach(a=>nhoCC(a[0]));cauNet().forEach(nhoCC)}catch(e){console.warn('câu đã chữa',e)}}
+  async function ghiCC(){clearTimeout(tCC);tCC=0;const g=log();await Promise.all(stu().map(async s=>{if(!s.b&&!s.got&&!((g.on||{})[s.id]>0))return;const V={},L={};
+      vong().slice().reverse().forEach(e=>(e.to[s.id]||[]).forEach(o=>{if(!o.q)return;const r=kqV(e,s,o);if(r)L[T.khoaRV?T.khoaRV(o.q):o.q]=(r.ok?1:0)+'|'+e.n}));   // vòng cũ trước, vòng mới đè lên
+      const sai=T.cauMo?[...mCC.keys()].filter(k=>s.first&&s.first[k]===0):[];if(!Object.keys(L).length&&!T.cauMo)return;
+      const c=await docCC(s);if(T.cauMo&&!c.ccv)V.ccv=c.ccv=g.t0-6e4;const cc={},lai={};sai.forEach(k=>{const t=mCC.get(k),[d,l]=String(c.lai[k]||'').split('|');if(!(k in c.cc)||d==='0'&&+l>c.cc[k]&&t>+l)cc[k]=t});   // làm lại vẫn sai, buổi sau chữa lại thì ghi giờ mới
+      for(const k in L)if(c.lai[k]!==L[k])lai[k]=L[k];if(Object.keys(cc).length)V.cc=cc;if(Object.keys(lai).length)V.lai=lai;
+      if(!Object.keys(V).length)return;await T.put(s,V);Object.assign(c.cc,cc);Object.assign(c.lai,lai)}).map(p=>p.catch(e=>console.warn('chưa ghi được câu đã chữa',e))))}
+  const henCC=()=>{thuCC();if(!tCC)tCC=setTimeout(ghiCC,4000)};['tch-fit','tch-ink','tch-diem','tch-thu','cc-re'].forEach(k=>addEventListener(k,e=>{if(X.on()&&e.detail!=='cur')henCC()}));setInterval(()=>{if(X.on())henCC()},2e4);
+  addEventListener('tch-end',()=>{thuCC();ghiCC().then(()=>{mCC=new Map()})});addEventListener('tch-join',()=>{mCC=new Map();for(const k in SC1)delete SC1[k]});
   const DR={};let who='',view='gv';
   function report(){if(!stu().length)return say('Chọn lớp trước đã.',1);const g=log();who=ST1(who)?who:stu()[0].id;/* gợi ý tự cập nhật theo số liệu mới, trừ khi thầy/cô đã sửa chữ */stu().forEach(s=>{const n=draft(data(s)),t0=g.tx0=g.tx0||{};if(!g.txt[s.id]||J(g.txt[s.id])===J(t0[s.id])){g.txt[s.id]={...n};t0[s.id]={...n}}});win('📋 Báo cáo buổi học',`<div class="seg" data-seg="u" ${stu().length<2?'hidden':''}>${stu().map(s=>`<button type="button" data-v="${H(s.id)}" class="${s.id===who?'on':''}">${H(s.short)}</button>`).join('')}</div>${seg('v',[['gv','Bản của bạn'],['hv','Bản gửi học viên'],['ph','Tin nhắn cho phụ huynh']],view)}<div class="rp"></div>`,'rp');
     const x=$w('.xt');x.innerHTML='<button type="button" class="go">Gửi cho học viên</button>';x.firstChild.onclick=async e=>{const s=ST1(who),b=e.target;b.disabled=true;try{await T.put(s,{rep:{[g.t0]:J({...data(s),tx:g.txt[who]})}});b.textContent='✓ Đã gửi '+s.short;(g.gui=g.gui||{})[s.id]=1;keep();dispatchEvent(new Event('cc-tx'));say('✓ Đã gửi báo cáo cho '+s.short+'. Em xem ngay trong trang bài.')}catch(er){b.disabled=false;say('Chưa gửi được báo cáo. Kiểm tra mạng rồi bấm lại.',1)}};segOn((n,v)=>{if(n==='u')who=v;else view=v;x.firstChild.disabled=false;x.firstChild.textContent='Gửi cho học viên';body()});body()}
