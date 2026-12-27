@@ -22,7 +22,7 @@ const HET={t:'het',i:9000,ks:[]},TRK={};TR.forEach(t=>t.ks.forEach(k=>TRK[k]=t))
    giao[câu] = mã lần giao trên lớp gần nhất có câu đó: câu em làm trong lần đó thì lấy câu trả lời ấy, không lấy lần làm đầu ở nhà · pv giao 'cau' | 'phan' | 'de' */
 const KEY='day:'+MA+':'+CODE;let S={i:-1,r:{},mo:{},phu:'',xong:{},vang:{},loc:'',an:0,ben:1,em:'',giao:{},pv:'phan'};
 try{Object.assign(S,JSON.parse(sessionStorage.getItem(KEY)||'{}'))}catch(e){}const luu=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let ON=false,TK=null,LV=null,NX=null;/* mã buổi dạy: bạn tải lại trang giữa buổi thì giữ mã cũ (lấy ở phần báo có mặt của các em), để số lần, tổng thời gian rời tab không đếm lại từ đầu */const SID=(Q.lp||[]).map(x=>jp((x||{}).data)).filter(b=>b&&b.u===U&&b.sid&&Date.now()-b.at<3e5).map(b=>b.sid).sort().pop()||Date.now();
+let ON=false,TK=null,LV=null,NX=null;/* mã buổi dạy: theo ngày như kit/teach.js, để tải lại trang giữa buổi thì số lần, tổng thời gian rời tab không đếm lại từ đầu */const SID=new Date().setHours(0,0,0,0),MO0=Date.now();
 
 /* ---------- các em và bài làm ---------- */
 const ten1=n=>String(n||'?').trim().split(/\s+/).pop(),STU=Q.hs.map(d=>({id:d.id,name:d.name||'?',short:ten1(d.name),raw:{},d:{},S:MOI(),C:null,ov:{},ova:{},notes:{},t:0,b:null,bd:false,nap:0,co:false,thuoc:!g.em||g.em.includes(d.id)}));
@@ -232,7 +232,7 @@ function pres(st){const b=st.b,n=Date.now();if(!b)return ['no','chưa mở đề
 /* em có ở trang bài không, và từ đầu buổi đã rời tab mấy lần, tổng bao lâu (tính cả lần đang rời). Rê chuột vào dòng đó thấy từng lần.
    Dưới 3 giây (như lúc em tải lại trang) thì không tính
    (user, 2026-12-26: "sao bạn k track rời tab bao nhiêu lần, tổng thời gian bao nhiêu như ở giao diện cũ?") */
-const coMat=s=>{const p=pres(s),b=s.b,di=b&&b.s==='off'?Math.max(0,Date.now()-b.since):0,n=b?(b.n|0)-(b.s==='off'&&di<3e3?1:0):0,moc=t=>new Date(t).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+const coMat=s=>{const p=pres(s),b=s.b||s.b0,di=b&&b.s==='off'?Math.max(0,Date.now()-b.since):0,n=b?(b.n|0)-(b.s==='off'&&di<3e3?1:0):0,moc=t=>new Date(t).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
  return `<small class="${p[0]}">${p[1]}</small>${n?`<small class="lan" title="${esc([...(b.log||[]).map(([a,d])=>moc(a)+': '+durS(d)),...(di>=3e3?[moc(b.since)+': đang rời']:[])].join('\n'))}">Rời tab ${n} lần, <span>tổng ${durS((b.sum||0)+di)}</span></small>`:''}`};
 const diem=st=>{let d=0,c=0;ORD.forEach(x=>{const r=kq(st,x);if(r.co){c++;if(r.ok)d++}});return [d,c]};
 const rieng=t=>{const o=[],ac=[],x=t.x;if(t.t==='viet'){const s=emBai(t.e),A=coBai(t.e);if(!s)return '';const id=t.e.id;return `<div class="rg">${A.length>1?`<div class="ac">${A.map(z=>`<button type="button" class="b" data-bai="${z.id}" aria-pressed="${z===s}">Bài của ${esc(z.short)}</button>`).join('')}</div>`:''}${oNX(s,id,`Nhận xét cho ${s.short}`)}</div>`}
@@ -351,7 +351,7 @@ const nap=(st,raw)=>{st.raw=raw;st.S=nhap(D,raw);st.C=CH.voi(st.S);st.nap=1;st.b
 const chonDau=()=>{if(S.loc||STU.some(s=>!s.nap))return;S.loc=STU.some(s=>s.bd)&&TR.some(can)?'sai':'het';if(S.i<0)S.i=(DS()[0]||HET).i};
 STU.forEach(st=>{F.onSnapshot(D_(BO+'_progress',st.id),s=>{const x=s.exists()?s.data():{};nap(st,jp(x.data)||{});st.t=x.updated&&x.updated.toMillis?x.updated.toMillis():0;chonDau();veSau()},()=>{st.nap=1;chonDau();veSau();msg('Không đọc được bài của '+st.short+'. Kiểm tra mạng rồi tải lại trang.')});
  F.onSnapshot(D_(BO+'_review',st.id),s=>{const x=s.exists()?s.data():{},k=JSON.stringify([x.ov,x.notes]);st.co=!!(x.d||{})[MA];if(k===st.rk)return;const dau=st.rk===undefined;st.rk=k;st.ov={...(x.ov||{})};st.notes={...(x.notes||{})};if(!dau||Object.keys(st.ov).length)veSau()},()=>{});
- F.onSnapshot(D_('live_progress',st.id),s=>{const x=s.exists()?s.data():{},b=jp(x.data);if(!b||b.sid!==SID||b.u!==U)return;const up=x.updated&&x.updated.toMillis?x.updated.toMillis():Date.now();const ng=(b.log||[]).filter(x=>x[1]<3e3);st.b={...b,n:Math.max(0,(b.n|0)-ng.length),sum:Math.max(0,(b.sum||0)-ng.reduce((n,x)=>n+x[1],0)),log:(b.log||[]).filter(x=>x[1]>=3e3),since:b.since+(up-b.at),up};ben()},()=>{})});
+ F.onSnapshot(D_('live_progress',st.id),s=>{const x=s.exists()?s.data():{},b=jp(x.data);if(!b||b.sid!==SID||b.u!==U)return;const up=x.updated&&x.updated.toMillis?x.updated.toMillis():Date.now();const ng=(b.log||[]).filter(x=>x[1]<3e3),b1={...b,n:Math.max(0,(b.n|0)-ng.length),sum:Math.max(0,(b.sum||0)-ng.reduce((n,x)=>n+x[1],0)),log:(b.log||[]).filter(x=>x[1]>=3e3),since:b.since+(up-b.at),up};if(up<MO0-6e5)st.b0={...b1,s:'end'};else st.b=b1;/* b0: số đếm lúc trước trong ngày, em chưa vào lại: chỉ để xem, không tính là có mặt */ben()},()=>{})});
 if(!STU.length){S.loc='het';if(S.i<0)S.i=0}
 ve()};
 
@@ -852,7 +852,7 @@ ${'' /* báo cáo */}.ccR{background:#fff;border:1px solid #d9e3e8;border-radius
   let G=null;const GK=()=>'tc:log:'+window.__HWLESSON+':'+T.wire().code,keep=()=>{if(G)try{sessionStorage.setItem(GK(),J(G))}catch(e){}};
   const log=()=>{if(!G){const o=jp(sessionStorage.getItem(GK()));G=o&&Date.now()-o.last<3*36e5?o:{t0:Date.now(),last:Date.now(),seen:{},stars:[],acts:[],ex:{},on:{},off:{},txt:{}}}return G};
   const seen=()=>{if(!X.on())return;const g=log(),i=T.at().i;if(!g.seen[i]){g.seen[i]=Date.now();keep()}};
-  __CCX.act=a=>{const g=log();g.acts=g.acts.filter(x=>x.n!==a.n);g.acts.push(a);keep()};
+  __CCX.act=a=>{const g=log();g.acts=g.acts.filter(x=>x.n!==a.n);g.acts.push(a);keep();dispatchEvent(new Event('cc-act'))};
   let lastT=0;setInterval(()=>{if(!X.on())return lastT=0;const n=Date.now(),g=log(),d=lastT?Math.min(15,(n-lastT)/1000):0;lastT=n;g.last=n;g.len=(g.len||0)+d;stu().forEach(s=>{if(s.b&&s.b.s!=='end'&&n-s.b.up<9e4){g.on[s.id]=(g.on[s.id]||0)+d;g.off[s.id]=[s.b.n||0,Math.round((s.b.sum||0)/1000)]}});keep()},5000);
   addEventListener('tch-fit',()=>setTimeout(seen));
   /* ---------- khung chung ---------- */
@@ -908,7 +908,7 @@ ${'' /* báo cáo */}.ccR{background:#fff;border:1px solid #d9e3e8;border-radius
   let mpT=0,mpE=null,mpL='';const mpS=()=>{mpT=0;const v=mpE;const j=J(v);if(j===mpL)return;mpL=j;X.put('mp',v)},mpQ=()=>{if(!mpT)mpT=setTimeout(mpS,45)};
   function point(){mpL='';const w=W;w.addEventListener('pointermove',e=>{if(!(K||A&&SL())||!X.on())return;const c=e.target.closest('[data-cp]'),b=w.querySelector('.bd');if(!b.contains(e.target)){mpE=null;return mpQ()}const r=(c||b).getBoundingClientRect(),q=c&&'cpt' in c.dataset&&toC(c,e.clientX,e.clientY);
       mpE={k:c?c.dataset.cp:'w',d:e.buttons?1:0,...(q||{x:+((e.clientX-r.left)/r.width).toFixed(4),y:+((e.clientY-r.top)/(c?r.height:r.width)).toFixed(4)})};mpQ()},{passive:true});w.addEventListener('pointerleave',()=>{mpE=null;mpQ()})}
-  function finish(){A.cl=1;A.pm='';const g=log();g.acts=g.acts.filter(x=>x.n!==A.n);g.acts.push({n:A.n,k:A.k,t:A.t,an:A.an==null?null:OPT(A.an),u:Object.fromEntries(stu().map(s=>{const a=ansQ[s.id]||{},v=A.v1[s.id];return [s.id,{v:isT()?String(a.v||''):a.v===''||a.v==null?'':OPT(a.v),ok:good(s.id),v1:v?v.v:null,f:A.fx[s.id]??(v?v.f:null),ink:A.k==='text'&&!((A.bk[s.id]||{}).s||[]).length?null:((a.s||[]).length+((A.bk[s.id]||{}).s||[]).length)>0?[...(a.s||[]),...((A.bk[s.id]||{}).s||[])]:null}]}))});keep();pub();paintB()}
+  function finish(){A.cl=1;A.pm='';const g=log();g.acts=g.acts.filter(x=>x.n!==A.n);g.acts.push({n:A.n,k:A.k,t:A.t,an:A.an==null?null:OPT(A.an),u:Object.fromEntries(stu().map(s=>{const a=ansQ[s.id]||{},v=A.v1[s.id];return [s.id,{v:isT()?String(a.v||''):a.v===''||a.v==null?'':OPT(a.v),ok:good(s.id),v1:v?v.v:null,f:A.fx[s.id]??(v?v.f:null),...(isT()&&A.fx[s.id]!=null?{h:diff(String(a.v||''),A.fx[s.id])}:{}),ink:A.k==='text'&&!((A.bk[s.id]||{}).s||[]).length?null:((a.s||[]).length+((A.bk[s.id]||{}).s||[]).length)>0?[...(a.s||[]),...((A.bk[s.id]||{}).s||[])]:null}]}))});keep();pub();paintB()}
   function endQ(){if(A&&!A.cl)finish();A=null;ansQ={};hear.forEach(f=>f&&f());hear=[];keepA();X.put('q',null);X.put('mp',null);paintB()}
 
   /* ---------- 3. thưởng sao ---------- */
@@ -1027,11 +1027,13 @@ ${'' /* báo cáo */}.ccR{background:#fff;border:1px solid #d9e3e8;border-radius
     d.ls.filter(x=>x.done&&x.ok/x.done<.6).slice(0,2).forEach(x=>b.push(`Xem lại ${x.n} (${x.ok}/${x.all})`));if(d.ex&&d.ex.ot.length)b.push('Ôn lại: '+d.ex.ot.slice(0,3).join('; '));if(d.ex&&d.ex.f&&d.ex.f.b)b.push('Em còn chưa chắc: '+d.ex.f.b);return {a:a.join('\n'),b:b.join('\n'),c:''}}
   const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
   window.__CCREP=html;
+  /* kit/luu-buoi.js tự lưu cả buổi về trang của em. tx = lời nhắn: chỉ có khi thầy/cô đã sửa hoặc đã bấm gửi, gợi ý của máy chưa ai xem thì không đưa cho em */
+  window.__CCBUOI={log,data,tx:s=>{const g=log(),t=g.txt[s.id];return t&&((g.gui||{})[s.id]||J(t)!==J((g.tx0||{})[s.id]))?t:null}};
   const DR={};let who='',view='gv';
   function report(){if(!stu().length)return say('Chọn lớp trước đã.',1);const g=log();who=ST1(who)?who:stu()[0].id;/* gợi ý tự cập nhật theo số liệu mới, trừ khi thầy/cô đã sửa chữ */stu().forEach(s=>{const n=draft(data(s)),t0=g.tx0=g.tx0||{};if(!g.txt[s.id]||J(g.txt[s.id])===J(t0[s.id])){g.txt[s.id]={...n};t0[s.id]={...n}}});win('📋 Báo cáo buổi học',`<div class="seg" data-seg="u" ${stu().length<2?'hidden':''}>${stu().map(s=>`<button type="button" data-v="${H(s.id)}" class="${s.id===who?'on':''}">${H(s.short)}</button>`).join('')}</div>${seg('v',[['gv','Bản của bạn'],['hv','Bản gửi học viên'],['ph','Tin nhắn cho phụ huynh']],view)}<div class="rp"></div>`,'rp');
-    const x=$w('.xt');x.innerHTML='<button type="button" class="go">Gửi cho học viên</button>';x.firstChild.onclick=async e=>{const s=ST1(who),b=e.target;b.disabled=true;try{await T.put(s,{rep:{[g.t0]:J({...data(s),tx:g.txt[who]})}});b.textContent='✓ Đã gửi '+s.short;say('✓ Đã gửi báo cáo cho '+s.short+'. Em xem ngay trong trang bài.')}catch(er){b.disabled=false;say('Chưa gửi được báo cáo. Kiểm tra mạng rồi bấm lại.',1)}};segOn((n,v)=>{if(n==='u')who=v;else view=v;x.firstChild.disabled=false;x.firstChild.textContent='Gửi cho học viên';body()});body()}
+    const x=$w('.xt');x.innerHTML='<button type="button" class="go">Gửi cho học viên</button>';x.firstChild.onclick=async e=>{const s=ST1(who),b=e.target;b.disabled=true;try{await T.put(s,{rep:{[g.t0]:J({...data(s),tx:g.txt[who]})}});b.textContent='✓ Đã gửi '+s.short;(g.gui=g.gui||{})[s.id]=1;keep();dispatchEvent(new Event('cc-tx'));say('✓ Đã gửi báo cáo cho '+s.short+'. Em xem ngay trong trang bài.')}catch(er){b.disabled=false;say('Chưa gửi được báo cáo. Kiểm tra mạng rồi bấm lại.',1)}};segOn((n,v)=>{if(n==='u')who=v;else view=v;x.firstChild.disabled=false;x.firstChild.textContent='Gửi cho học viên';body()});body()}
   function body(){const g=log(),s=ST1(who),d=data(s),t=g.txt[who],z=$w('.rp');if(view==='ph'){const h=msgP(d,t);z.innerHTML=`<div class="nar"><p class="hint">Sửa lại nếu cần, rồi chép sang Zalo. Trang không tự gửi tin.</p><textarea class="i" rows="18">${H(h)}</textarea><div class="bt"><button type="button" class="go">Chép tin nhắn</button></div></div>`;z.querySelector('button').onclick=async e=>{const ta=z.querySelector('textarea');try{await navigator.clipboard.writeText(ta.value)}catch(x){ta.select();document.execCommand('copy')}e.target.textContent='✓ Đã chép'};return}
-    z.innerHTML=(view==='gv'?`<div class="nar" style="margin-bottom:18px"><p class="hint">Ba ô này đã điền sẵn gợi ý từ số liệu buổi học. Bạn sửa lại, mỗi dòng là một ý.</p>${[['a','👍 Điểm tốt hôm nay'],['b','🎯 Cần luyện thêm'],['c','➡️ Buổi sau']].map(([k,l])=>`<label class="f" for="ccx${k}">${l}</label><textarea class="i" id="ccx${k}" data-t="${k}" rows="${k==='c'?2:3}" style="margin-bottom:11px" ${k==='c'?'placeholder="Ví dụ: Học Lesson 2, em chuẩn bị 3 câu về kế hoạch cuối tuần."':''}>${H(t[k])}</textarea>`).join('')}</div>`:'')+html({...d,tx:t},view==='gv');z.oninput=e=>{const k=e.target.dataset.t;if(!k)return;t[k]=e.target.value;keep();z.querySelector('.ccR').outerHTML=html({...d,tx:t},true)}}
+    z.innerHTML=(view==='gv'?`<div class="nar" style="margin-bottom:18px"><p class="hint">Buổi học đã tự lưu vào trang của em. Ba ô này đã điền sẵn gợi ý từ số liệu buổi học, bạn sửa lại, mỗi dòng là một ý. Em chỉ thấy lời nhắn khi bạn đã sửa hoặc bấm gửi.</p>${[['a','👍 Điểm tốt hôm nay'],['b','🎯 Cần luyện thêm'],['c','➡️ Buổi sau']].map(([k,l])=>`<label class="f" for="ccx${k}">${l}</label><textarea class="i" id="ccx${k}" data-t="${k}" rows="${k==='c'?2:3}" style="margin-bottom:11px" ${k==='c'?'placeholder="Ví dụ: Học Lesson 2, em chuẩn bị 3 câu về kế hoạch cuối tuần."':''}>${H(t[k])}</textarea>`).join('')}</div>`:'')+html({...d,tx:t},view==='gv');z.oninput=e=>{const k=e.target.dataset.t;if(!k)return;t[k]=e.target.value;keep();clearTimeout(DR.h);DR.h=setTimeout(()=>dispatchEvent(new Event('cc-tx')),2500);z.querySelector('.ccR').outerHTML=html({...d,tx:t},true)}}
   function msgP(d,t){const p=[];p.push(`Báo cáo buổi học ${DAY(d.at)}`,`Học viên: ${d.nm}`,`Bài học: ${d.u}`,`Thời gian có mặt: ${d.min} phút`);if(d.kq.r[1]){p.push(`Làm lần đầu: đúng ${d.kq.r[0]}/${d.kq.r[1]} câu.`);if(d.kq.s!=null)p.push(`Sau khi làm lại câu sai: đúng ${d.kq.s}/${d.kq.r[1]} câu.`)}if(d.st.length)p.push(`Số sao trong buổi: ${d.st.reduce((n,x)=>n+(LVO[x[0]]||[0,0,0])[2],0)}.`);p.push('');const a=lines(t.a),b=lines(t.b);if(a.length)p.push('Điểm tốt hôm nay:',...a.map(x=>'- '+x),'');if(b.length)p.push('Cần luyện thêm:',...b.map(x=>'- '+x),'');if(d.nw.length)p.push('Từ mới: '+d.nw.map(x=>x.w).join(', '),'');if(d.hw.length)p.push('Bài về nhà:',...d.hw.map(x=>`- ${x.t}${x.due?' (hạn '+x.due.split('-').reverse().slice(0,2).join('/')+')':''}`),'');if(t.c.trim())p.push('Buổi sau: '+t.c.trim().replace(/\n/g,' '));return p.join('\n').trim()}
   /* ---------- nối lại, dừng ---------- */
   addEventListener('cc-re',()=>{seen();if(!A){const o=jp(sessionStorage.getItem('tc:q:'+T.wire().code));if(o&&o.A&&Date.now()-o.A.n<36e5){A=o.A;ansQ=o.ansQ||{};tune();paintB()}}if(A)pub();if(OB.size){sendB();sendP()}const g=log();if(kqOn){kqJ='';guiKQ()}else if(g.ex.n&&!g.ex.xg&&Date.now()-g.ex.n<2*36e5){const o=goiX(g.ex);if(o)X.put('ex',o);hearX()}});
@@ -1609,6 +1611,83 @@ const nhanD=v=>{v=v||{};const cu=D,cuTat=tat();D=v;if(tat()){ve0();giau();return
 window.__BAODONG={nhan:nhanD,keu:()=>!!K&&san()};if(window.__BDC!==undefined)nhanD(window.__BDC);
 let ng=false;const nghe=async()=>{if(ng||!window.FB||!FB.watch||!FB.who||!FB.user)return;ng=true;try{const p=await FB.who(FB.user.uid);if(p&&p.cls)FB.watch('hw_board','c_'+p.cls,d=>nhanD((d||{}).bd));else ng=false}catch(e){ng=false}};
 const hN=setInterval(()=>{if(ng)clearInterval(hN);else if(window.__LIVE)nghe()},1000);
+})();
+
+/* TỰ LƯU BUỔI HỌC. Chỉ chạy ở máy giáo viên khi đang dạy; chèn sau congcu.js và kho.js (kit/kho_ghep.py, kit/game-src/lam-de/build.py).
+   User, 2026-12-27: "những gì trong buổi học sẽ được lưu lại hết và về trang của em, tôi và em đều xem đc". Xem lại ở Góc học và trang giáo viên: kit/homework/buoi.js.
+   Lưu trong lúc dạy (đóng tab, mất điện vẫn còn), không phải bấm gì. Luật Firestore không đổi: bộ …_review thì giáo viên ghi, em chỉ đọc tài liệu mang mã của mình.
+     buoi_review/<uid>.b.<t0>            JSON mục lục một buổi {at,end,l,u,p,min,v: 1 = em vắng,kq:[đúng lần đầu,tổng,sau khi làm lại],sao,con: số câu còn sai,c: lời dặn buổi sau,ns: số slide,pt: số phần}
+     buoi<t0 hệ 36>_review/<uid>         {r: nén(báo cáo, xem data() trong congcu.js), s:{<mã slide>: nén(slide)}, m:{<mã slide>: JSON [tên, phần, lúc mở, lúc lưu]}}; đầy thì sang buoi<t0>x1_review, x2…
+     bk<mã>_review/<uid>.c               nén(kiểu dáng của trang bài) · bh<mã>_review/<uid>.s  một hình. Nhiều buổi dùng chung nên chỉ lưu một lần
+   nén = gzip rồi base64. t0 = lúc bắt đầu buổi theo nhật ký của congcu.js, tải lại trang giữa buổi vẫn là buổi đó.
+   Slide {h: khung slide, c: lớp của body, w,H,W, v: ô đang có chữ, k: nét bút, y: chỗ đang cuộn, g: mã kiểu dáng, f: địa chỉ phông}. Slide lưu lúc thầy/cô rời đi, tức là đã hiện đáp án và có nét bút; che đáp án lại thì vẫn giữ bản đã hiện.
+   Slide đang chiếu bài của riêng một em thì chỉ lưu cho em đó. Chưa em nào vào thì chưa lưu gì, để buổi thầy/cô mở thử không thành rác. */
+(function(){
+const T=window.__TCH,X=window.__CCT,B=window.__CCBUOI;if(!T||!X||!B||!T.doc||!T.note||typeof CompressionStream==='undefined')return;
+const J=JSON.stringify,jp=x=>{try{return JSON.parse(x)}catch(e){return null}},U=window.__HWLESSON,DAY=85e4,TK=()=>'lb:'+(T.wire().code||'');
+const gz=async s=>{const a=new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());let o='';for(let i=0;i<a.length;i+=32768)o+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(o)};
+const bam=s=>{let a=2166136261,b=5381;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c}return (a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0')};
+/* N = slide của buổi {<mã>: {t,sec,at,o: slide,n: số chỗ đã hiện,css,im:[mã hình],vw}} · M = mỗi em đã lưu tới đâu · KHO = kiểu dáng, hình đã gặp */
+let t0=0,N={},M={},KHO={},hien='',dirty=false,tm=0,dau=0,gian=12,dang=null,cho=false,cuoi=false,loi=0,rTm=0;
+
+/* ---------- chụp slide ---------- */
+const nh=new WeakMap(),hinh=e=>{const s=e.getAttribute('src'),o=nh.get(e);if(o&&o[0]===s)return o[1];const k=bam(s);nh.set(e,[s,k]);if(!KHO['h'+k])KHO['h'+k]={s};return k};
+let kd=null;function kieu(){if(kd&&Date.now()-kd.at<3000)return kd;const L=[...document.querySelectorAll('style:not([data-rieng])')].filter(e=>e.id!=='tCss'),f=[...document.querySelectorAll('link[rel=stylesheet]')].map(e=>e.href),k=L.reduce((n,e)=>n+e.textContent.length,0)+'|'+L.length;
+  if(!kd||kd.k!==k){const s=L.map(e=>e.textContent).join('\n')+'\n'+((document.getElementById('tCss')||{}).textContent||'');kd={k,g:bam(s),f};KHO['k'+kd.g]={s}}kd.at=Date.now();return kd}
+function chup(){dirty=false;clearTimeout(tm);tm=0;if(!X.on()||X.busy())return;const R=X.root(),A=T.at();if(!R||A.i<0)return;const d=T.deck(A.i);if(!d)return;
+  const id=new Map(),im=new Set(),I=document.implementation.createHTMLDocument('');let so=0;
+  const chep=n=>{if(n.nodeType===3)return I.createTextNode(n.data);if(n.nodeType!==1||/^(script|style|iframe)$/i.test(n.localName))return null;const c=I.createElementNS(n.namespaceURI,n.localName);
+    for(const a of n.attributes){if(/^on/i.test(a.name)||a.name==='title')continue;if(a.name==='src'&&n.localName==='img'){if(a.value.startsWith('data:')){const k=hinh(n);im.add(k);c.setAttribute('data-h',k)}else c.setAttribute('src',n.src);continue}if(a.name==='src')continue;try{c.setAttribute(a.name,a.value)}catch(e){}}
+    id.set(n,++so);c.setAttribute('data-m',so);if(!n.getClientRects().length&&getComputedStyle(n).display==='none')return c;if(n.localName!=='textarea')for(const k of n.childNodes){const x=chep(k);if(x)c.appendChild(x)}return c};
+  const h=chep(R),g=n=>id.get(n)||0,v={},y=[];
+  R.querySelectorAll('input,textarea,select').forEach(e=>{if(id.has(e)&&e.getClientRects().length)v[g(e)]=e.localName==='select'?e.selectedIndex:/checkbox|radio/.test(e.type)?e.checked:e.value});
+  R.querySelectorAll('[data-pane]').forEach(e=>{if(id.has(e)&&e.scrollTop)y.push([g(e),+(e.scrollTop/Math.max(1,e.scrollHeight-e.clientHeight)).toFixed(4)])});
+  /* chỗ neo của nét bút, cùng khuôn với kit/mirror.js point(): phần tử + số chữ tính trên các đoạn chữ con trực tiếp */
+  const diem=(n,o)=>{if(n.nodeType===3){let k=o;for(let p=n.previousSibling;p;p=p.previousSibling)if(p.nodeType===3)k+=p.length;return {m:g(n.parentNode),o:k}}const c=n.childNodes[o];return !c?{m:g(n),z:1}:c.nodeType===3?diem(c,0):c.nodeType===1?{m:g(c),b:1}:{m:g(n),z:1}};
+  const k=T.ink?T.ink.list().map(x=>{if(!x||!x.n[0])return null;const{it,n,g:q}=x,{a,v,g:gg,kh,...o}=it;return {...o,...(gg&&q&&q.every(e=>e[0]&&e[0].nodeType===3)?{g:{...gg,s:diem(...q[0]),e:diem(...q[1])}}:{}),a:n[0].nodeType===3?diem(n[0],n[1]):{m:g(n[0]),b:1}}}).filter(Boolean):[];
+  const p=document.getElementById('tP'),ben=document.body.classList.contains('tN')&&p?p.offsetWidth:0,K=kieu(),ma='s'+A.i+(A.v?'v'+A.v:''),cu=N[ma];
+  let mo=R.querySelectorAll('.sl :is([data-s],.ly,li).on,.sl .o.dung,#khS [data-h].on').length;try{mo+=T.ans?T.ans(A.i).length:0}catch(e){}
+  if(cu&&mo<cu.n&&k.length<=cu.o.k.length)return;   // vừa che đáp án lại: giữ bản đã hiện
+  const o={h:h.outerHTML,c:document.body.className.replace(/\btN\b/,'').trim(),w:innerWidth,H:innerHeight-56,W:innerWidth-(ben<innerWidth?ben:0),v,k,y,g:K.g,f:K.f},j=bam(J(o));if(cu&&cu.j===j)return;
+  const kh=A.i>=20000,td=kh&&R.querySelector('#khS h2'),em=A.v&&(T.stu().find(s=>s.id===A.v)||{}).short;let sub='';if(!kh&&T.wu&&d.ks.length===1)try{sub=String(T.lab(d.ks[0]))}catch(e){}
+  N[ma]={t:(kh?'Bài giảng'+(td&&td.textContent.trim()?': '+td.textContent.trim():''):d.t||'Slide').replace(/\s+/g,' ').slice(0,120)+(em?' · bài của '+em:''),sec:(kh?'Kho bài giảng':d.l?String(T.sec(d.l)||''):'').slice(0,80),sub:sub.length>3?sub.slice(0,110):'',at:cu?cu.at:Date.now(),o,j,n:mo,im:[...im],vw:A.v||''};hen()}
+/* đổi gì thì chụp ngay, dồn dập thì giãn ra theo thời gian một lần chụp (máy chậm chụp thưa hơn) và luôn chụp trạng thái cuối; bấm chuột hay phím thì chụp trước, vì ngay sau đó slide có thể đổi */
+const ban=()=>{if(!X.on())return;dirty=true;const c=()=>{const t=performance.now();chup();dau=performance.now();gian=Math.min(300,Math.max(12,(dau-t)*12))};if(performance.now()-dau>gian)c();else if(!tm)tm=setTimeout(c,gian)},truoc=()=>{if(dirty)chup()};
+let ob=null;const theo=()=>{if(ob||!X.root())return;ob=new MutationObserver(ban);ob.observe(X.root(),{subtree:true,childList:true,attributes:true,characterData:true})};
+['tch-ink','tch-fit'].forEach(k=>addEventListener(k,e=>{if(e.detail!=='cur')ban()}));addEventListener('input',ban,true);addEventListener('change',ban,true);
+addEventListener('pointerdown',truoc,true);addEventListener('keydown',truoc,true);
+
+/* ---------- ghi ---------- */
+const coMat=s=>!!((B.log().on||{})[s.id]>0||s.b||s.got),ma36=n=>'buoi'+t0.toString(36)+(n?'x'+n:'')+'_review';
+/* mở lại sau khi tải lại trang: đọc xem buổi này đã lưu những gì, để không ghi quá cỡ một tài liệu */
+async function moEm(u){if(M[u])return M[u];const m={pt:1,co:[0],s:{},r:'',x:''},o=await T.doc('buoi_review',u),e=o&&jp((o.b||{})[t0]);if(e){m.pt=e.pt||1;m.ns=e.ns;m.sl={};for(let i=0;i<m.pt;i++){const d=await T.doc(ma36(i),u)||{};m.co[i]=J(d).length;for(const k in d.s||{}){m.s[k]={pt:i,n:d.s[k].length};m.sl[k]=1}}}return M[u]=m}
+const daCo=(u,k)=>{const L=jp(localStorage.getItem('lb:co'))||{};return !!L[u+k]},nhoCo=(u,k)=>{try{const L=jp(localStorage.getItem('lb:co'))||{};L[u+k]=1;localStorage.setItem('lb:co',J(L))}catch(e){}};
+async function nho1(u,k){if(daCo(u,k))return;const x=KHO[k];if(!x)return;if(k[0]==='k'){x.z=x.z||await gz(x.s);if(x.z.length<1e6)await T.note('b'+k+'_review',u,{c:x.z})}
+  else{if(x.s.length>9e5&&!x.z)x.z=await new Promise(r=>{const i=new Image();i.onload=()=>{const q=Math.min(1,1500/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*q;c.height=i.height*q;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.82))};i.onerror=()=>r('');i.src=x.s});const s=x.z||x.s;if(s&&s.length<1e6)await T.note('b'+k+'_review',u,{s})}nhoCo(u,k)}
+function bao(s){const d=B.data(s),v=coMat(s)?0:1;return {...d,...(v?{min:0,v:1,wr:[],ls:[],act:[],ex:null}:{}),tx:B.tx(s)}}
+async function luuEm(s,kemBC){const u=s.id,m=await moEm(u),v=[];
+  for(const k of Object.keys(N)){const x=N[k];if(x.vw&&x.vw!==u)continue;const c=m.s[k];if(c&&c.j===x.j)continue;const j=x.j;await nho1(u,'k'+x.o.g);for(const h of x.im)await nho1(u,'h'+h);
+    const z=x.z&&x.zj===j?x.z:(x.zj=j,x.z=await gz(J(x.o))),n=z.length+300;if(n>DAY)continue;let p=c?c.pt:m.pt-1;if(m.co[p]-(c?c.n:0)+n>DAY){p=m.pt-1;if(p===(c?c.pt:-1)||m.co[p]+n>DAY){p=m.pt++;m.co[p]=0}}
+    v.push([p,k,z,J([x.t,x.sec,x.at,Date.now(),x.sub]),j,n]);m.co[p]+=n-(c&&c.pt===p?c.n:0);m.s[k]={pt:p,n,j:c&&c.j}}
+  const G={};v.forEach(([p,k,z,t])=>{const g=G[p]=G[p]||{s:{},m:{}};g.s[k]=z;g.m[k]=t});let mx='';
+  if(kemBC||v.length||!m.x){const d=bao(s),r=J({...d,end:0}),ns=Object.keys(m.s).length;if(r!==m.r){const g=G[0]=G[0]||{};g.r=await gz(J(d));m.rm=r}
+    mx=J({at:t0,end:d.end,l:U,u:d.u,p:location.origin+location.pathname,min:d.min,...(d.v?{v:1}:{}),kq:[d.kq.r[0],d.kq.r[1],d.kq.s],sao:d.st.length?d.st.map(x=>x[0]):[],con:d.kq.r[1]?(d.kq.r[1]-(d.kq.s!=null?d.kq.s:d.kq.r[0])):0,tu:d.nw.length,c:(d.tx&&d.tx.c||'').slice(0,400),ns,pt:m.pt})}
+  await Promise.all(Object.entries(G).map(([p,g])=>T.note(ma36(+p),u,g)));v.forEach(([,k,,,j])=>m.s[k].j=j);if(m.rm)m.r=m.rm;
+  const ss=mx.replace(/"end":\d+,/,'');if(mx&&ss!==m.x){await T.note('buoi_review',u,{b:{[t0]:mx}});m.x=ss}}
+function hen(ms){if(rTm)return;rTm=setTimeout(()=>{rTm=0;luu()},ms===undefined?3000:ms)}
+/* mỗi lúc một lượt ghi; đang ghi mà có thêm thì ghi tiếp lượt nữa */
+async function luu(bc){if(bc)cho='bc';if(dang){cho=cho||1;return dang}if(!t0||!T.stu().some(coMat))return;
+  dang=(async()=>{let k=0;do{const b=cho==='bc'||bc;cho=false;bc=0;const R=await Promise.allSettled(T.stu().map(s=>luuEm(s,b))),h=R.filter(r=>r.status==='rejected');if(h.length){console.warn('lưu buổi',h[0].reason);loi++;if(loi===1||cuoi)T.msg('Chưa lưu được buổi học. Trang sẽ tự lưu lại khi có mạng.');if(++k>(cuoi?6:0)){setTimeout(()=>hen(0),8000);return false}await new Promise(r=>setTimeout(r,2500));cho='bc'}else{loi=0}}while(cho);return true})();
+  try{return await dang}finally{dang=null}}
+
+/* ---------- bắt đầu, đang dạy, dừng ---------- */
+function batDau(){const n=B.log().t0;if(n!==t0||hien!==TK()){t0=n;hien=TK();N={};M={}}cuoi=false;theo();ban()}
+addEventListener('cc-re',batDau);if(X.on())batDau();
+setInterval(()=>{if(X.on()){if(!t0)batDau();theo();luu(1)}},45e3);['tch-thu','cc-act','cc-tx'].forEach(k=>addEventListener(k,()=>{if(t0)setTimeout(()=>luu(1),k==='cc-tx'?0:500)}));
+addEventListener('tch-end',()=>{if(!t0)return;chup();if(ob){ob.disconnect();ob=null}clearTimeout(tm);tm=0;if(!T.stu().some(coMat))return;cuoi=true;setTimeout(async()=>{if(await luu(1)){cuoi=false;T.msg(`✓ Đã lưu buổi học vào trang của ${T.stu().length===1?T.stu()[0].short:'các em'}.`)}},30)});
+addEventListener('tch-join',()=>{t0=0;N={};M={};if(ob){ob.disconnect();ob=null}});addEventListener('pagehide',()=>{if(X.on()){chup();luu(1)}});
+addEventListener('beforeunload',e=>{if(cuoi&&dang)e.preventDefault()});
+window.__LUUB={luu:()=>luu(1),chup,xem:()=>({t0,N,M,KHO})};   // để kiểm thử
 })();
 
 /* HỌC SINH TỰ THÊM TỪ NGAY LÚC THẦY/CÔ DẠY

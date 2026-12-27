@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><script id="vchk">(function(){var V='20261227114725';window.__BUILD=V;
+<html lang="vi"><head><script id="vchk">(function(){var V='20261227123005';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -356,7 +356,7 @@ textarea{width:100%;border:1.5px solid var(--edge);background:#fff;border-radius
 <nav class="pop" id="menu" hidden><button data-go="home">Trang đầu</button><button data-go="res">Kết quả</button><button data-am></button></nav>
 <div class="pop" id="map" role="dialog" aria-label="Tất cả câu" hidden></div><div id="toast" role="status" hidden></div>
 <script>window.__FB={"apiKey":"AIzaSyDHsz_8Qt47_v88vM6rB9b02da2q3Ymw1g","authDomain":"ielts-selfstudy.firebaseapp.com","databaseURL":"https://ielts-selfstudy-default-rtdb.firebaseio.com","projectId":"ielts-selfstudy","storageBucket":"ielts-selfstudy.firebasestorage.app","messagingSenderId":"43736525563","appId":"1:43736525563:web:087e59b0e3f2af8e6e5e5e"};
-window.__LOPJS="lop.js?v=b6800cd8";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&]teach=/.test(location.search))window.__hww=1;
+window.__LOPJS="lop.js?v=2bd538c7";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&]teach=/.test(location.search))window.__hww=1;
 window.__GOC="https://phamxuanquang271.github.io/homework/";window.__GOCD="https://phamxuanquang271.github.io/homework/";
 /* Chặn dán / kéo thả chữ vào ô nhập câu trả lời (tránh chép từ nguồn bên ngoài).
    Nội dung bài vẫn bôi đen, sao chép, chuột phải bình thường. Ô tìm kiếm (type=search) vẫn dán được.
@@ -1387,15 +1387,37 @@ return {thanhNghe,veNghe,chuTF,L,esc,fmt,BL,stem,ipa,paIpa,EX,IT,ORD,LU,ty,norm,
    Có mặt: live_progress/<uid>.data = {s:'on'|'blur'|'off'|'end', since, at, n, sum, log, sid, u, tk}, cùng khuôn với kit/live.js. */
 window.__HOC=({F,db,uid,cls,U,LU,DE})=>{
 const D_=(c,i)=>F.doc(db,c,i),mk=(id,c,h)=>{const e=document.createElement('div');e.id=id;e.className=c||'';e.innerHTML=h||'';return e};
-let CD=null,nap=null,B=null,gone=false,TT=null,TB=null,NOW=()=>Date.now(),dau=true;
+let CD=null,nap=null,TT=null,TB=null,NOW=()=>Date.now(),dau=true;
 /* bốn tệp dạy học nặng hơn cả trang này: chỉ tải khi thật sự có buổi dạy */
 const mo=()=>nap||(nap=new Promise((ok,hong)=>{const s=document.createElement('script');s.src=window.__LOPJS;s.onerror=()=>{nap=null;s.remove();hong()};s.onload=()=>{const cu=window.__HWLESSON;window.__HWLESSON=U;window.FB=window.FB||{user:{uid}};try{tuEm();window.__LOP_KIT();if(window.__NGH)__NGH.m()}finally{window.__HWLESSON=cu}ok()};document.head.append(s)}));
 /* ---------- có mặt ở trang ---------- */
-const BK='lvb:'+U+uid,where=()=>document.visibilityState==='hidden'?'off':document.hasFocus()?'on':'blur';
-function beat(s,force){if(!B||gone)return;const n=Date.now();s=s||where();if(s!==B.s){if(B.s==='off'){const d=n-B.since;B.sum+=d;B.log=[...B.log,[B.since,d]].slice(-20)}if(s==='off')B.n++;B.s=s;B.since=n}else if(!force)return;
-  B.at=n;try{sessionStorage.setItem(BK,JSON.stringify(B))}catch(e){}F.setDoc(D_('live_progress',uid),{data:JSON.stringify(B),updated:F.serverTimestamp()}).catch(()=>{})}
-function coMat(on,sid){if(!on){if(B){beat('end');B=null}return}if(B&&B.sid===sid)return;let o=null;try{o=JSON.parse(sessionStorage.getItem(BK))}catch(e){}B=o&&o.sid===sid?o:{s:'',since:Date.now(),n:0,sum:0,log:[],sid,u:U};beat(where(),true)}
-document.addEventListener('visibilitychange',()=>beat());addEventListener('focus',()=>beat());addEventListener('blur',()=>setTimeout(beat,300));addEventListener('pagehide',()=>{beat('off');gone=true});addEventListener('pageshow',()=>{gone=false;beat()});setInterval(()=>{if(CD)onC(CD);beat(null,true)},3e4);
+const guiLD=b=>{F.setDoc(D_('live_progress',uid),{data:JSON.stringify(b),updated:F.serverTimestamp()}).catch(()=>{})},docLD=async()=>{const s=await F.getDoc(D_('live_progress',uid));return s.exists()?JSON.parse(s.data().data):null};
+/*<ROITAB kit/game-src/lam-de/build.py chép nguyên khối này sang hoc.js. Mỗi trang tự khai guiLD(b): gửi lên live_progress/<uid>, docLD(): đọc lại, trả về promise
+   (user, 2026-12-27: "mỗi lần học sinh/tôi tải lại trang là mất dữ liệu rời tab hả bạn? tôi muốn dữ liệu k mất")
+   sid = mã buổi dạy, cùng một ngày là cùng một mã (teach.js, day.js), nên ai tải lại trang thì số đếm vẫn đi tiếp. Số đếm nằm ở localStorage; máy không có (mở máy khác, xoá dữ liệu) thì đọc lại từ máy chủ.
+   r: lần rời này là do trang bị đóng hoặc tải lại lúc em đang xem. Tải lại, hoặc quay lại trong 3 giây, thì không tính là rời tab.
+   lo: thầy/cô ngắt buổi (hoặc tải lại trang) đúng lúc em đang ở ngoài; nối lại ngay thì vẫn là một lần rời. */
+let B=null,gone=false,choP=0,dauT=true;const BK2=()=>'lvb:'+U+uid;
+const where=()=>document.visibilityState==='hidden'?'off':document.hasFocus()?'on':'blur';
+const luuB=()=>{try{localStorage.setItem(BK2(),JSON.stringify(B))}catch(e){}};
+function beat(s,force,dong){if(!B||!uid||gone)return;const n=Date.now();s=s||where();
+  if(s!==B.s){if(B.s==='off'){const d=n-B.since;B.sum+=d;B.log=[...B.log,[B.since,d]].slice(-20)}if(s==='off')B.n++;B.s=s;B.since=n;if(dong)B.r=1;else delete B.r}else if(!force)return;
+  B.at=n;luuB();guiLD(B)}
+function noiLai(o,sid){const n=Date.now(),tl=dauT&&(performance.getEntriesByType('navigation')[0]||{}).type==='reload';dauT=false;
+  if(!o||o.sid!==sid||o.u!==U)return {s:'',since:n,n:0,sum:0,log:[],sid,u:U};
+  const k={...o,log:o.log||[]},lo=o.lo,z=k.log[k.log.length-1];delete k.lo;delete k.r;
+  if(o.s==='off'&&o.r&&(n-o.since<3e3||tl&&n-o.since<6e4)){k.n=Math.max(0,o.n-1);k.s=''}
+  else if(o.s!=='end'&&n-o.at>18e5)k.s='end';/* lâu quá: không rõ em rời trong giờ học hay sau giờ, không cộng thời gian */
+  else if((o.s==='on'||o.s==='blur')&&n-o.at>45e3){k.n++;k.sum+=n-o.at;k.log=[...k.log,[o.at,n-o.at]].slice(-20);k.s=''}/* trang bị tắt ngang, không kịp báo */
+  else if(o.s==='end'&&lo&&n-o.at<6e4&&where()==='off'&&z&&z[0]===lo){k.log=k.log.slice(0,-1);k.sum-=z[1];k.s='off';k.since=lo}
+  return k}
+async function presence(on,sid){if(!on){choP=0;if(B){const lo=B.s==='off'?B.since:0;beat('end');if(lo){B.lo=lo;luuB()}B=null}return}
+  if(B&&B.sid===sid||choP===sid)return;let o=null;try{o=JSON.parse(localStorage.getItem(BK2()))}catch(e){}
+  if(!o||o.sid!==sid){choP=sid;o=await docLD().catch(()=>null);if(choP!==sid)return}
+  choP=0;B=noiLai(o,sid);beat(where(),true)}
+document.addEventListener('visibilitychange',()=>beat());addEventListener('focus',()=>beat());addEventListener('blur',()=>setTimeout(beat,300));addEventListener('pagehide',()=>{beat('off',false,true);gone=true});addEventListener('pageshow',()=>{gone=false;beat()});
+/*ROITAB>*/
+setInterval(()=>{if(CD)onC(CD);beat(null,true)},3e4);
 /* ---------- bài giao trên lớp ---------- */
 function gio(){if(!TB||!TT)return;const c=TB.querySelector('time'),e=TT.end,s=e?Math.max(0,Math.ceil((e-NOW())/1000)):0,w=!!e&&s>0&&s<=30,z=!!e&&!s,k=z&&!!TT.lock,x=s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Hết giờ',dm=TT.wu?LU.lam.dem():0,m=k?'Hết giờ, bài đã khoá. Em chờ thầy/cô chữa bài nhé':z?'Hết giờ rồi, em chờ thầy/cô chữa bài nhé':w&&TT.lock?'Sắp hết giờ, bài sẽ khoá lại':TT.wu?'Em làm lại các câu đã sai'+(dm[1]?` · ${dm[0]}/${dm[1]}`:''):'Thầy/cô giao: '+TT.t,f=TB.firstChild;
   c.hidden=!e;if(c.textContent!==x)c.textContent=x;if(f.textContent!==m)f.textContent=m;TB.classList.toggle('sap',w);TB.classList.toggle('het',z);LU.lam.khoa(k);if(z&&!TT.dg){TT.dg=1;LU.ngay()}}
@@ -1433,7 +1455,7 @@ let TUC=null,tt=0;function tuMoi(d){const L=(d.words||[]).filter(w=>w&&w.w&&w.u=
   e.textContent=N.length?'Thầy/cô vừa thêm vào sổ từ của em: ':'Thầy/cô cũng thêm từ này, sổ từ của em chỉ giữ một: ';(N.length?N:co).slice(-3).forEach((w,i)=>{const b=document.createElement('b');b.textContent=w.w;b.lang='en';e.append(i?', ':'',b,w.m&&w.m.vi?' ('+w.m.vi+')':'')});(document.querySelector('#mrD[open]')||document.body).append(e);e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,7000)}
 /* ---------- buổi dạy ---------- */
 let MB=null;const moi=v=>{if(!v){if(MB){MB.remove();MB=null}return}if(!MB){MB=document.createElement('a');MB.id='lopM';document.body.append(MB)}MB.href=v.p;MB.textContent='';const s=document.createElement('span');s.textContent='Thầy/cô đang dạy: '+(v.n||'đề khác');const b=document.createElement('b');b.textContent='Vào';MB.append(s,b)};
-function onC(d){if(!d)return;CD=d;window.__BDC=d.bd||{};if(window.__BAODONG)__BAODONG.nhan(d.bd);/* chuông rời tab: kit/bao-dong.js */tuMoi(d);const v=d.live||{},con=!!(v.on&&Date.now()-v.at<6e5),on=con&&v.u===U;if(on&&!window.__LIVE)LU.bao('Đang học cùng thầy/cô. Thầy/cô thấy bài em làm, và biết khi em rời trang này.');window.__LIVE=on;coMat(on,v.sid||0);
+function onC(d){if(!d)return;CD=d;window.__BDC=d.bd||{};if(window.__BAODONG)__BAODONG.nhan(d.bd);/* chuông rời tab: kit/bao-dong.js */tuMoi(d);const v=d.live||{},con=!!(v.on&&Date.now()-v.at<6e5),on=con&&v.u===U;if(on&&!window.__LIVE)LU.bao('Đang học cùng thầy/cô. Thầy/cô thấy bài em làm, và biết khi em rời trang này.');window.__LIVE=on;presence(on,v.sid||0);
   if(on)mo().then(()=>{if(window.__LIVE)__MIR.follow(cls)}).catch(()=>LU.bao('Chưa vào được buổi học. Em kiểm tra mạng rồi tải lại trang nhé.'));else{if(window.__MIR)__MIR.follow('');if(dau)LU.lam.chot()}dau=false;moi(con&&!on&&/^\/[^/].*[?&]d=\w+$/.test(v.p||'')?v:null)}
 F.onSnapshot(D_('hw_board','c_'+cls),s=>onC(s.exists()?s.data():null),()=>{});
 return {len(r){if(window.__CCS&&r)__CCS.rep(r.rep)}}};
@@ -1861,10 +1883,10 @@ async function dayDe(){const VE=window.__VE||'';let A,F,initializeApp;const veGV
     try{const [c,tat,b,n]=await Promise.all([doc('hw_board','c_'+LOPD),F.getDocs(F.collection(db,'hw_board')),doc(BO+'_banned',MA).catch(()=>null),doc('hw_review','nhde').catch(()=>null)]);if(!c)return man('Không thấy lớp này','Mở lại từ trang giáo viên.',veGV);
       const hs=tat.docs.map(d=>({id:d.id,...d.data()})).filter(d=>d.cls===LOPD&&!/^[cb]_/.test(d.id)).sort((x,y)=>String(x.name).localeCompare(String(y.name),'vi')),g=((n||{}).g||{})[MA]||{kieu:'day',K:[],P:[]};let goc=(b||{}).d||'';
       for(const s of hs){if(goc)break;const r=await doc(BO+'_review',s.id);goc=((r||{}).d||{})[MA]||''}
-      const D=pj(goc);if(!D)return man('Không thấy đề này','Có thể đề đã được thu lại. Mở lại từ Ngân hàng đề.',veGV);const lp=await Promise.all(hs.map(s=>doc('live_progress',s.id).catch(()=>null)));
+      const D=pj(goc);if(!D)return man('Không thấy đề này','Có thể đề đã được thu lại. Mở lại từ Ngân hàng đề.',veGV);
       await new Promise((ok,hong)=>{const s=document.createElement('script');s.src=window.__LOPJS;s.onload=ok;s.onerror=hong;document.head.append(s)});
       const tu=EXS(D).filter(e=>e.type==='nghe').flatMap(e=>e.items.map(i=>i.w));if(tu.length&&!window.GIONG&&window.__GOCD){const s=document.createElement('script');s.src=window.__GOCD+'giong-bai.js';s.onload=()=>{window.__TUB=window.__GOCD;if(window.GIONG)GIONG.pre(tu)};document.head.append(s)}
-      const st=document.querySelector('style[data-rieng]');if(st)st.remove();const U=window.__HWLESSON=BO+'~'+MA;window.__LOP_DAY();window.__DAYDE(D,{F,db,MA,BO,U,g,goc,hs,lp,lop:c,code:LOPD,nhap,MOI,ve:VE||'about:blank',tok:()=>auth.currentUser.getIdToken(),kit:window.__LOP_KIT,tu:window.__LOP_TU});
+      const st=document.querySelector('style[data-rieng]');if(st)st.remove();const U=window.__HWLESSON=BO+'~'+MA;window.__LOP_DAY();window.__DAYDE(D,{F,db,MA,BO,U,g,goc,hs,lop:c,code:LOPD,nhap,MOI,ve:VE||'about:blank',tok:()=>auth.currentUser.getIdToken(),kit:window.__LOP_KIT,tu:window.__LOP_TU});
       F.onSnapshot(F.doc(db,'hw_board','c_'+LOPD),s=>{if(s.exists())Object.assign(c,s.data())},()=>{})}
     catch(e){console.error(e);if($1('#main'))man('Chưa mở được đề','Kiểm tra mạng rồi tải lại trang.')}})}
 
