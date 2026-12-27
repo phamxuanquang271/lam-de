@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><script id="vchk">(function(){var V='20261228025124';window.__BUILD=V;
+<html lang="vi"><head><script id="vchk">(function(){var V='20261228041242';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -357,7 +357,7 @@ textarea{width:100%;border:1.5px solid var(--edge);background:#fff;border-radius
 <nav class="pop" id="menu" hidden><button data-go="home">Trang đầu</button><button data-go="res">Kết quả</button><button data-am></button></nav>
 <div class="pop" id="map" role="dialog" aria-label="Tất cả câu" hidden></div><div id="toast" role="status" hidden></div>
 <script>window.__FB={"apiKey":"AIzaSyDHsz_8Qt47_v88vM6rB9b02da2q3Ymw1g","authDomain":"ielts-selfstudy.firebaseapp.com","databaseURL":"https://ielts-selfstudy-default-rtdb.firebaseio.com","projectId":"ielts-selfstudy","storageBucket":"ielts-selfstudy.firebasestorage.app","messagingSenderId":"43736525563","appId":"1:43736525563:web:087e59b0e3f2af8e6e5e5e"};
-window.__LOPJS="lop.js?v=597e3e5f";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&](teach|sua)=/.test(location.search))window.__hww=1;
+window.__LOPJS="lop.js?v=2053e8f1";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&](teach|sua)=/.test(location.search))window.__hww=1;
 window.__GOC="https://phamxuanquang271.github.io/homework/";window.__GOCD="https://phamxuanquang271.github.io/homework/";
 /* Chặn dán / kéo thả chữ vào ô nhập câu trả lời (tránh chép từ nguồn bên ngoài).
    Nội dung bài vẫn bôi đen, sao chép, chuột phải bình thường. Ô tìm kiếm (type=search) vẫn dán được.
@@ -1408,7 +1408,7 @@ function gio(){if(!TB||!TT)return;const c=TB.querySelector('time'),e=TT.end,s=e?
   c.hidden=!e;if(c.textContent!==x)c.textContent=x;if(f.textContent!==m)f.textContent=m;TB.classList.toggle('sap',w);TB.classList.toggle('het',z);LU.lam.khoa(k);if(z&&!TT.dg){TT.dg=1;LU.ngay()}}
 setInterval(gio,250);
 const xong=()=>{if(!TB)return;TB.classList.add('roi');TB.lastChild.textContent='Đã báo thầy/cô';LU.ngay();if(B){B.tk=TT.n;beat(null,true)}};LU.xongLop=xong;
-window.__LIV={au(v){if(B&&B.au!==v){B.au=v;beat(null,true)}},task(t,now){if(now)NOW=now;if(t&&TT&&TT.n===t.n){TT.end=t.end;TT.lock=t.lock;return gio()}if(!t&&!TT)return;const nut=document.getElementById('luu');if(TT){document.querySelector('#top .c').before(nut);TB.remove();TB=null;LU.lam.ra()}
+window.__LIV={lam:()=>LU.lam.nv?LU.lam.nv():null,giao:()=>TT&&{end:TT.end,con:TT.end?TT.end-NOW():0},nv(v){if(B&&B.nv!==v){B.nv=v;beat(null,true)}},au(v){if(B&&B.au!==v){B.au=v;beat(null,true)}},task(t,now){if(now)NOW=now;if(t&&TT&&TT.n===t.n){TT.end=t.end;TT.lock=t.lock;return gio()}if(!t&&!TT)return;const nut=document.getElementById('luu');if(TT){document.querySelector('#top .c').before(nut);TB.remove();TB=null;LU.lam.ra()}
   TT=t||null;if(!t)return;TB=mk('lopT','','<span></span><time role="timer" aria-live="off" hidden></time><button type="button" class="b">Em làm xong</button>');TB.setAttribute('role','status');TB.lastChild.before(nut);TB.lastChild.onclick=xong;document.body.prepend(TB);if(B&&B.tk===t.n){TB.classList.add('roi');TB.lastChild.textContent='Đã báo thầy/cô'}LU.lam.vao(t.cua?t.cua[uid]||[]:t.ks||[],t.bv||[],t.n,!!t.wu);gio()}};
 /* câu nghe: thầy/cô bấm "Nghe" trên slide thì máy em cũng phát đúng từ đó */
 let ng=0;/* bài nghe, phụ đề, bài chép chính tả thầy/cô giao: kit/nghe.js (__NGSC) lo. Lời băng tải chưa xong thì giữ lại, tải xong gọi lai() */
@@ -1776,7 +1776,7 @@ LUU.lam={vao(ks,bv,n,lai){LOP={ks:new Set(ks),bv:new Set(bv),n,khoa:0,lai:lai?1:
  ra(){if(!LOP)return;NGH.dung();const L1=ORD.filter(trong);LOP.bv.forEach(id=>{if(words(id)&&!(S.nb[id]>=(S.m['L:'+id]||0))){S.nb[id]=Date.now();save('N:'+id)}});LOP=null;chamHet(L1);if(S.at==='xl')S.at=xong()?'res':'home';LUU.ngay();render()},khoa(k){if(!LOP||!!k===!!LOP.khoa)return;LOP.khoa=k?1:0;const t=$('#main').scrollTop;tmGiu(render);$('#main').scrollTop=t},chot(){if(!XEM&&chamHet(ORD.filter(x=>x.o&&!x.e.tm&&!x.e.au||S.lp[x.k]))){LUU.ngay();render()}}};
 /* mục Sửa lỗi sai (?sua=1): chỉ làm các câu ks; câu khác em đã làm mà sai thì điền sẵn đáp án đúng để đoạn văn đọc được, câu em chưa làm thì để trống, không lộ đáp án */
 LUU.lam.sua=ks=>{ORD.forEach(x=>{if(!ks.includes(x.k)&&x.k in S.d&&S.g[x.k]!==1){S.a[x.k]=canon(x);S.g[x.k]=1}});LUU.lam.vao(ks,[],1,1)};
-LUU.lam.dem=()=>{const T=LAI()?ORD.filter(trong):[];return [T.filter(graded).length,T.length]};LUU.lam.cham=k=>{const x=IT[k];return x&&S.a[k]!==undefined?check(x,S.a[k])?1:0:undefined};LUU.phat=w=>phat(w);LUU.bao=t=>toast(t);
+LUU.lam.nv=()=>{if(!LOP)return null;const T=ORD.filter(trong),l=!!LOP.lai;return {lam:T.filter(x=>graded(x)||coTL(x)).length,tong:T.length,lai:l,khoa:!!LOP.khoa,dung:l?T.filter(right).length:0,sai:l?T.filter(x=>graded(x)&&!right(x)).length:0}};LUU.lam.dem=()=>{const T=LAI()?ORD.filter(trong):[];return [T.filter(graded).length,T.length]};LUU.lam.cham=k=>{const x=IT[k];return x&&S.a[k]!==undefined?check(x,S.a[k])?1:0:undefined};LUU.phat=w=>phat(w);LUU.bao=t=>toast(t);
 LUU.ve=()=>{const a=document.activeElement;if(a&&a.matches&&a.matches('input.g,textarea,[data-hoi]')&&!a.readOnly)return chrome();const t=$('#main').scrollTop;tmGiu(render);$('#main').scrollTop=t};
 document.fonts.addEventListener('loadingdone',()=>$$('textarea[data-k]').forEach(grow));  // phông đậm chỉ tải khi dùng tới: tải xong thì đo lại
 };
