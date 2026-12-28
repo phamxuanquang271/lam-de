@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><script id="vchk">(function(){var V='20261228080948';window.__BUILD=V;
+<html lang="vi"><head><script id="vchk">(function(){var V='20261228164956';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -357,7 +357,7 @@ textarea{width:100%;border:1.5px solid var(--edge);background:#fff;border-radius
 <nav class="pop" id="menu" hidden><button data-go="home">Trang đầu</button><button data-go="res">Kết quả</button><button data-am></button></nav>
 <div class="pop" id="map" role="dialog" aria-label="Tất cả câu" hidden></div><div id="toast" role="status" hidden></div>
 <script>window.__FB={"apiKey":"AIzaSyDHsz_8Qt47_v88vM6rB9b02da2q3Ymw1g","authDomain":"ielts-selfstudy.firebaseapp.com","databaseURL":"https://ielts-selfstudy-default-rtdb.firebaseio.com","projectId":"ielts-selfstudy","storageBucket":"ielts-selfstudy.firebasestorage.app","messagingSenderId":"43736525563","appId":"1:43736525563:web:087e59b0e3f2af8e6e5e5e"};
-window.__LOPJS="lop.js?v=62a741f6";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&](teach|sua)=/.test(location.search))window.__hww=1;
+window.__LOPJS="lop.js?v=639deda6";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&](teach|sua)=/.test(location.search))window.__hww=1;
 window.__GOC="https://phamxuanquang271.github.io/homework/";window.__GOCD="https://phamxuanquang271.github.io/homework/";
 /* Chặn dán / kéo thả chữ vào ô nhập câu trả lời (tránh chép từ nguồn bên ngoài).
    Nội dung bài vẫn bôi đen, sao chép, chuột phải bình thường. Ô tìm kiếm (type=search) vẫn dán được.
@@ -1430,7 +1430,7 @@ const xaCho=()=>{clearTimeout(henC);cho().forEach(p=>xep(()=>cho().some(x=>x.at=
 /* thầy/cô vừa thêm đúng từ em đã tự thêm: giữ một, lấy nghĩa của thầy/cô, ghi là đã nhận để Góc học không chép thêm */
 const gopTu=L=>xep(()=>ghiSo((d,I)=>{let doi=false;const g=d.wgot=d.wgot||{};L.forEach(w=>{const x=emCo(I,w);if(!x)return;doi=true;g[w.id]=w.ed||1;if(x.id!==w.id){if(I.some(y=>y!==x&&y.id===w.id))return void I.splice(I.indexOf(x),1);x.f=x.f||x.w;x.w=w.w;x.id=w.id}if(w.m&&w.m.vi)x.m=w.m;delete x.em});return doi})).catch(()=>{});
 function tuEm(){if(window.__TUEM)return;const IT={};DE.secs.forEach(s=>s.ex.forEach(e=>(e.items||[]).forEach(x=>IT[e.id+'-'+x.n]=x)));
-  window.__TUEM={co:w=>tuGV(w)?'gv':tuSO(w)||cho().some(x=>nid(x.w)===nid(w))?'em':'',tuEm:w=>!!(tuSO(w)||{}).em,
+  window.__TUEM={nghe:w=>LU.phat(w),nghia:w=>{const g=tuGV(w)||tuSO(w);return g&&g.m||null},co:w=>tuGV(w)?'gv':tuSO(w)||cho().some(x=>nid(x.w)===nid(w))?'em':'',tuEm:w=>!!(tuSO(w)||{}).em,
    them({w,ctx,san,biet}){const p={w:san?san.w:biet?biet.w:w,f:san?san.f||'':biet&&biet.w!==w?w:'',m:san?san.m:biet?biet.m:null,ctx:ctx||'',src:'Em tự thêm · '+DE.ten,at:Date.now()};datCho([...cho(),p]);return xep(()=>luuTu(p)).catch(()=>{clearTimeout(henC);henC=setTimeout(xaCho,2e4);return {w:p.w,m:p.m}})},
    bo:w=>{const id=nid(w);datCho(cho().filter(x=>nid(x.w)!==id));return xep(()=>ghiSo((d,I)=>{const i=I.findIndex(x=>x.em&&cung(x,id));if(i<0)return false;I.splice(i,1)}))},
    san(o){const s=o&&o.closest('.sl[data-k]'),x=s&&IT[s.dataset.k],b=o&&o.querySelector('.ts');return x&&x.tu&&b?{...__TUCUA(x,+b.dataset.ts),an:!o.querySelector('.pa.on')}:null}};
