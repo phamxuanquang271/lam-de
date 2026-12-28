@@ -758,7 +758,7 @@ window.__LOP_KIT=()=>{
    ẩn hiện bảng kết quả hay đổi cỡ cửa sổ chỉ phóng to thu nhỏ cả slide, chữ không xuống dòng khác đi nên nét dài vẫn nằm đúng chữ.
    Giữ trong phiên làm việc của tab (sessionStorage), không ghi vào bài của học viên. Nét vẽ trên câu hỏi khi đang xem bài của một em chỉ hiện với bài em đó.
    g = nét gạch ngang một dòng chữ (gạch chân, gạch bỏ, tô): nhớ chữ đầu, chữ cuối nó chạy qua. Nơi chữ xuống dòng khác (trang của em, kit/chua.js) thì kẻ lại đúng dưới các chữ đó.
-   Tô (user, 2026-12-28: "highlight tôi thấy chưa ổn nè, màu bị có vấn đề"): g.hl = 1 là tô vào chính chữ, trọn từ, qua mấy dòng cũng được. Vẽ bằng CSS Custom Highlight nên nền nằm sau chữ và chữ đổi sang màu đậm,
+   Tô: g.hl = 1 là tô vào chính chữ, trọn từ, qua mấy dòng cũng được. Vẽ bằng CSS Custom Highlight nên nền nằm sau chữ và chữ đổi sang màu đậm,
    đọc được trên cả nền trắng lẫn nền màu. Kéo ở chỗ không có chữ thì vẫn là vệt tay. Nét tô lưu từ bản cũ (không có hl) vẽ như cũ.
    window.__INK: phần vẽ dùng chung, máy học viên cũng dùng khi "Chữa bài" (kit/mirror.js). */
 (function(){
@@ -777,6 +777,8 @@ const K=window.__INK={
   /* nét trên màn hình: [[điểm, x, y]]. Nét gạch mà chữ đã xuống dòng khác lúc vẽ thì thành từng đoạn thẳng dưới đúng các chữ đó. p = vị trí neo, p.L = lines() của nét gạch */
   net(it,p,z){const G=it.g,F=p.L,kep=v=>Math.max(-12,Math.min(12,v))*z;if(!G||!F||!F.length||(F.length===1&&Math.abs((F[0].r-F[0].l)/z-G.w)<=Math.max(4,G.w*.03)))return [[it.d,p.x,p.y]];
     return F.map((f,i)=>{const x=f.l+(i?0:kep(G.x[0])),x2=f.r+(i<F.length-1?0:kep(G.x[1]));return [[0,0,(x2-x)/z,0],x,f.t+G.y*(f.b-f.t)]})},
+  /* đúng chữ nằm dưới điểm (x, y): khung của số bài cỡ lớn cao hơn hình chữ nên hay trùm sang dòng bên cạnh, vì vậy lấy chữ có tâm gần điểm đó nhất */
+  duoi(D,x,y){const q=D.createRange(),h=f=>x>=f.left&&x<=f.right&&y>=f.top&&y<=f.bottom;let g=null,m=9;for(const e of D.elementsFromPoint(x,y))for(const n of e.childNodes){if(n.nodeType!==3||!n.data.trim())continue;q.selectNodeContents(n);if(![...q.getClientRects()].some(h))continue;for(let i=0;i<n.length;i++){q.setStart(n,i);q.setEnd(n,i+1);const f=q.getBoundingClientRect();if(!f.width||!h(f))continue;const d=Math.abs(y-(f.top+f.bottom)/2)/f.height;if(d<m){m=d;g=[n,i]}break}}return g},
   /* màu tô: nền nhạt, chữ đậm */
   TO:{'#d7372b':'#ffc4bb','#1463c4':'#b7d6ff','#1f8a4c':'#b5ecc8','#f5b800':'#ffe35a','#ffffff':'#ffffff'},
   to(doc,N){const w=doc.defaultView,H=w&&w.CSS&&w.CSS.highlights,ten=c=>'to'+c.slice(1);if(!H||!w.Highlight)return false;if(!doc.getElementById('inkTo')){const e=doc.createElement('style');e.id='inkTo';e.textContent=Object.entries(K.TO).map(([c,n])=>`::highlight(${ten(c)}){background-color:${n};color:#171a2b;text-decoration-color:#171a2b}`).join('');(doc.head||doc.body).append(e)}
@@ -822,6 +824,8 @@ function gach(l,r,u,b,z){if(r-l<16)return {};return under(()=>{const R=root(),y=
     return {g:{s:A(s[0],Math.min(s[1],s[0].length-1)),e:A(e[0],o1),y:+((y-f.t)/(f.b-f.t)).toFixed(3),w:f1((f.r-f.l)/z),x:[f1((l-f.l)/z),f1((r-f.r)/z)]}}})}
 /* tô: từ chữ ở điểm đầu tới chữ ở điểm cuối, lấy trọn từ. Điểm nào không nằm trên chữ, hoặc hai điểm ở hai cột khác nhau, thì trả về null */
 function toChu(x0,y0,x1,y1){return under(()=>{const R=root(),chu=(x,y)=>{let n,o;if(document.caretPositionFromPoint){const g=document.caretPositionFromPoint(x,y);if(g){n=g.offsetNode;o=g.offset}}else if(document.caretRangeFromPoint){const g=document.caretRangeFromPoint(x,y);if(g){n=g.startContainer;o=g.startOffset}}
+    /* chữ to bên cạnh trùm lên (số bài cỡ lớn) thì trình duyệt chỉ nhầm sang nó: tìm lại đúng chữ nằm dưới bút */
+    const g=K.duoi(document,x,y);if(g)[n,o]=g;
     if(!n||n.nodeType!==3||!n.data.trim()||!R.contains(n)||n.parentElement.closest('select,button,textarea'))return null;const q=document.createRange();q.selectNodeContents(n);const L=[...q.getClientRects()];if(!L.some(f=>y>f.top-f.height*.45&&y<f.bottom+f.height*.45&&x>f.left-f.height*1.2&&x<f.right+f.height*1.2))return null;return [n,Math.min(o,n.length-1)]};
     let a=chu(x0,y0),b=chu(x1,y1);if(!a||!b)return null;const pa=a[0].parentElement.closest('[data-pane]');if(pa!==b[0].parentElement.closest('[data-pane]'))return null;const q=a[0].compareDocumentPosition(b[0]);if(q&2||a[0]===b[0]&&a[1]>b[1])[a,b]=[b,a];
     const W=/[\p{L}\p{N}'’_-]/u;while(a[1]>0&&W.test(a[0].data[a[1]])&&W.test(a[0].data[a[1]-1]))a[1]--;while(b[1]<b[0].length-1&&W.test(b[0].data[b[1]])&&W.test(b[0].data[b[1]+1]))b[1]++;
@@ -2293,13 +2297,17 @@ const KHOI='.ch,p,li,td,th,h1,h2,h3,h4,dd,dt,.qt,.goi,.mau>span,.th';
 function gomChu(k){const N=[];let s='';const w=k.ownerDocument.createTreeWalker(k,4);for(let n;(n=w.nextNode());){N.push([n,s.length]);s+=n.data}return {s,N}}
 const diem=(B,i,cuoi)=>{for(let j=B.N.length;j--;){const [n,a]=B.N[j];if(cuoi?i>a:i>=a)return [n,Math.min(i-a,n.length)]}return [B.N[0][0],0]};
 /* chữ tiếng Anh: chỗ trang đã ghi lang="en"; chữ đậm trong lời giải; còn lại thì cả khối không có dấu tiếng Việt */
-function laAnh(n,k){const p=n.parentElement,l=p.closest('[lang]');if(l&&/^en/i.test(l.lang)&&k.ownerDocument.documentElement!==l)return true;if(l&&/^vi/i.test(l.lang)&&k.ownerDocument.documentElement!==l)return false;const b=p.closest('b,strong');return !VIET.test((b&&k.contains(b)?b:k).textContent)}
+function laAnh(n,k){const p=n.parentElement,l=p.closest('[lang]');if(l&&/^en/i.test(l.lang)&&k.ownerDocument.documentElement!==l)return true;if(l&&/^vi/i.test(l.lang)&&k.ownerDocument.documentElement!==l)return false;const b=p.closest('b,strong'),v=p.closest('.vi');if(b&&k.contains(b))return !VIET.test(b.textContent);if(v&&k.contains(v))return !VIET.test(v.textContent);/* câu tiếng Anh có lời dịch đứng ngay sau trong cùng đoạn: chỉ xét phần ngoài lời dịch */const q=k.cloneNode(true);q.querySelectorAll('.vi').forEach(e=>e.remove());return !VIET.test(q.textContent)}
 const chuO=(D,x,y)=>{if(D.caretPositionFromPoint){const c=D.caretPositionFromPoint(x,y);return c?[c.offsetNode,c.offset]:[]}const c=D.caretRangeFromPoint&&D.caretRangeFromPoint(x,y);return c?[c.startContainer,c.startOffset]:[]};
+/* hai mẩu chữ có dính liền thành một từ không: số bài "1" cạnh "Circle", tiêu đề cạnh câu sau đều là hai ô khác nhau */
+function noi2(B,p){const j=B.N.findIndex(q=>q[1]===p&&q[0].length);if(j<1)return true;let i=j-1;while(i>0&&!B.N[i][0].length)i--;const n=B.N[i][0],m=B.N[j][0];if(!n.length)return true;const g=n.ownerDocument.createRange(),f=(x,k)=>{g.setStart(x,k);g.setEnd(x,k+1);const L=g.getClientRects();return L[L.length-1]},u=f(n,n.length-1),v=f(m,0);return !!u&&!!v&&Math.abs(v.left-u.right)<2&&Math.min(u.bottom,v.bottom)-Math.max(u.top,v.top)>Math.min(u.height,v.height)*.5}
+/* chữ nằm đúng dưới con trỏ, khi trình duyệt chỉ sang chữ to bên cạnh (số bài cỡ lớn trùm lên) */
+const trongO=(D,e,x,y)=>window.__INK&&__INK.duoi(D,x,y);
 function timTu(X,Y){const m=M(),D=m&&m.doc(),fr=m&&m.frame();if(!D||!fr)return null;const r=fr.getBoundingClientRect(),z=m.k()||1,x=(X-r.left)/z,y=(Y-r.top)/z,e=D.elementFromPoint(x,y);if(!e)return null;
   /* nút "Sổ từ" trên điện thoại nhỏ hơn đầu ngón tay: cả đầu bên phải của hàng đều tính là nút */
   const ho=e.closest('.o'),nut=ho&&ho.querySelector('.ts.on');if(nut&&x>=nut.getBoundingClientRect().left-12)return {D,nut,hang:ho};if(e.closest('input,textarea,select,button,svg,canvas,.ten,.ai'))return null;
-  const [n,o]=chuO(D,x,y);
-  if(!n||n.nodeType!==3)return null;const k=n.parentElement.closest(KHOI)||n.parentElement;if(!laAnh(n,k))return null;const B=gomChu(k),i=(B.N.find(q=>q[0]===n)||[0,0])[1]+o;let a=i,b=i;while(a>0&&CHU.test(B.s[a-1]))a--;while(b<B.s.length&&CHU.test(B.s[b]))b++;
+  const [n,o]=trongO(D,e,x,y)||chuO(D,x,y);
+  if(!n||n.nodeType!==3)return null;const k=n.parentElement.closest(KHOI)||n.parentElement;if(!laAnh(n,k))return null;const B=gomChu(k),i=(B.N.find(q=>q[0]===n)||[0,0])[1]+o;let a=i,b=i;while(a>0&&CHU.test(B.s[a-1])&&noi2(B,a))a--;while(b<B.s.length&&CHU.test(B.s[b])&&(b===i||noi2(B,b)))b++;
   while(a<b&&/['’-]/.test(B.s[a]))a++;while(b>a&&/['’-]/.test(B.s[b-1]))b--;if(!/[A-Za-z]/.test(B.s.slice(a,b)))return null;
   const c={D,k,B,a,b,hang:k.closest('.o')};if(!khung(c).some(q=>x>=q.left-7&&x<=q.right+7&&y>=q.top-7&&y<=q.bottom+7))return null;return c}   // chạm vào khoảng trống thì thôi
 const khoang=c=>{const R=c.D.createRange();R.setStart(...diem(c.B,c.a));R.setEnd(...diem(c.B,c.b,1));return R},
@@ -2309,8 +2317,8 @@ const sach=s=>s.replace(/[\s\u00a0]+/g,' ').trim();
 /* câu chứa từ, chỗ trống thành dấu ba chấm */
 function cau(c){const s=c.B.s.replace(/\u00a0+/g,'…'),L=s.split(/(?<=[.!?][”"’')]?)\s+/);let p=0;for(const x of L){const i=s.indexOf(x,p);p=i+x.length;if(c.a>=i&&c.a<=p)return VIET.test(x)||sach(x).length>300||sach(x).split(' ').length<3?'':sach(x)}return ''}
 /* từ kế bên trái, phải trong cùng một câu */
-function ben(c,d){const s=c.B.s;if(d<0){let i=c.a-1;while(i>=0&&!CHU.test(s[i])){if(/[.!?;:]/.test(s[i])||s[i]==='\u00a0')return null;i--}if(i<0)return null;while(i>0&&CHU.test(s[i-1]))i--;return i}
-  let i=c.b;while(i<s.length&&!CHU.test(s[i])){if(/[.!?;:]/.test(s[i])||s[i]==='\u00a0')return null;i++}if(i>=s.length)return null;while(i<s.length&&CHU.test(s[i]))i++;return i}
+function ben(c,d){const s=c.B.s;if(d<0){let i=c.a-1;while(i>=0&&!CHU.test(s[i])){if(/[.!?;:]/.test(s[i])||s[i]==='\u00a0')return null;i--}if(i<0)return null;while(i>0&&CHU.test(s[i-1])&&noi2(c.B,i))i--;return i}
+  let i=c.b;while(i<s.length&&!CHU.test(s[i])){if(/[.!?;:]/.test(s[i])||s[i]==='\u00a0')return null;i++}if(i>=s.length)return null;i++;while(i<s.length&&CHU.test(s[i])&&noi2(c.B,i))i++;return i}
 const soTu=c=>c.t.split(' ').length;
 
 /* ---------- hiện ---------- */
@@ -2349,7 +2357,7 @@ const khoa=()=>(window.__NODICT||[]).some(f=>{try{return f()}catch(e){return fal
 const NG=new Set();let P0=null,G=null,giu=0,cuoi=null,doi=0;const oKhung=e=>{const d=document.getElementById('mrD');return !!d&&d.open&&!d.querySelector('#ccP')&&(e.target===d||!!(e.target.closest&&e.target.closest('#mrD .sg')))};
 const batDau=c=>{dong();C=G=c;c.chip=1;c.a0=c.a;c.b0=c.b;c.t=sach(c.B.s.slice(c.a,c.b));if(el)el.hidden=true;hop()};
 /* kéo tới đâu lấy trọn từ tới đó, trong cùng một khối chữ, tối đa 12 từ */
-function keo(X,Y){const c=G,f=M().frame().getBoundingClientRect(),z=M().k()||1,[n,o]=chuO(c.D,(X-f.left)/z,(Y-f.top)/z),q=n&&c.B.N.find(q=>q[0]===n);if(!q)return;let i=q[1]+o,a=i,b=i;const s=c.B.s;while(a>0&&CHU.test(s[a-1]))a--;while(b<s.length&&CHU.test(s[b]))b++;if(a===b)return;a=Math.min(a,c.a0);b=Math.max(b,c.b0);const t=sach(s.slice(a,b));if(t.split(' ').length>12||a===c.a&&b===c.b)return;c.a=a;c.b=b;c.t=t;hop()}
+function keo(X,Y){const c=G,f=M().frame().getBoundingClientRect(),z=M().k()||1,x=(X-f.left)/z,y=(Y-f.top)/z,e=c.D.elementFromPoint(x,y);const [n,o]=e&&trongO(c.D,e,x,y)||chuO(c.D,x,y),q=n&&c.B.N.find(q=>q[0]===n);if(!q)return;let i=q[1]+o,a=i,b=i;const s=c.B.s;while(a>0&&CHU.test(s[a-1])&&noi2(c.B,a))a--;while(b<s.length&&CHU.test(s[b])&&(b===i||noi2(c.B,b)))b++;if(a===b)return;a=Math.min(a,c.a0);b=Math.max(b,c.b0);const t=sach(s.slice(a,b));if(t.split(' ').length>12||a===c.a&&b===c.b)return;c.a=a;c.b=b;c.t=t;hop()}
 const chon=(x,y)=>{if(khoa())return null;const c=timTu(x,y);return c&&!c.nut?c:null};
 addEventListener('pointerdown',e=>{clearTimeout(giu);if(!oKhung(e)){P0=null;return}NG.add(e.pointerId);if(NG.size>1||e.button>0){P0=null;return}const tay=e.pointerType==='touch'||e.pointerType==='pen';P0={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),tay,c:tay?null:chon(e.clientX,e.clientY)};
   if(tay)giu=setTimeout(()=>{const p=P0,c=p&&chon(p.x,p.y);if(!c)return;batDau(c);try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}},420)},true);
