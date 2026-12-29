@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><script id="vchk">(function(){var V='20261229171006';window.__BUILD=V;
+<html lang="vi"><head><script id="vchk">(function(){var V='20261229183201';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -285,6 +285,22 @@ textarea{width:100%;border:1.5px solid var(--edge);background:#fff;border-radius
 .nxc{border-left:4px solid var(--pine)}.nxc small{display:block;font-weight:600;color:var(--pine)}
 @container (max-width:300px){.lo{align-items:stretch;flex-direction:column}.lo label{flex:none;max-width:none}.lo>i{display:none}}
 @media(max-width:560px){.lo label{max-width:none}.q>.bd .lo,.q>.bd .ng{grid-column:1/-1}.ng input.g{flex:1 1 9em;width:9em}}
+/* TÌM LỖI SAI: chạm vào từ ngay trong bài rồi sửa tại chỗ (tim-loi.js) */
+.lxr{position:relative}.tk{border-radius:.28em;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:.08em 0}
+@media(hover:hover){.lxr:not(.khoa) .tk:hover{background:var(--sel)}}
+.lxr.khoa .tk:not([data-k]){cursor:auto}.tk.dang{background:var(--pine)!important;color:#fff;box-shadow:0 0 0 .12em var(--pine)}
+.tk.mk{color:var(--mut);text-decoration:line-through;text-decoration-thickness:2px}.tk.mk.no{color:var(--bad)}.tk.sot{background:#fff0b8}
+.lxs{font-size:.66em;font-weight:700;line-height:1;vertical-align:.5em;margin-right:.25em;color:var(--mut);user-select:none}
+.lxi{text-decoration:none;font-weight:700;color:var(--pine);background:var(--sel);border-radius:.3em;padding:.06em .36em;margin-left:.3em;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lxi.ok{color:var(--ok);background:var(--okb)}.lxi.no{color:var(--bad);background:var(--badb)}
+.lxb{position:absolute;z-index:8;width:min(370px,100%);background:#fff;color:var(--ink);border-radius:16px;padding:12px;box-shadow:0 0 0 1.5px var(--line),0 14px 34px #1428243d;font:400 16px/1.4 var(--u)}
+.lxb .d1{display:flex;gap:8px}.lxb input{flex:1;min-width:0;border:2px solid var(--pine);border-radius:11px;padding:8px 12px;font-size:19px;font-weight:600;background:#fff}.lxb input:focus{outline:0;box-shadow:0 0 0 3px var(--sel)}
+.lxb .d2{display:flex;flex-wrap:wrap;gap:2px 4px;margin:7px -4px -5px}.lxb .d2 button{border:0;background:none;border-radius:9px;padding:0 9px;min-height:40px;font-size:15px;font-weight:600;color:var(--mut)}.lxb .d2 button:hover{background:var(--sand);color:var(--ink)}
+.hdl{color:var(--mut);font-size:.92em;margin:10px 0 0}
+.l5r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;border:0;background:none;text-align:left;padding:3px 0;min-height:40px;width:100%}.l5r s{color:var(--mut)}.l5r b{color:var(--pine)}.l5r.no b{color:var(--bad)}.l5r.ok b{color:var(--ok)}.l5r em{font-style:normal;color:var(--mut)}
+#main .q.l5{align-items:center;padding-top:9px;padding-bottom:9px;margin-top:9px}#main .q.l5.done{align-items:start}#main .q.l5 .n{margin-top:0;padding:0}#main .q.l5 .bd{min-width:0}
+@media(max-width:860px){#main .q.l5>.bd{display:block}}
+
 /* ===== MÀN THI MÁY cho bài đọc IELTS (thi.js). Kiểu dáng lấy theo trang Matching Headings (kit/game-src/mh/cbt.css): nền trắng, chữ Arial, ô trống nét đứt ===== */
 .thi #top{height:0;padding:0;min-height:0}.thi #top>:not(#luu){display:none}.thi #top #luu:not([hidden]){position:fixed;z-index:30;left:50%;top:7px;transform:translateX(-50%)}.lop.thi #top{display:none}.thi #main{overflow:hidden}
 .cbt{--bg:#fff;--fg:#1a1a1a;--soft:#f1f2f4;--ln:#c9cdd3;--ac:#2b5c9e;--acs:#dbe8f8;--good:#1f6b3d;--goods:#e2f3e8;--bad2:#a52f22;--bads:#fbe6e2;--evi:#ffe08a;--am:#fbeecb;--amt:#6f4c0c;
@@ -350,14 +366,79 @@ textarea{width:100%;border:1.5px solid var(--edge);background:#fff;border-radius
 @media(max-width:560px){.cbt .cap>div,.cbt .dc>div{grid-template-columns:20px minmax(0,1fr);gap:4px 8px}.cbt .cap>div>span:first-child,.cbt .dc>div>span:first-child{grid-column:1/-1}.cbt .cap i,.cbt .dc i{text-align:left}}
 @media(max-height:560px){.cbt .ct{padding:3px 10px}.cbt .pt{padding:4px 10px}.cbt .cf{padding:3px 10px}}
 
-</style></head><body class="home">
+@font-face{font-family:FT;font-weight:400;font-display:swap;src:url(nv/ft-400.woff2) format('woff2')}@font-face{font-family:FT;font-weight:500;font-display:swap;src:url(nv/ft-500.woff2) format('woff2')}@font-face{font-family:FT;font-weight:600 700;font-display:swap;src:url(nv/ft-700.woff2) format('woff2')}@font-face{font-family:FT;font-weight:800;font-display:swap;src:url(nv/ft-800.woff2) format('woff2')}/* MÀN EM LÀM BÀI khi được giao trên lớp, kiểu nhân vật. Chỉ khi body, tức là đang làm bài thầy/cô giao lúc dạy; em tự làm ở nhà thì vẫn kiểu cũ.
+   html.nv do em-nv.js gắn. Bài đọc IELTS (body.thi) giữ nguyên màn thi máy, chỉ đổi thanh trên. */
+html.nv body{--pine:#171a2b;--deep:#2b3048;--coral:var(--ao1);--paper:var(--ao4);--sand:var(--ao3);--line:var(--ao8);--edge:var(--aoo);--ink:#171a2b;--mut:#5b6075;--ok:#1d8a50;--okb:#d9f3e4;--bad:#cf3f22;--badb:#ffe5de;--sel:var(--ao3);--u:FT,'Noto IPA','Open Sans',Arial,sans-serif}
+html.nv body :focus-visible{outline-color:var(--ao1)}
+/* thanh trên: ai giao gì, đồng hồ, nút xong. Đầu nhân vật nằm ở đây khi màn hẹp hoặc bài hai cột */
+html.nv #lopT{background:var(--ao1);color:#fff;font-family:FT,'Open Sans',sans-serif;font-size:19px;min-height:64px;padding:8px 14px 8px 22px;gap:16px}html.nv #lopT>span:not(#nvB){font-weight:700}html.nv #lopT time{background:#ffffff2b;border-radius:99px;padding:5px 18px 6px;font-size:23px;font-weight:800}html.nv #lopT .b{border:0;border-radius:99px;background:#fff;color:#171a2b;font-weight:700;padding:11px 24px}html.nv #lopT .b:hover{background:var(--ao3)}html.nv #lopT.roi .b{background:#ffffff2b;color:#fff}html.nv #lopT.sap{background:#ffe04a;color:#171a2b}html.nv #lopT.sap time{background:#171a2b;color:#fff}html.nv #lopT.het{background:#cf3f22;color:#fff}html.nv #lopT.xongN .b{background:#ffe04a;animation:nvgoi 1.1s ease-in-out infinite}@keyframes nvgoi{50%{transform:scale(1.05)}}
+/* tiêu đề, câu hỏi, phương án */
+html.nv body:not(.thi) .col{max-width:46em;padding-top:26px}html.nv body:not(.thi) .hd h2{font-weight:800;font-size:1.7em;letter-spacing:-.015em}html.nv body:not(.thi) .hd p{font-weight:500}
+html.nv body:not(.thi) .q{background:#fff;border-radius:28px;padding:22px 16px 24px 24px;margin-top:16px}html.nv body:not(.thi) .q .t{font-weight:700;font-size:1.16em;line-height:1.38;letter-spacing:-.005em}html.nv body:not(.thi) .q .n{width:1.9em;height:1.9em;margin-top:-.12em;border-radius:50%;background:#171a2b;color:#fff;display:grid;place-items:center;font-weight:800;font-size:.86em}html.nv body:not(.thi) .q{grid-template-columns:2.7em minmax(0,1fr) 40px}html.nv body:not(.thi) .q.nt .n{padding:0}
+html.nv body:not(.thi) .os{gap:10px;margin-top:16px}html.nv body:not(.thi) .q .o{border:0;box-shadow:inset 0 0 0 2px var(--ao8);border-radius:18px;padding:13px 18px;align-items:center;font-weight:500;transition:background .15s,box-shadow .15s}html.nv body:not(.thi) .q .o>b:not(.nh){width:1.7em;height:1.7em;border-radius:50%;background:var(--ao4);display:grid;place-items:center;font-weight:800;font-size:.88em}html.nv body:not(.thi) .q:not(.done) .o:hover{box-shadow:inset 0 0 0 2px var(--ao1);background:#f7f9ff}
+html.nv body:not(.thi) .q .o:has(input:checked):not(.ok,.no){background:var(--ao1);color:#fff;box-shadow:none;font-weight:700}html.nv body:not(.thi) .q .o:has(input:checked):not(.ok,.no)>b{background:#fff;color:var(--ao1)}html.nv body:not(.thi) .q .o:has(input:checked):not(.ok,.no) :is(.pa,.pa *){color:#fff!important}
+html.nv body:not(.thi) .q .o.ok{background:#d9f3e4;box-shadow:inset 0 0 0 2.5px #1d8a50}html.nv body:not(.thi) .q .o.ok>b{background:#1d8a50;color:#fff}html.nv body:not(.thi) .q .o.no{background:#ffe5de;box-shadow:inset 0 0 0 2.5px #cf3f22}html.nv body:not(.thi) .q .o.no>b{background:#cf3f22;color:#fff}html.nv body:not(.thi) .q .o.tu>b{align-self:flex-start}
+html.nv body:not(.thi) .fl{color:var(--aoo)}html.nv body:not(.thi) .fl[aria-pressed=true]{color:#ff8038}
+/* ô gõ */
+html.nv body:not(.thi) input.g{border:0;box-shadow:inset 0 0 0 2px #cfd6ee;border-radius:14px;background:#fff;padding:7px 16px;font-weight:700}html.nv body:not(.thi) input.g:focus{box-shadow:inset 0 0 0 3px var(--ao1);outline:0}html.nv body:not(.thi) input.g.ok{background:#d9f3e4;box-shadow:inset 0 0 0 2px #1d8a50}html.nv body:not(.thi) input.g.no{background:#ffe5de;box-shadow:inset 0 0 0 2px #cf3f22}
+html.nv body:not(.thi) :is(.rw,textarea){border:0;box-shadow:inset 0 0 0 2px #cfd6ee;border-radius:20px;font-weight:500}html.nv body:not(.thi) .rw{padding:3px 5px}html.nv body:not(.thi) .rw textarea{box-shadow:none;border-radius:0;font-weight:700}html.nv body:not(.thi) .rw .ld{left:19px;top:15px;font-weight:700}html.nv body:not(.thi) .rw.dai .ld{padding-left:14px}html.nv body:not(.thi) .rw:focus-within{outline:0;box-shadow:inset 0 0 0 3px var(--ao1)}html.nv body:not(.thi) .rw.ok{background:#d9f3e4;box-shadow:inset 0 0 0 2px #1d8a50}html.nv body:not(.thi) .rw.no{background:#ffe5de;box-shadow:inset 0 0 0 2px #cf3f22}
+html.nv body:not(.thi) .w{border:0;border-radius:20px;background:var(--ao4);padding:15px 20px 17px}html.nv body:not(.thi) .w i.vi{color:#5b6075}html.nv body:not(.thi) :is(.tde,.inl){border:0;border-radius:28px;padding:24px 30px}html.nv body:not(.thi) .mng{border:0;border-radius:99px;box-shadow:0 8px 26px #171a2b1f}html.nv body:not(.thi) .wl{border:0;border-radius:28px}html.nv body:not(.thi) .wl .w{background:none;border-radius:0;padding:16px 0}html.nv body:not(.thi) .wl .w+.w{border-top:2px solid var(--ao4)}
+html.nv body:not(.thi) .b{border:0;border-radius:99px;box-shadow:inset 0 0 0 2px var(--ao8);font-weight:700;padding:10px 22px}html.nv body:not(.thi) .b:hover{box-shadow:inset 0 0 0 2px var(--aoo)}html.nv body:not(.thi) .b:is(.p,.c){background:#171a2b;color:#fff;box-shadow:none}html.nv body:not(.thi) .b.c{background:var(--ao1)}
+/* bài có đoạn văn */
+html.nv body:not(.thi) .cut{background:var(--ao4)}html.nv body:not(.thi) .qs{background:var(--ao4)}html.nv body:not(.thi) .gp{border-radius:.4em;border:0;background:var(--ao3);font-weight:700}html.nv body:not(.thi) .gp.on{background:var(--ao1);color:#fff}html.nv body:not(.thi) .gp.on small{color:#ffffffcc}html.nv body:not(.thi) .gp:is(.ok,.no){background:#d9f3e4}html.nv body:not(.thi) .gp.no{background:#ffe5de}
+/* thanh dưới */
+html.nv body:not(.thi) #bot{border:0;box-shadow:0 -1px 0 var(--ao8);padding:10px 20px;font-family:FT,sans-serif}html.nv body:not(.thi) .k{border:0;box-shadow:inset 0 0 0 2px #cfd6ee;border-radius:50%;width:40px;min-width:40px;height:40px;font-weight:800}html.nv body:not(.thi) .k.dr{background:var(--ao1);color:#fff;box-shadow:none}html.nv body:not(.thi) .k.ok{background:#1d8a50;color:#fff;box-shadow:none}html.nv body:not(.thi) .k.no{background:#cf3f22;box-shadow:none}html.nv body:not(.thi) .k.cur{box-shadow:inset 0 0 0 2.5px #171a2b}html.nv body:not(.thi) .k:is(.ok,.no,.dr).cur{box-shadow:0 0 0 2px #fff,0 0 0 4px #171a2b;margin:0 2px}html.nv body:not(.thi) #nums{padding:7px}html.nv body #map{border:0;border-radius:26px}
+/* bạn đồng hành: nhân vật của em cầm bảng ghi đã làm mấy câu. Không cho biết đúng sai, trừ lúc làm lại câu sai (wrap up) vì khi đó máy chấm ngay */
+#nvL,#nvB{display:none}html.nv body #nvB{order:-1;flex:none;display:block;position:relative;width:48px;height:48px;margin:0 2px 0 -8px}#nvB>span{display:block;width:48px;height:48px;border-radius:50%;background:#fff;overflow:hidden}#nvB svg{display:block;width:46px;height:48px;margin:2px auto 0}#nvB::after{content:attr(data-so);position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);background:#ffe04a;color:#171a2b;border-radius:99px;padding:1px 8px 2px;font:800 12.5px/1.25 FT,sans-serif;white-space:nowrap}#nvB[data-so='']::after{display:none}
+#nvL .than svg,#nvB svg{overflow:visible}#nvL :is(.mi),#nvB .mi{fill:var(--da);transform:scaleY(0)}#nvL .mi{animation:nvchop 5.3s infinite}@keyframes nvchop{0%,95.5%,100%{transform:scaleY(0)}97.7%{transform:scaleY(1)}}:is(#nvL,#nvB) svg .vien *{stroke:#fff;stroke-width:22;stroke-linejoin:round;fill:#fff}:is(#nvL,#nvB) svg .vien [fill=none]{fill:none;stroke-width:30}
+@media(min-width:1100px){html.nv body:not(.thi):has(#main>.col) #nvL{display:block}html.nv body:not(.thi):has(#main>.col) #nvB{display:none}}@media(min-width:1100px) and (max-width:1460px){html.nv body:not(.thi) #main>.col{margin-right:236px}}
+#nvL{--w:172px;position:fixed;right:30px;bottom:62px;z-index:3;width:var(--w);padding-top:calc(var(--mb,.7)*var(--w));text-align:center;font-family:FT,sans-serif;cursor:pointer;clip-path:inset(-200px -60px 0 -60px)}#nvL .than{position:absolute;left:0;top:0;width:100%}#nvL .than svg{display:block;width:100%}#nvL .bg{position:relative;z-index:1;width:max-content;min-width:118px;left:50%;transform:translateX(-50%) rotate(-2deg);background:#fff;color:#171a2b;border-radius:16px;padding:9px 16px 8px;margin-bottom:14px;font-weight:800;font-size:27px;line-height:1.15;box-shadow:0 4px 14px #171a2b1f}#nvL .bg small{display:block;font-size:14.5px;font-weight:500;color:#5b6075}#nvL .bg::before,#nvL .bg::after{content:'';position:absolute;top:34%;width:25px;height:28px;border-radius:50%;background:var(--ta);filter:brightness(.92)}#nvL .bg::before{left:-12px}#nvL .bg::after{right:-12px}
+#nvL .dt{transition:transform .12s}#nvL[data-bc=chu] .cg{transform:scale(1.16)}#nvL[data-bc=o] .cg{transform:scale(.8)}#nvL[data-bc=hop] .cg{transform:scale(.66)}#nvL[data-bc=buon] .dt{transform:translate(calc(-5px*var(--k)),calc(13px*var(--k)))}#nvL[data-bc=hop] .th{animation:nvrun .11s infinite alternate}@keyframes nvrun{from{transform:translateX(-2px)}to{transform:translateX(2px)}}#nvL.nhay{animation:nvhop .7s ease-out}@keyframes nvhop{28%{transform:translateY(-34px) rotate(-2deg)}55%{transform:none}78%{transform:translateY(-14px)}}#nvL .roi{animation:nvroi 1.3s infinite ease-in}@keyframes nvroi{0%{transform:translateY(-6px);opacity:0}25%,75%{opacity:1}100%{transform:translateY(34px);opacity:0}}
+@media(max-width:860px){html.nv #lopT{font-size:16px;min-height:58px;padding:6px 10px 6px 18px;gap:11px}html.nv #lopT .b{padding:9px 16px;font-size:15.5px}html.nv #lopT time{font-size:16.5px;padding:4px 10px 5px}html.nv #lopT:has(time:not([hidden])){font-size:14px;gap:9px;padding-right:8px}html.nv #lopT:has(time:not([hidden])) .b{padding:8px 12px;font-size:14px}html.nv #lopT>span:not(#nvB){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-height:1.25}html.nv body:not(.thi) .q{padding:18px 16px 20px;border-radius:24px;grid-template-columns:2.6em minmax(0,1fr) 40px}html.nv body:not(.thi) .hd h2{font-size:25px}html.nv body:not(.thi) .q .t{font-size:1.12em}html.nv body:not(.thi) .sp.cz .q{background:none;padding:8px 0}html.nv body:not(.thi) .sw button{border-radius:99px;font-family:FT,sans-serif;font-weight:700}html.nv body:not(.thi) .inl{padding:18px}}
+@media(prefers-reduced-motion:reduce){#nvL,#nvL *,html.nv #lopT .b{animation:none!important}}
+/* bài viết */
+html.nv body:not(.thi) #es{border-radius:28px;padding:22px 28px;font-size:1.08em;line-height:1.75;min-height:300px;background:#fff}html.nv body:not(.thi) .es>.w{background:#fff;border:0;border-radius:28px;padding:20px 28px 24px;margin-top:14px}
+/* TRANG LÀM ĐỀ LÚC EM TỰ LÀM Ở NHÀ, cùng kiểu với bài giao trên lớp (user, 29/12/2026: "Đổi luôn, cho xem thử"). ghep.py lấy lam.css bỏ chữ .lop để có câu hỏi, ô gõ, thanh dưới; tệp này lo phần chỉ có ở nhà:
+   thanh trên, trang đầu, kết quả, danh sách câu. Màu theo bộ màu em chọn ở Góc học (kit/ao/mau.js). Bài đọc IELTS (body.thi) giữ màn thi máy */
+html.nv body{font-weight:500;background:var(--ao4)}html.nv .b{font-family:inherit}
+html.nv #top{background:var(--ao1);height:64px;padding:0 12px 0 24px;font-size:18px}html.nv #top .t{font-weight:800}html.nv #top .s{color:var(--aos1);font-weight:500}html.nv #top .c{background:#ffffff2b;border-radius:99px;padding:5px 16px 6px;font-weight:800}html.nv #top .c:empty{display:none}html.nv #top .m{border-radius:50%}html.nv #top .m:hover{background:#ffffff2b}html.nv #top .xm{border-radius:99px;padding:6px 14px;font-weight:700}html.nv #luu{border-radius:99px;background:var(--aov);color:#171a2b;font-weight:700;padding:7px 14px}html.nv #bar{height:4px;background:var(--aov)}
+html.nv .pop{border:0;border-radius:24px;box-shadow:0 18px 50px #171a2b38}html.nv #menu{top:70px;padding:8px}html.nv #menu button{border-radius:16px;font-weight:600}html.nv #menu button:hover{background:var(--ao4)}
+html.nv #toast{background:#171a2b;border-radius:99px;font-weight:600;padding:12px 24px}
+html.nv body:not(.thi) .q:not(.done) .o:hover{background:var(--ao6)}
+/* trang đầu, kết quả: mỗi phần một thẻ trắng */
+html.nv .big{font-weight:800;letter-spacing:-.02em;color:#171a2b}html.nv body:not(.thi) .col>[style] .b.c,html.nv body:not(.thi) [data-start]{font-size:1.05em;padding:14px 32px}
+html.nv .sh{background:none;color:#171a2b;padding:0 8px;margin:30px 0 10px;font-weight:800;font-size:1.15em;letter-spacing:-.01em}html.nv .tb{background:#fff;border-radius:26px;border-collapse:separate;border-spacing:0;overflow:hidden}html.nv .tb td{padding:13px 24px;border-color:var(--ao5)}html.nv .tb td:last-child{font-weight:600}html.nv .tb button{font-weight:600}html.nv .tb tr:hover{background:var(--ao6)}
+html.nv .sc{font-weight:800;letter-spacing:-.03em;color:var(--ao1)}html.nv .sc small{font-weight:600}html.nv .mt i{height:11px;border-radius:99px;background:var(--ao3)}
+html.nv .sub{font-weight:800;letter-spacing:-.01em}html.nv .eh{font-weight:700}html.nv .er{background:#fff;border:0;border-radius:24px;padding:18px 24px;margin-top:10px}html.nv .er:hover .et{text-decoration:none}html.nv .er:hover{box-shadow:inset 0 0 0 2px var(--ao8)}html.nv .er>b{font-weight:800}
+/* tất cả câu */
+html.nv #map{padding:22px 26px 26px}html.nv #map .sh{padding:0;margin:22px 0 0;font-size:18px}html.nv #map .sh:first-child{margin:0}html.nv .lg{border-color:var(--ao5)}html.nv .lg .k{border-radius:50%!important;width:18px!important;min-width:18px!important;height:18px!important}
+/* lời giải nằm trong thẻ câu hỏi */
+html.nv body:not(.thi) .ac .b{padding:6px 16px;font-size:15px}html.nv .st .dn{border-radius:99px;padding:3px 14px}html.nv .w b,html.nv .w i{font-weight:700}html.nv .w i.vi,html.nv .w i.dl{font-weight:500}html.nv .w :is(.gx),html.nv .w p.dn{border-radius:16px}html.nv .sw{background:var(--ao4)}
+html.nv body:not(.thi) .sp:not(.cz) .in.mot .q{margin-top:0}html.nv .cho{padding-top:18vh}
+@media(max-width:860px){html.nv #top{height:58px;padding:0 6px 0 16px;font-size:16px}html.nv #top .s{font-size:15px}html.nv .tb td{padding:12px 16px}html.nv .er{padding:16px}}
+html.nv body:not(.thi) .mng{border-radius:28px}html.nv .sc small{letter-spacing:-.01em}
+html.nv body.thi #top{height:0;padding:0;min-height:0}@media(max-width:600px){html.nv .hd :is(table,.passage){max-width:100%}html.nv .hd :is(td,th){padding:5px 7px;font-size:14px}}
+
+</style><script>if(!/[?&]teach=/.test(location.search))document.documentElement.classList.add('nv');
+/* Bộ màu của Góc học, trang giáo viên, khung dạy trên trang bài và màn dạy đề. Mọi trang cùng tên miền nên dùng chung chỗ nhớ trên máy: mau:gv (giáo viên chọn trong Cài đặt tài khoản), mau:goc (học sinh chọn trong Cài đặt tài khoản ở Góc học, hw_progress.mau).
+   Biến CSS: --ao1 chính · --ao2 chính đậm · --ao3 … --ao8 các sắc nhạt · --aos1, --aos2 chữ và cột trên nền màu · --aov màu nhấn · --aoo viền ô tick */
+(function(){if(window.MAU)return;
+const NOI=window.__AO||(window.__TCH||/[?&]teach=/.test(location.search)?'gv':'goc'),KH='mau:'+NOI,MD='la';
+const DS={la:['Xanh lá','#0f7a50','#0b6040','#ffe04a'],duong:['Xanh dương','#3157e8','#2747c4','#ffe04a'],tim:['Tím','#6b3fd9','#5630b5','#ffe04a'],ngoc:['Xanh ngọc','#0b7285','#085a69','#ffd84a'],hong:['Hồng','#c92a6d','#a51f58','#ffe04a'],cam:['Cam đất','#c8421a','#a63412','#ffe27a'],muc:['Đen mực','#252a44','#171a2b','#ffd03f']};
+let k0=MD;const doc=()=>{try{return localStorage.getItem(KH)||''}catch(e){return ''}};
+const to=(k,nho)=>{k0=DS[k]?k:MD;const [,a,b,v]=DS[k0],p=(n,z='#fff')=>`color-mix(in srgb,${a} ${n}%,${z})`,s=document.documentElement.style;
+  Object.entries({ao1:a,ao2:b,ao3:p(13),ao4:p(8),ao5:p(7,'#f8f8fa'),ao6:p(4),ao8:p(18),aos1:p(7),aos2:p(42),aov:v,aoo:p(32,'#b6b9c2')}).forEach(([x,y])=>s.setProperty('--'+x,y));
+  if(nho)try{localStorage.setItem(KH,k0)}catch(e){}};
+window.MAU={DS,MD,to,dang:()=>k0};to(doc());addEventListener('storage',e=>{if(e.key===KH)to(e.newValue)});   // đổi màu ở thẻ khác thì trang đang mở đổi theo
+})();
+</script></head><body class="home">
 <header id="top"><button class="t" data-go="home"></button><span class="s"></span><span class="xm" hidden></span><button id="luu" hidden>Chưa lưu được, thử lại</button><span class="c"></span><button class="m" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="24" height="24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><i id="bar"></i></header>
 <main id="main" tabindex="-1"><div class="col cho"><p role="status">Đang mở đề…</p></div></main>
 <footer id="bot" hidden><button class="b" id="pv">Trước</button><div id="nums"></div><button class="b" id="all" aria-expanded="false" aria-controls="map">Tất cả câu</button><button class="b p" id="nx">Tiếp</button></footer>
 <nav class="pop" id="menu" hidden><button data-go="home">Trang đầu</button><button data-go="res">Kết quả</button><button data-am></button></nav>
 <div class="pop" id="map" role="dialog" aria-label="Tất cả câu" hidden></div><div id="toast" role="status" hidden></div>
 <script>window.__FB={"apiKey":"AIzaSyDHsz_8Qt47_v88vM6rB9b02da2q3Ymw1g","authDomain":"ielts-selfstudy.firebaseapp.com","databaseURL":"https://ielts-selfstudy-default-rtdb.firebaseio.com","projectId":"ielts-selfstudy","storageBucket":"ielts-selfstudy.firebasestorage.app","messagingSenderId":"43736525563","appId":"1:43736525563:web:087e59b0e3f2af8e6e5e5e"};
-window.__LOPJS="lop.js?v=3423721a";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&](teach|sua)=/.test(location.search))window.__hww=1;
+window.__LOPJS="lop.js?v=bac285cb";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&](teach|sua)=/.test(location.search))window.__hww=1;
 window.__GOC="https://phamxuanquang271.github.io/homework/";window.__GOCD="https://phamxuanquang271.github.io/homework/";
 /* Chặn dán / kéo thả chữ vào ô nhập câu trả lời (tránh chép từ nguồn bên ngoài).
    Nội dung bài vẫn bôi đen, sao chép, chuột phải bình thường. Ô tìm kiếm (type=search) vẫn dán được.
@@ -1329,7 +1410,17 @@ const dd=(x,l)=>l===x.a||!!l&&(x.a2||'').includes(l);   // phương án tính l�
 /* tìm lỗi sai: câu trả lời lưu thành "chỗ sai → sửa thành" */
 const tach=v=>{const i=String(v||'').indexOf(' → ');return i<0?[String(v||''),'']:[v.slice(0,i),v.slice(i+3)]};
 /* tìm lỗi trong đoạn văn: ghi theo thứ tự nào cũng được, mỗi lỗi tính một lần */
-const iLoi=(e,v)=>{const [a,b]=tach(v).map(norm);return e.loi.findIndex(l=>l.p.some(([w,r])=>w.some(y=>norm(y)===a)&&r.some(y=>norm(y)===b)))};
+const iLoi=(e,v)=>{const [a,b]=tach(v).map(norm),i=e.loi.findIndex(l=>l.p.some(([w,r])=>w.some(y=>norm(y)===a)&&r.some(y=>norm(y)===b)));if(i>=0||!a||!b)return i;
+ /* em chọn một từ, đáp án ghi cả cụm (hoặc ngược lại): bỏ phần giống nhau ở hai đầu rồi so chỗ khác nhau. Chỉ thêm chữ thì hai bên phải có chung chữ bám vào */
+ const g=gonLoi(a,b);if(g===null)return -1;return e.loi.findIndex(l=>l.p.some(([w,r])=>w.some(y=>r.some(z=>gonLoi(y,z)===g&&(g[0]!=='>'||norm(y).split(' ').some(c=>a.split(' ').includes(c)))))))};
+const BOCHU=/^(?:bỏ|x|ø|∅|-|delete|omit)?$/;   // cách ghi "bỏ chữ này"
+const gonLoi=(a,b)=>{a=norm(a).split(' ');b=norm(b);b=BOCHU.test(b)?[]:b.split(' ');while(a.length&&b.length&&a[0]===b[0]){a.shift();b.shift()}while(a.length&&b.length&&a[a.length-1]===b[b.length-1]){a.pop();b.pop()}return a.length||b.length?a.join(' ')+'>'+b.join(' '):null};
+/* các từ của một khung chữ, theo thứ tự: [{n: nút chữ, a, b: vị trí trong nút, w: từ đã chuẩn hoá}]. Trang làm bài (tim-loi.js) và phần chấm đếm từ bằng cùng một hàm nên số thứ tự luôn khớp */
+const TU=/[\p{L}\p{N}]+(?:[’'‘\-‑][\p{L}\p{N}]+)*/gu,tuCua=t=>(String(t).match(TU)||[]).map(norm),tuDoan=r=>{const o=[],w=document.createTreeWalker(r,4);for(let n;n=w.nextNode();)for(const m of n.data.matchAll(TU))o.push({n,a:m.index,b:m.index+m[0].length,w:norm(m[0])});return o};
+const timTu=(W,w)=>{const o=[];if(w.length)for(let i=0;i<=W.length-w.length;i++)if(w.every((c,j)=>W[i+j]===c))o.push(i);return o};
+/* chỗ của một lỗi trong đoạn văn: [từ thứ mấy, mấy từ]; chỉ trả về khi chắc chắn (có một cách ghi gặp đúng một lần), không thì null. rong = cả cụm dùng để nhận ra chỗ */
+const choLoi=(e,l,rong)=>{if(!e.wd){const d=document.createElement('div');d.innerHTML=e.pas||'';e.wd=tuDoan(d).map(t=>t.w)}for(const [w] of l.p){const M=w.map(tuCua).sort((a,b)=>a.length-b.length);for(const m of M){const c=timTu(e.wd,m);if(c.length!==1)continue;if(rong)return [c[0],m.length];const k=tuCua(w[0]),j=timTu(m,k);return j.length?[c[0]+j[0],k.length]:[c[0],m.length]}}return null};
+const choCau=(x,W)=>{const i=tuCua(x.cau[0]).length,n=tuCua(x.cau[1]).length;return n&&W.length===tuCua(x.cau.join('')).length?[i,n]:null};
 const full=(x,v)=>x.ld&&!norm(v).startsWith(norm(x.ld)+' ')?x.ld+(/^['’]/.test(v.trim())?'':' ')+v.trim():v;  // cả câu em viết, để hiện cạnh đáp án
 /* nghe rồi chép: cách nhận như kit/srs.js (có hay không có sb, sth; chính tả Anh hoặc Mỹ; số ít, số nhiều) */
 const spell=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ').trim().replace(/is(e|es|ed|ing|ation)\b/g,'iz$1').replace(/our\b/g,'or');
@@ -1350,21 +1441,25 @@ const giaiTM=x=>{if(x.tf){const [,kw,P,pt]=x.tf,w={'=':['e','cùng nghĩa'],'≠
 const voi=S=>{
  const graded=x=>S.g[x.k]!==undefined,right=x=>S.g[x.k]===1,coTL=(x,v=S.a[x.k])=>ty(x)==='loi'?tach(v).every(t=>t.trim()):!!(v||'').trim();
  /* câu chưa đúng thì lần lượt ứng với các lỗi em chưa tìm ra */
- const loiO=x=>{const e=x.e;if(!e.loi)return {p:x.sua,why:x.why};if(right(x)){const i=iLoi(e,S.a[x.k]);if(i>=0)return e.loi[i]}const co=new Set(e.items.filter(right).map(y=>iLoi(e,S.a[y.k]))),con=e.loi.filter((l,i)=>!l.phu&&!co.has(i)),sai=e.items.filter(y=>!right(y));return con[Math.max(0,sai.indexOf(x))%Math.max(1,con.length)]||e.loi[0]};
+ const loiO=x=>{const e=x.e;if(!e.loi)return {p:x.sua,why:x.why};if(right(x)){const i=iLoi(e,S.a[x.k]);if(i>=0)return e.loi[i]}const co=new Set(e.items.filter(right).map(y=>iLoi(e,S.a[y.k]))),con=e.loi.filter((l,i)=>!l.phu&&!co.has(i)),sai=e.items.filter(y=>!right(y)),dx=new Map();
+  /* chạm đúng chỗ mà sửa chưa đúng thì câu đó ứng với chính lỗi ấy; các câu còn lại lần lượt nhận những lỗi chưa tìm ra */
+  sai.forEach(y=>{const l=con.find(l=>![...dx.values()].includes(l)&&trungCho(y,l));if(l)dx.set(y,l)});if(dx.has(x))return dx.get(x);const c2=con.filter(l=>![...dx.values()].includes(l)),s2=sai.filter(y=>!dx.has(y));return c2[Math.max(0,s2.indexOf(x))%Math.max(1,c2.length)]||con[0]||e.loi[0]};
+ const trungCho=(y,l)=>{const p=(S.vt||{})[y.k],c=p&&coTL(y)&&choLoi(y.e,l);return !!c&&p[0]<c[0]+c[1]&&p[0]+p[1]>c[0]};
+ const lacCho=x=>!!x.e.loi&&!right(x)&&coTL(x)&&!!(S.vt||{})[x.k]&&!trungCho(x,loiO(x));   // em sửa một chỗ vốn không sai
  const giau=x=>!!x.e.loi&&!right(x)&&!x.e.items.every(graded);   // chưa làm hết các chỗ thì chưa hiện đáp án: đáp án của câu này là lời giải cho câu kia
  const canon=x=>x.o?x.a:ty(x)==='rewrite'?x.a[0]:ty(x)==='loi'?(p=>p[0][0]+' → '+p[1][0])(loiO(x).p[0]):x.a[0][0];
  /* tìm lỗi trong một câu: thay đúng chữ em ghi rồi so cả câu, nên em ghi một từ hay cả cụm đều được */
- const dungLoi=(x,v)=>{const [a,b]=tach(v).map(norm);if(!a||!b)return false;if(x.e.loi){const i=iLoi(x.e,v);return i>=0&&!x.e.items.some(y=>y!==x&&S.g[y.k]===1&&iLoi(x.e,S.a[y.k])===i)}
-  const c=' '+norm(x.cau.join(''))+' ',T=x.sua[0][1].map(r=>norm(x.cau[0]+r+x.cau[2]));for(let i=c.indexOf(' '+a+' ');i>=0;i=c.indexOf(' '+a+' ',i+1))if(T.includes((c.slice(0,i)+' '+b+' '+c.slice(i+a.length+2)).replace(/\s+/g,' ').trim()))return true;return false};
+ const dungLoi=(x,v)=>{const [a,b0]=tach(v).map(norm);if(!a||!b0)return false;const b=BOCHU.test(b0)?'':b0;if(x.e.loi){const i=iLoi(x.e,v),p=(S.vt||{})[x.k];if(i>=0&&p){const c=choLoi(x.e,x.e.loi[i],1);if(c&&(p[0]+p[1]<=c[0]||p[0]>=c[0]+c[1]))return false}/* chữ lặp lại trong bài: em phải chạm đúng chỗ */return i>=0&&!x.e.items.some(y=>y!==x&&S.g[y.k]===1&&iLoi(x.e,S.a[y.k])===i)}
+  const c=' '+norm(x.cau.join(''))+' ',T=x.sua[0][1].map(r=>norm(x.cau[0]+(BOCHU.test(norm(r))?'':r)+x.cau[2]));for(let i=c.indexOf(' '+a+' ');i>=0;i=c.indexOf(' '+a+' ',i+1))if(T.includes((c.slice(0,i)+' '+b+' '+c.slice(i+a.length+2)).replace(/\s+/g,' ').trim()))return true;return false};
  const check=(x,v)=>x.o?dd(x,v):ty(x)==='loi'?dungLoi(x,v):ty(x)==='nghe'?dungNghe(x,v):ty(x)==='rewrite'?[v,full(x,v)].some(t=>x.a.some(a=>rut(a)===rut(t))):x.a[0].some(a=>rut(a)===rut(v));   // viết tiếp: em gõ phần sau hay gõ lại cả câu đều nhận
- return {S,graded,right,coTL,loiO,giau,canon,check}};
+ return {S,graded,right,coTL,lacCho,loiO,giau,canon,check}};
 const phg=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),NGI={chay:'<path d="M6 4l10 6-10 6z" fill="currentColor"/>',dung:'<path d="M5.5 4h3.2v12H5.5zM11.3 4h3.2v12h-3.2z" fill="currentColor"/>',lui:'<path d="M9 5L4 10l5 5M15.5 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'},ngi=k=>`<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">${NGI[k]}</svg>`;
 /* thanh nghe: cùng một khuôn ở trang của em và thanh dưới của giáo viên. veNghe cập nhật tại chỗ, không dựng lại nút */
 const thanhNghe=(them='')=>`<button type="button" class="b p" data-ng="chay"></button><button type="button" class="b" data-ng="lui" aria-label="Lùi 5 giây" title="Lùi 5 giây">${ngi('lui')}<span>5 giây</span></button><input type="range" data-ng="tua" min="0" max="100" step="1" value="0" aria-label="Vị trí trong bài nghe"><span class="tgn"></span>${them}`;
 const veNghe=o=>{const N=__PHAT,c=N.chay(),d=N.dai(),t=N.t(),b=o.querySelector('[data-ng=chay]'),r=o.querySelector('[type=range]'),g=o.querySelector(".tgn"),k=c?'dung':'chay',x=N.loi?'Chưa tải được tiếng. Bấm Nghe để thử lại.':d?phg(t)+' / '+phg(d):phg(t);if(b.dataset.k!==k){b.dataset.k=k;b.innerHTML=ngi(k)+`<span>${c?'Dừng':'Nghe'}</span>`}if(r!==o.ownerDocument.activeElement||!r.matches(':active')){r.max=Math.max(1,Math.round(d));r.value=Math.round(t)}r.setAttribute('aria-valuetext',x);if(g.textContent!==x)g.textContent=x};
 /* chữ của phương án trên tờ đề: True, False viết gọn T, F như bản in */
 const chuTF=(x,l)=>x.o[L.indexOf(l)][0];
-return {thanhNghe,veNghe,chuTF,L,esc,fmt,BL,stem,ipa,paIpa,EX,IT,ORD,LU,ty,norm,rut,dd,tach,iLoi,full,en,an,ngan,nhan,kem,giaiTM,voi}};
+return {thanhNghe,veNghe,chuTF,L,esc,fmt,BL,stem,ipa,paIpa,EX,IT,ORD,LU,ty,norm,rut,dd,tach,iLoi,tuCua,tuDoan,choLoi,choCau,full,en,an,ngan,nhan,kem,giaiTM,voi}};
 
 /* HỌC CÙNG THẦY/CÔ trên trang làm đề (máy của em). Vai trò như kit/live.js ở các trang bài.
    hw_board/c_<MÃ>.live = {on, u, p, n, sid}: thầy/cô đang dạy đúng đề này (u = U) thì nạp lop.js (ink, mirror, congcu, kho) và màn hình em đi theo slide. Đang dạy đề khác thì hiện thanh mời sang đề đó.
@@ -1450,9 +1545,9 @@ return {len(r){if(window.__CCS&&r)__CCS.rep(r.rep)}}};
 window.__LAMDE=(D,LUU)=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],XEM=!!LUU.xem,CH=__CHUNG(D),{L,esc,fmt,BL,stem,ipa,paIpa,EX,IT,ORD,LU,ty,norm,rut,dd,tach,iLoi,full,en,an,ngan,nhan,kem,giaiTM,thanhNghe,veNghe,chuTF}=CH;   // đọc đề, chấm câu: chung.js
 let S=LUU.S;   // bài làm của em: a câu trả lời · g kết quả (1 đúng, 0 sai, 2 xem đáp án mà chưa làm) · d kết quả lần đầu · u câu trả lời lần đầu · c chấm lại · h, t hỏi thêm · f đánh dấu · v bài viết, nb lúc nộp · m, m1 mốc giờ sửa, giờ làm lần đầu · o giáo viên chấm lại
-const {right,graded,coTL,canon,check,loiO,giau}=CH.voi(S);
+const {right,graded,coTL,lacCho,canon,check,loiO,giau}=CH.voi(S);
 const save=k=>{if(k)S.m[k]=Date.now();if(LOP&&LOP.ks.has(k))S.lp[k]=LOP.n;LUU.ghi(k)};
-S.lp=S.lp||{};for(const k in S.g)if(!(k in S.d))S.d[k]=S.g[k]===1?1:0;  // d = kết quả lần làm đầu
+S.lp=S.lp||{};S.vt=S.vt||{};for(const k in S.g)if(!(k in S.d))S.d[k]=S.g[k]===1?1:0;  // d = kết quả lần làm đầu
 const ttl=e=>`${D.tien} ${e.no}: ${e.title}`,narrow=matchMedia('(max-width:860px)');
 /* chia đề thành trang: bài rời 5 câu một trang, bài có đoạn văn giữ trọn; bài đọc IELTS (e.tm) gộp mọi dạng câu hỏi của bài vào một trang, E = các bài nhỏ */
 const PG=[],trangCua=e=>PG.findIndex(p=>p.e===e||!!p.E&&p.E.includes(e));
@@ -1481,7 +1576,7 @@ const gan=(x,v,ro)=>{const W=t=>t.trim().split(/\s+/),a=W(v).map(norm),mau=[cano
 const NUT='<!--nut-->',lyDo=x=>giau(x)?'':x.e.loi?loiO(x).why:x.why||'';
 const lg=x=>{const k=x.k,c=S.c[k]||{},tc=S.o[k]!==undefined,R=right(x),mo=!!MO[k]&&!!G[k],dai=ty(x)==='rewrite',w=lyDo(x);let t='',b='';
  if(!x.o){const da=(!R||c.ok)&&!giau(x);
-  t=`<div class="st ${R?'ok':'no'}">${R?ICO.ok:ICO.no}<b>${R?'Đúng':S.g[k]===2?'Chưa làm':'Chưa đúng'}</b>${da&&!dai?`<span class="dn"><small>${R?'Cách khác':'Đáp án'}</small><span lang="en">${esc(canon(x))}</span></span>`:''}${tc?'<span class="tc">Thầy/cô đã chấm lại câu này.</span>':''}${mo?NUT:''}</div>`+
+  t=`<div class="st ${R?'ok':'no'}">${R?ICO.ok:ICO.no}<b>${R?'Đúng':S.g[k]===2?'Chưa làm':lacCho(x)&&!giau(x)?'Chỗ này không sai':'Chưa đúng'}</b>${da&&!dai?`<span class="dn"><small>${R?'Cách khác':lacCho(x)?'Lỗi em chưa tìm ra':'Đáp án'}</small><span lang="en">${esc(canon(x))}</span></span>`:''}${tc?'<span class="tc">Thầy/cô đã chấm lại câu này.</span>':''}${mo?NUT:''}</div>`+
    (giau(x)?`<p class="rn">Em làm hết ${x.e.items.length} chỗ rồi xem đáp án nhé.</p>`:'')+
    (da&&dai&&!mo?`<p class="dn"><small>${R?'Cách viết khác':'Đáp án'}</small><span lang="en">${R?esc(canon(x)):gan(x,full(x,S.a[k]||''),1)}</span></p>`:'')+
    (!tc&&!R&&c.ok===0?`<p class="gx"><b>Đã chấm lại, câu này vẫn chưa đúng.</b> ${trich(c.fb)}</p>`:'');
@@ -1503,14 +1598,16 @@ const gkHTML=x=>{const k=x.k,g=G[k],v=S.a[k],em=v&&(g.s||{})[v]?v:'',con=Object.
   (em?`<p class="gx"><b>Em chọn ${em}.</b> ${an(g.s[em])}</p>`:'')+(g.h?`<div class="gh">${g.h.map(([w,n])=>`<span class="${norm(w)===norm(canon(x))?'ok':''}"><b lang="en">${esc(w)}</b>${esc(n)}</span>`).join('')}</div>`:'')+`<p class="gn"><b>Cần nhớ</b>${esc(g.n)}</p>
  <div class="gm">${P.map(([t,l])=>`<button data-gt="${t}" aria-expanded="${MP[k]===t}">${l}</button>`).join('')}</div>${P.map(([t,,n])=>`<div class="gy" data-gy="${t}" ${MP[k]===t?'':'hidden'}>${n}</div>`).join('')}`+
   (XEM?'':S.h[k]===3?hoiHTML(x):`<div class="hh"><span>Em hiểu câu này chưa?</span><button class="b" data-hh="2" data-k="${k}">Em hiểu rồi</button><button class="b" data-hh="3" data-k="${k}">Vẫn chưa hiểu</button></div>`)+'</div>'};
-function qHTML(x){const g=graded(x),v=S.a[x.k]||'';let t='',b='';
+function qHTML(x){const g=graded(x),v=S.a[x.k]||'';let t='',b='',l5='';
  if(x.o){const o0=x.o.map(o=>o.replace(/<[^>]+>/g,'')),m=Math.max(...o0.map(o=>o.length)),lw=Math.max(...o0.join(' ').split(' ').map(w=>w.length));t=x.e.type==='cloze'?'':stem(x.t);
   b=`<fieldset class="os ${m>30?'one':m>14?'mid':x.o.length===3&&m<11?'ba':lw>9?'mi':''}" lang="${x.vi?'vi':'en'}" aria-label="Câu ${x.n}">`+x.o.map((o,i)=>{const l=L[i],c=g&&dd(x,l)?'ok':g&&l===v?'no':'';return `<label class="o ${c}${g&&x.tu?' tu':''}"><input type="radio" name="${x.k}" value="${l}" ${v===l?'checked':''} ${g||KH()?'disabled':''}>${x.e.tr?'':`<b${x.e.nh?' class="nh"':''}>${nhan(x,l)}</b>`}<span>${fmt(o)}</span>${c?`<i class="vh">${c==='ok'?'Đúng':'Sai'}</i>`:''}${g&&x.tu?`<div class="pa">${paIpa(x.tu[i])} <em lang="vi">${esc(x.tu[i][3])}</em></div>`:''}</label>`}).join('')+'</fieldset>'}
  else if(ty(x)==='nghe')b=`<div class="ng"><button class="b pl" data-ph="${x.k}" aria-label="Nghe câu ${x.n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>Nghe</button>${gin(x)}</div>`;
+ else if(l5D(PG[x.p])){b=l5Dong(x);l5=' l5'}
+ else if(l5C(x))t=`<div class="lxr" data-tc="${x.k}"></div>`;
  else if(ty(x)==='loi'){const p=tach(v),o=(i,n)=>`<label><span>${n}</span><input class="g ${g?right(x)?'ok':'no':''}" data-k="${x.k}" data-i="${i}" ${i?'':`id="g-${x.k}"`} lang="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Câu ${x.n}, ${n.toLowerCase()}" value="${esc(p[i])}" ${g||KH()?'readonly':''}></label>`;t=x.t?fmt(x.t):'';b=`<div class="lo">${o(0,'Chỗ sai')}<i aria-hidden="true">→</i>${o(1,'Sửa thành')}</div>`}
  else if(ty(x)==='gap')t=fmt(x.t).replace('___',gin(x));
  else{t=fmt(x.t);b=`<label class="rw ${g?right(x)?'ok':'no':''}">${x.ld?`<span class="ld" lang="en">${esc(x.ld)} </span>`:''}<textarea data-k="${x.k}" rows="1" lang="en" spellcheck="false" ${x.ld?'autocapitalize="none"':''} aria-label="Câu ${x.n}${x.ld?', viết tiếp sau: '+esc(x.ld):''}" ${g||KH()?'readonly':''}>${esc(v)}</textarea></label>`}
- return `<div class="q ${g?'done':''} ${t?'':'nt'}" id="q-${x.k}" tabindex="-1"><span class="n">${x.n}</span><div class="bd">${t?`<div class="t" lang="en">${t}</div>`:''}${b}${why(x)}${nx1(x)}</div>${flag(x)}</div>`}
+ return `<div class="q ${g?'done':''} ${t?'':'nt'}${l5}" id="q-${x.k}" tabindex="-1"><span class="n">${x.n}</span><div class="bd">${t?`<div class="t" lang="en">${t}</div>`:''}${b}${why(x)}${nx1(x)}</div>${flag(x)}</div>`}
 const nx1=x=>{const t=LUU.nx&&LUU.nx[x.e.id+':'+x.n];return t?`<div class="w nxc"><small>Thầy/cô nhận xét</small>${esc(t).replace(/\n/g,'<br>')}</div>`:''};
 const gin=x=>{const g=graded(x);return `<input class="g ${x.e.lg||x.dai?'wd':''} ${g?right(x)?'ok':'no':''}" data-k="${x.k}" id="g-${x.k}" lang="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Câu ${x.n}" value="${esc(S.a[x.k]||'')}" ${g||KH()?'readonly':''}>`};
 const gapBtn=x=>{const v=S.a[x.k],g=graded(x);return `<button class="gp ${g?right(x)?'ok':'no':''}" data-j="${x.k}"><small>${x.n}</small>${g&&!right(x)?(v?`<s>${esc(x.o[L.indexOf(v)])}</s> `:'')+`<b>${esc(x.o[L.indexOf(x.a)])}</b>`:v?esc(x.o[L.indexOf(v)]):'&emsp;&emsp;'}</button>`};
@@ -1642,14 +1739,75 @@ document.addEventListener('keydown',e=>{if(tmPop&&/^(Escape|ArrowDown|ArrowUp)$/
 const tmRong=r=>{S.r=Math.min(72,Math.max(28,r));const R=$('.cbt');if(R)R.style.setProperty('--w',S.r+'%')};
 document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.cbt .dv');if(!c)return;c.setPointerCapture(e.pointerId);e.preventDefault();const b=$('.cbt .pp').getBoundingClientRect(),mv=v=>tmRong((v.clientX-b.left)/b.width*100),up=()=>{c.removeEventListener('pointermove',mv);save()};c.addEventListener('pointermove',mv);c.addEventListener('pointerup',up,{once:true});c.addEventListener('pointercancel',up,{once:true})});
 
+/* TÌM LỖI SAI, trong đoạn văn (e.loi) và trong từng câu (x.cau): em chạm vào từ sai ngay trong bài, ô sửa mở ra ngay dưới từ đó
+   (user, 29/12/2026: "bài lỗi sai nên thiết kế học sinh pick từ ngay trong bài đọc và sửa luôn cho trực quan").
+   Câu trả lời vẫn lưu "chỗ sai → sửa thành" như trước nên chấm, màn dạy, trang giáo viên không phải đổi. S.vt[k] = [từ thứ mấy trong bài, mấy từ], để biết em chạm chữ nào khi chữ đó lặp lại.
+   Chép vào trong __LAMDE của trang.html. Đoạn văn: chạm từ mới thì vào ô số còn trống đầu tiên. Bỏ chọn thì S.a[k] = '' */
+const l5D=p=>!!p&&!p.tm&&!!p.e.loi&&!!p.e.pas,l5C=x=>ty(x)==='loi'&&!x.e.loi&&!!x.cau;
+let LX=null;   // ô sửa đang mở: {goc: khung chữ, i, n, x: câu, null khi chưa nhận số}
+const l5Khoa=()=>KH(),l5Goc=()=>$$('#main .lxr'),l5It=r=>r.dataset.tc?[IT[r.dataset.tc]]:PG[S.at].e.items;
+const l5Co=x=>coTL(x)?tach(S.a[x.k]):null;
+/* chỗ em đã chạm; bài làm từ trước khi có cách này không có S.vt thì lấy chỗ đầu tiên có chữ đó */
+const l5Vt=(x,W,da)=>{const v=l5Co(x);if(!v)return null;const w=CH.tuCua(v[0]),hop=i=>w.length&&w.every((c,j)=>W[i+j]===c),p=S.vt[x.k];if(p&&hop(p[0]))return [p[0],w.length];if(right(x)&&x.e.loi){const c=CH.choLoi(x.e,loiO(x));if(c&&!da.has(c[0]))return c}for(let i=0;i<=W.length-w.length;i++)if(hop(i)&&!w.some((_,j)=>da.has(i+j)))return [i,w.length];return null};
+function l5Ve(){if(LX)LX=null;l5Goc().forEach(r=>{const x0=r.dataset.tc?IT[r.dataset.tc]:null,I=l5It(r),e=I[0].e,het=I.every(graded);r.innerHTML=x0?fmt(x0.t):e.pas;
+  const el=[],T=CH.tuDoan(r);let nut=null,f=null,o=0;const xong=()=>{if(nut){f.append(nut.data.slice(o));nut.replaceWith(f)}};
+  T.forEach((t,i)=>{if(t.n!==nut){xong();nut=t.n;f=document.createDocumentFragment();o=0}f.append(nut.data.slice(o,t.a));const s=document.createElement('span');s.className='tk';s.dataset.i=i;s.tabIndex=i?-1:0;s.textContent=nut.data.slice(t.a,t.b);f.append(s);o=t.b;el[i]=s});xong();
+  r._w=T.map(t=>t.w);r._el=el;r.classList.toggle('khoa',l5Khoa()||het);
+  const da=new Set(),them=(i,c,t,k)=>{const s=document.createElement('ins');s.className='lxi '+c;s.textContent=t;s.dataset.k=k;if(t==='bỏ')s.lang='vi';let a=el[i];while(a.nextSibling&&a.nextSibling.nodeType===1&&a.nextSibling.classList.contains('lxi'))a=a.nextSibling;a.after(s)};
+  const so=(i,x)=>{if(x0)return;const s=document.createElement('span');s.className='lxs';s.textContent=x.n;el[i].before(s)};
+  /* chỗ có S.vt xếp trước, để bài làm cũ không chiếm mất chỗ em đã chạm */
+  [...I].sort((a,b)=>(S.vt[b.k]?1:0)-(S.vt[a.k]?1:0)).forEach(x=>{const p=l5Vt(x,r._w,da);if(!p)return;const c=graded(x)?right(x)?'ok':'no':'';for(let j=0;j<p[1];j++){da.add(p[0]+j);const s=el[p[0]+j];s.classList.add('mk');if(c)s.classList.add(c);s.dataset.k=x.k}so(p[0],x);them(p[0]+p[1]-1,c,tach(S.a[x.k])[1],x.k)});
+  /* chấm hết rồi: chỗ em chưa tìm ra, hoặc sửa chưa đúng, hiện luôn đáp án trong bài */
+  I.filter(x=>graded(x)&&!right(x)&&!giau(x)).forEach(x=>{const l=loiO(x),p=x0?CH.choCau(x0,r._w):CH.choLoi(e,l);if(!p)return;for(let j=0;j<p[1];j++){const s=el[p[0]+j];if(!s.classList.contains('mk')){s.classList.add('sot');s.dataset.k=x.k}}them(p[0]+p[1]-1,'ok',l.p[0][1][0]||'bỏ',x.k)})});
+ const b=$('.sw [data-v=q]'),p=PG[S.at];if(b&&l5D(p))b.textContent=`Lỗi đã sửa ${pit(p).filter(x=>graded(x)||coTL(x)).length}/${pit(p).length}`}
+/* dòng bên phải (đoạn văn) */
+const l5Dong=x=>{const v=l5Co(x),g=graded(x);return `<button class="l5r ${g?right(x)?'ok':'no':''}" data-l5="${x.k}" lang="en" ${v?'':'disabled'}>${v?`<s>${esc(v[0])}</s><i aria-hidden="true">→</i><b>${esc(v[1])}</b>`:`<em lang="vi">${g?'Chưa làm':'Chưa chọn'}</em>`}</button>`};
+const l5Nhac=()=>XEM||l5Khoa()?'':'<p class="hdl">Chạm vào từ sai trong bài rồi sửa ngay tại đó.</p>';
+function l5Mo(r,i,n,x,cu){LX={r,i,n,x};const el=r._el,b=document.createElement('div');b.className='lxb';b.lang='vi';const a=l5Chu();LX.goc=a;
+ b.innerHTML=`<div class="d1"><input lang="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Sửa thành"><button class="b p" data-lx="xong">Xong</button></div><div class="d2"><button data-lx="truoc">+ từ trước</button><button data-lx="sau">+ từ sau</button><button data-lx="thua">Từ này thừa</button>${x?'<button data-lx="bo">Bỏ chọn</button>':''}</div>`;
+ r.append(b);LX.b=b;const o=$('input',b);o.value=cu?tach(S.a[x.k])[1]:a;l5Dat();o.focus({preventScroll:true});o.select();b.scrollIntoView({block:'nearest'})}
+const l5Chu=()=>LX.r._el.slice(LX.i,LX.i+LX.n).map(s=>s.textContent).join(' ');
+function l5Dat(){const {r,i,n,b}=LX,el=r._el;el.forEach((s,j)=>s.classList.toggle('dang',j>=i&&j<i+n));const R=r.getBoundingClientRect(),c=[...el[i+n-1].getClientRects()].pop(),d=el[i].getClientRects()[0];
+ b.style.left=Math.max(0,Math.min((d.top===c.top?d.left:c.left)-R.left-12,R.width-b.offsetWidth))+'px';b.style.top=c.bottom-R.top+8+'px';
+ $('[data-lx=truoc]',b).hidden=!i||!!l5Ban(i-1);$('[data-lx=sau]',b).hidden=i+n>=el.length||!!l5Ban(i+n)}
+const l5Ban=j=>{const k=LX.r._el[j].dataset.k;return k&&!(LX.x&&LX.x.k===k)};
+/* lưu ngay từng phím, hết giờ giữa chừng cũng không mất chữ */
+function l5Luu(){if(!LX||l5Khoa())return;const v=$('input',LX.b).value.trim(),a=l5Chu();let x=LX.x;
+ if(!v||v===a){if(x&&!graded(x)&&(S.a[x.k]||'')){S.a[x.k]='';delete S.vt[x.k];save(x.k);l5Dg(x)}return}
+ if(!x){const I=l5It(LX.r);x=LX.x=I.find(y=>trong(y)&&!graded(y)&&!coTL(y));if(!x){l5Dong_();return toast(`Em đã chọn đủ ${I.filter(trong).length} chỗ. Bỏ chọn bớt một chỗ rồi chọn lại nhé.`)}}
+ if(graded(x))return;S.a[x.k]=a+' → '+v;S.vt[x.k]=[LX.i,LX.n];save(x.k);l5Dg(x)}
+const l5Dg=x=>{const o=$(`[data-l5="${x.k}"]`);if(o)o.outerHTML=l5Dong(x);chrome()};
+function l5Dong_(ve){if(!LX)return;const {r,i}=LX;l5Ve();if(ve&&r._el[i])r._el[i].focus({preventScroll:true})}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+ const lx=t.closest('[data-lx]');if(lx&&LX){const o=$('input',LX.b),k=lx.dataset.lx;if(k==='xong')return l5Dong_(1);
+  if(k==='bo'){o.value='';l5Luu();return l5Dong_(1)}
+  if(k==='thua'){o.value='bỏ';l5Luu();return l5Dong_(1)}
+  const nguyen=o.value.trim()===l5Chu(),j=k==='truoc'?--LX.i:LX.i+LX.n;LX.n++;const w=LX.r._el[j].textContent;o.value=nguyen?l5Chu():k==='truoc'?w+' '+o.value:o.value+' '+w;l5Luu();if(!LX)return;l5Dat();o.focus({preventScroll:true});return}
+ if(t.closest('.lxb'))return;
+ const d=t.closest('[data-l5]');if(d){const x=IT[d.dataset.l5];l5Dong_();if(narrow.matches)setV('p');const r=l5Goc()[0],s=r&&$(`.tk[data-k="${x.k}"]`,r);if(!s)return;s.scrollIntoView({block:'center'});if(!graded(x)&&!l5Khoa())l5Cham(r,s);return}
+ const s=t.closest('.tk,.lxi');if(!s||!s.closest('.lxr'))return l5Dong_();
+ if(!getSelection().isCollapsed)return;const r=s.closest('.lxr');l5Cham(r,s)});
+/* chạm vào một từ: mở ô sửa; chỗ đã chấm thì đưa tới lời giải bên cạnh */
+function l5Cham(r,s){const k=s.dataset.k,x=k?IT[k]:null,i0=+s.dataset.i;l5Dong_();
+ if(x&&graded(x)){if(!r.dataset.tc){if(narrow.matches)setV('q');const q=$('#q-'+k);if(q)q.scrollIntoView({block:'nearest'})}return}
+ if(l5Khoa()||r.classList.contains('khoa'))return;if(x&&!trong(x))return;
+ if(x){const p=l5Vt(x,r._w,new Set());if(p&&(+i0>=p[0]&&i0<p[0]+p[1]||s.matches(".lxi")))return l5Mo(r,p[0],p[1],x,1)}
+ if(r.dataset.tc){const y=IT[r.dataset.tc];if(!trong(y))return;return l5Mo(r,i0,1,coTL(y)?y:null)}l5Mo(r,i0,1,null)}
+document.addEventListener('input',e=>{if(LX&&LX.b.contains(e.target))l5Luu()});
+document.addEventListener('keydown',e=>{if(LX&&LX.b.contains(e.target)){if(e.key==='Escape'||e.key==='Enter'&&!e.isComposing&&e.target.matches('input')){e.preventDefault();e.stopPropagation();l5Dong_(1)}return}
+ const s=e.target.closest&&e.target.closest('.tk');if(!s)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();return l5Cham(s.closest('.lxr'),s)}const d={ArrowRight:1,ArrowLeft:-1}[e.key],y=d&&s.closest('.lxr')._el[+s.dataset.i+d];if(y){e.preventDefault();s.tabIndex=-1;y.tabIndex=0;y.focus()}},true);
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(LX)LX.b.scrollIntoView({block:'nearest'})});
+addEventListener('resize',()=>{if(LX)l5Dat()});
+
 function render(foc){const m=$('#main'),at=S.at,tp=tmP();tmTat();document.body.className=(typeof at==='number'?'pg':'home')+(XEM?' xem':'')+(LOP?' lop':'')+(LUU.sua?' sua':'')+(tp?' thi':'')+(window.top!==window?' khung':'');/* trong khung của Góc học đã có tên đề ở thanh trên */$('#bot').hidden=typeof at!=='number'||!!tp;$('#map').hidden=$('#menu').hidden=true;
  if(at==='home')home(m);else if(at==='xl')ketLai(m);else if(at==='res')result(m);else if(tp)return tmVe(m,tp,foc);else{const p=PG[at];
   const kc=khoaCD(p.e);if(kc)m.innerHTML=`<div class="col">${hd(p)}<p style="margin:18px 0 14px">Em làm xong ${esc(ttl(kc))} trước, rồi phần này sẽ mở. Hai phần dùng chung một bài nghe.</p><button class="b p" data-p="${trangCua(kc)}">Tới ${esc(D.tien+' '+kc.no)}</button></div>`;
-  else if(p.e.kind==='sp')m.innerHTML=`<div class="sp ${p.e.type==='cloze'?'cz':''}" data-v="${view}" style="--r:${S.r}%"><div class="sw"><button data-v="p" aria-pressed="${view==='p'}">Đoạn văn</button><button data-v="q" aria-pressed="${view==='q'}">Câu hỏi</button></div><section class="pn pas" tabindex="0" aria-label="Đoạn văn"><div class="in">${hd(p)}<div class="tx" lang="en" style="margin-top:18px">${p.e.type==='cloze'?`<p>${esc(p.e.text).replace(/\[\[(.*?)\]\]/g,'<u class="san">$1</u>').replace(/\{(\d+)\}/g,(a,n)=>gapBtn(IT[p.e.id+'-'+n])).replace(/\n\n/g,'</p><p>')}</p>`:p.e.pas}</div></div></section><div class="cut" role="separator" aria-orientation="vertical" aria-label="Kéo để chỉnh độ rộng" aria-valuenow="${Math.round(S.r)}" aria-valuemin="30" aria-valuemax="70" tabindex="0"></div><section class="pn qs" aria-label="Câu hỏi"><div class="in" id="qp"></div></section></div>`,pane();
+  else if(p.e.kind==='sp')m.innerHTML=`<div class="sp ${p.e.type==='cloze'?'cz':''}" data-v="${view}" style="--r:${l5D(p)&&S.r===50?60:S.r}%"><div class="sw"><button data-v="p" aria-pressed="${view==='p'}">Đoạn văn</button><button data-v="q" aria-pressed="${view==='q'}">Câu hỏi</button></div><section class="pn pas" tabindex="0" aria-label="Đoạn văn"><div class="in">${hd(p)}${l5D(p)?l5Nhac():''}<div class="tx${l5D(p)?' lxr':''}" lang="en" style="margin-top:18px">${p.e.type==='cloze'?`<p>${esc(p.e.text).replace(/\[\[(.*?)\]\]/g,'<u class="san">$1</u>').replace(/\{(\d+)\}/g,(a,n)=>gapBtn(IT[p.e.id+'-'+n])).replace(/\n\n/g,'</p><p>')}</p>`:p.e.pas}</div></div></section><div class="cut" role="separator" aria-orientation="vertical" aria-label="Kéo để chỉnh độ rộng" aria-valuenow="${Math.round(S.r)}" aria-valuemin="30" aria-valuemax="70" tabindex="0"></div><section class="pn qs" aria-label="Câu hỏi"><div class="in" id="qp"></div></section></div>`,pane();
   else if(p.e.kind==='in')m.innerHTML=`<div class="col">${hd(p)}${mayN(p)}<div class="inl${D.psg[p.e.id].cau?' cau':''}${p.e.au&&!p.e.cd?' phieu':p.e.cd?' chep':''}" lang="en">${inl(p.e)}</div><div class="wl">${wl(p)}</div>${ft(p)}</div>`;
   else if(p.e.kind==='ng')m.innerHTML=`<div class="col">${hd(p)}${mayN(p)}${toDe(p)}<div class="wl">${wl(p)}</div>${ft(p)}</div>`;
   else if(p.e.kind==='w')m.innerHTML=`<div class="col es">${hd(p)}<textarea id="es" data-e="${p.e.id}" lang="en" aria-label="Bài viết" ${KH()?'readonly':''}>${esc(S.v[p.e.id]||'')}</textarea><div class="esf">${XEM||LOP?'':`<button class="b p" data-nb="${p.e.id}">${S.nb[p.e.id]?'Nộp lại bài viết':'Nộp bài viết'}</button>`}<span id="wc"></span></div>${LUU.nx&&LUU.nx[p.e.id]?`<div class="w"><p><b>Nhận xét của thầy/cô</b></p><div class="nt">${esc(LUU.nx[p.e.id]).replace(/\n/g,'<br>')}</div></div>`:''}</div>`;
-  else m.innerHTML=`<div class="col">${hd(p)}${pit(p).map(x=>qHTML(x)).join('')}${ft(p)}</div>`}
+  else m.innerHTML=`<div class="col">${hd(p)}${pit(p).some(l5C)?l5Nhac():''}${pit(p).map(x=>qHTML(x)).join('')}${ft(p)}</div>`}
+ l5Ve();
  moN();m.scrollTop=at==='res'&&back?resTop:0;if(at==='res')back=false;$$('textarea[data-k]',m).forEach(grow);chrome();if($('#wc'))wc();if(foc)($('.hd h2',m)||m).focus({preventScroll:true});if(LUU.sua&&typeof at==='number')requestAnimationFrame(toiCau)}
 /* sửa câu sai: bài dài chỉ có vài ô phải làm lại thì cuộn tới ô đầu tiên còn trống */
 function toiCau(){const p=PG[S.at],x=p&&pit(p).find(x=>!graded(x)),e=x&&$(`#main input.g[data-k="${x.k}"],#main textarea[data-k="${x.k}"]`);if(!e)return;const r=e.getBoundingClientRect(),q=$('#main').getBoundingClientRect();if(r.bottom>q.bottom-8||r.top<q.top)e.scrollIntoView({block:'center'})}
@@ -1657,12 +1815,12 @@ const words=id=>(t=>t?t.split(/\s+/).length:0)((S.v[id]||'').trim()),wc=()=>{con
 const numb=(x,cur)=>`<button class="k ${graded(x)?right(x)?'ok':'no':(LOP||!x.o||x.e.au)&&coTL(x)?'dr':''} ${S.f[x.k]?'f':''} ${cur?'cur':''}" data-j="${x.k}" aria-label="Câu ${x.n}${graded(x)?right(x)?', đúng':', sai':', chưa làm'}${S.f[x.k]?', đã đánh dấu':''}">${x.n}</button>`;
 function chrome(){const n=ORD.filter(graded).length,p=PG[S.at];if(p&&p.tm){document.title=D.ten;return tmSon()}if(LOP)return chromeLop(p);$('#top .t').textContent=D.ten;$('#top .s').textContent=p?`${D.tien} ${p.e.no} · ${p.e.sec.title}`:'';$('#top .c').textContent=ORD.length?`${n}/${ORD.length} câu`:'';$('#bar').style.transform=`scaleX(${(n+LU.filter(e=>S.nb[e.id]).length)/Math.max(1,ORD.length+LU.length)})`;document.title=D.ten;
  if(!p)return;$('#nums').innerHTML=p.e.items.length>10?`<span style="align-self:center;color:var(--mut);margin-right:10px;white-space:nowrap">Trang ${p.i+1}/${p.of}</span>`+p.it.map(x=>numb(x)).join(''):p.e.items.map(x=>numb(x,sg(p)?x===p.it[iq(p)]:p.of>1&&x.p===S.at)).join('');
- const o=sg(p),i=iq(p);$('#pv').textContent=o&&i?'Câu trước':S.at?'Trước':'Trang đầu';const n0=drafts().length,toQ=tab(p)&&view==='p',last=S.at===PG.length-1;$('#nx').textContent=n0?`Chấm ${n0} câu`:toQ?'Tới câu hỏi':back?'Về kết quả':o&&i<p.it.length-1?'Câu tiếp':last?'Xem kết quả':'Tiếp';$('#nx').className='b '+(n0||last||back?'c':'p')}
+ const o=sg(p),i=iq(p);$('#pv').textContent=o&&i?'Câu trước':S.at?'Trước':'Trang đầu';const n0=drafts().length,toQ=tab(p)&&view==='p',last=S.at===PG.length-1;$('#nx').textContent=n0?`Chấm ${n0} câu`:toQ?l5D(p)?'Xem lỗi đã sửa':'Tới câu hỏi':back?'Về kết quả':o&&i<p.it.length-1?'Câu tiếp':last?'Xem kết quả':'Tiếp';$('#nx').className='b '+(n0||last||back?'c':'p')}
 function map(){const eT=e=>{const p=PG[trangCua(e)];return !!p&&(e.items.length?e.items.some(trong):pTrong(p))};$('#map').innerHTML=D.secs.filter(s=>s.ex.some(eT)).map(s=>`<h3 class="sh">${esc(s.title)}</h3>`+s.ex.filter(eT).map(e=>`<div class="r"><span>${esc(ttl(e))}</span><div>${e.items.length?e.items.filter(trong).map(x=>numb(x,x.p===S.at)).join(''):`<button class="b s" data-p="${trangCua(e)}">Mở bài viết</button>`}</div></div>`).join('')).join('')+`<div class="lg"><span><i class="k"></i>Chưa làm</span><span><i class="k dr"></i>Đã viết, chưa chấm</span><span><i class="k ok"></i>Đúng</span><span><i class="k no"></i>Sai</span><span><i class="k f"></i>Đánh dấu xem lại</span></div>`}
 /* thanh dưới khi đang làm bài giao trên lớp: chỉ đi trong phần được giao, trang cuối thì báo thầy/cô */
 const PL=()=>PG.map((_,i)=>i).filter(i=>pTrong(PG[i]));
 function chromeLop(p){document.title=D.ten;if(!p)return;const A=PL(),j=A.indexOf(S.at),o=sg(p),T=o?pit(p):A.flatMap(i=>PG[i].e===p.e?pit(PG[i]):[]),i=iq(p),dauT=!j&&!(o&&i),cuoiT=j===A.length-1&&!(o&&i<T.length-1);
- $('#nums').innerHTML=T.map(x=>numb(x,o?x===T[i]:p.of>1&&x.p===S.at)).join('');$('#pv').textContent=o&&i?'Câu trước':'Trước';$('#pv').disabled=dauT;const nh=drafts().length;$('#nx').textContent=nh?`Chấm ${nh} câu`:tab(p)&&view==='p'?'Tới câu hỏi':cuoiT?LAI()?'Xong':'Em làm xong':o&&i<T.length-1?'Câu tiếp':'Tiếp';$('#nx').className='b '+(nh||cuoiT?'c':'p')}
+ $('#nums').innerHTML=T.map(x=>numb(x,o?x===T[i]:p.of>1&&x.p===S.at)).join('');$('#pv').textContent=o&&i?'Câu trước':'Trước';$('#pv').disabled=dauT;const nh=drafts().length;$('#nx').textContent=nh?`Chấm ${nh} câu`:tab(p)&&view==='p'?l5D(p)?'Xem lỗi đã sửa':'Tới câu hỏi':cuoiT?LAI()?'Xong':'Em làm xong':o&&i<T.length-1?'Câu tiếp':'Tiếp';$('#nx').className='b '+(nh||cuoiT?'c':'p')}
 /* làm lại câu sai: còn chữ chưa chấm thì chấm trước; bài đọc IELTS thì chấm cả bài; hết câu thì sang màn 'xl'. Còn câu bỏ trống thì nhắc một lần, bấm nữa là xong */
 const lamXong=()=>{const con=ORD.filter(x=>trong(x)&&!graded(x));if(con.length&&!LOP.bo){LOP.bo=1;toast(`Còn ${con.length} câu chưa làm. Chưa làm được thì bấm Xong lần nữa.`);return jump(con[0].k)}S.at='xl';if(LUU.xongLop)LUU.xongLop();save();render(true)};
 function buocLop(d){const p=PG[S.at];if(LAI()&&d>0){const dr=drafts();if(dr.length){dr.forEach(x=>{grade(x,S.a[x.k],1);veLoi(x)});$$('textarea[data-k]').forEach(grow);return chrome()}
@@ -1688,7 +1846,7 @@ function paint(x){const p=PG[S.at];if(!p||p.tm||p.e!==x.e)return chrome();
  if(p.e.kind==='in'){$('#g-'+x.k).closest('.nw').innerHTML=ino(x);$('.wl').innerHTML=wl(p)}
  else if(p.e.kind==='ng'){$('.tde').outerHTML=toDe(p);$('.wl').innerHTML=wl(p)}
  else{const q=$('#q-'+x.k);if(q)q.outerHTML=qHTML(x);const b=$(`.gp[data-j="${x.k}"]`);if(b){b.outerHTML=gapBtn(x);hot(x.k)}}
- const f=$('#ft');if(f)f.outerHTML=ft(p);chrome()}
+ const f=$('#ft');if(f)f.outerHTML=ft(p);if(ty(x)==='loi')l5Ve();chrome()}
 /* tìm lỗi trong đoạn: chấm xong câu cuối thì đáp án của cả bài mới hiện, nên vẽ lại hết */
 const veLoi=x=>x.e.loi?x.e.items.forEach(y=>paint(y)):paint(x);
 function grade(x,v,ch){if(XEM||graded(x)||!coTL(x,v))return false;if(x.o&&x.e.au&&!ch){S.a[x.k]=v;save(x.k);chrome();return false}/* bài nghe: bấm Chấm mới chấm, để nghe lần hai còn sửa được */if(LOP&&(!LOP.lai||LOP.khoa||!trong(x))){if(!LOP.khoa&&trong(x)){S.a[x.k]=v;save(x.k);chrome()}return false}if(x.e.tm){S.a[x.k]=v;save(x.k);chrome();return false}/* màn thi máy: nộp bài mới chấm */S.a[x.k]=v;S.g[x.k]=check(x,v)?1:0;lanDau(x.k,v);save(x.k);if(xong()||LAI())LUU.ngay();return true}
@@ -1760,7 +1918,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');const m
  else if('redo'in d){const it=PG[S.at].e.items;if(!b.classList.contains('x')){b.classList.add('x');b.textContent=`Bấm lần nữa để xoá ${it.filter(graded).length} câu đã làm`;setTimeout(()=>{if(b.isConnected){b.classList.remove('x');b.textContent='Làm lại bài này'}},4000);return}it.forEach(xoa);S.q[it[0].e.id]=0;go(it[0].p)}
  else if('again'in d){const a=ORD.filter(x=>graded(x)&&!right(x));a.forEach(xoa);jump(a[0].k)}
  else if(d.es)goES(EX.find(e=>e.id===d.es))});
-const xoa=x=>{delete S.a[x.k];delete S.g[x.k];delete S.c[x.k];delete S.o[x.k];delete MO[x.k];save(x.k)};
+const xoa=x=>{delete S.a[x.k];delete S.vt[x.k];delete S.g[x.k];delete S.c[x.k];delete S.o[x.k];delete MO[x.k];save(x.k)};
 /* tiếng gõ phím (kit/keyclick.js): nghe sự kiện storage nên đổi ở đây là có tác dụng ngay */
 const amB=()=>{try{return localStorage.getItem('kc:on')!=='0'}catch(e){return true}},amT=()=>$('#menu [data-am]').textContent=amB()?'Tắt tiếng gõ phím':'Bật tiếng gõ phím';
 const phat=w=>{const may=()=>{try{const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};if(window.LOA)LOA.mo();window.GIONG?GIONG.play(w,may):may()};
@@ -1777,7 +1935,7 @@ LUU.lam={vao(ks,bv,n,lai){LOP={ks:new Set(ks),bv:new Set(bv),n,khoa:0,lai:lai?1:
 /* mục Sửa lỗi sai (?sua=1): chỉ làm các câu ks; câu khác em đã làm mà sai thì điền sẵn đáp án đúng để đoạn văn đọc được, câu em chưa làm thì để trống, không lộ đáp án */
 LUU.lam.sua=ks=>{ORD.forEach(x=>{if(!ks.includes(x.k)&&x.k in S.d&&S.g[x.k]!==1){S.a[x.k]=canon(x);S.g[x.k]=1}});LUU.lam.vao(ks,[],1,1)};
 LUU.lam.nv=()=>{if(!LOP)return null;const T=ORD.filter(trong),l=!!LOP.lai;return {lam:T.filter(x=>graded(x)||coTL(x)).length,tong:T.length,lai:l,khoa:!!LOP.khoa,dung:l?T.filter(right).length:0,sai:l?T.filter(x=>graded(x)&&!right(x)).length:0}};LUU.lam.dem=()=>{const T=LAI()?ORD.filter(trong):[];return [T.filter(graded).length,T.length]};LUU.lam.cham=k=>{const x=IT[k];return x&&S.a[k]!==undefined?check(x,S.a[k])?1:0:undefined};LUU.phat=w=>phat(w);LUU.bao=t=>toast(t);
-LUU.ve=()=>{const a=document.activeElement;if(a&&a.matches&&a.matches('input.g,textarea,[data-hoi]')&&!a.readOnly)return chrome();const t=$('#main').scrollTop;tmGiu(render);$('#main').scrollTop=t};
+LUU.ve=()=>{const a=document.activeElement;if(a&&a.matches&&a.matches('input.g,textarea,[data-hoi],.lxb input')&&!a.readOnly)return chrome();const t=$('#main').scrollTop;tmGiu(render);$('#main').scrollTop=t};
 document.fonts.addEventListener('loadingdone',()=>$$('textarea[data-k]').forEach(grow));  // phông đậm chỉ tải khi dùng tới: tải xong thì đo lại
 };
 </script>
@@ -1788,7 +1946,7 @@ document.fonts.addEventListener('loadingdone',()=>$$('textarea[data-k]').forEach
    Bài làm: <bộ>_progress/<uid>.data, cùng khuôn với các trang bài, nên Góc học, trang lớp và email phụ huynh tự đếm được mà không phải sửa gì
      '<bộ>:<mã đề>-<bài>'  {ans:{<câu>:…}, done:{<câu>: 1 đúng, 0 sai, 2 xem đáp án}, checked}  · bài viết: {drafts:{e:…}, done:{v:2} khi đã nộp}
      '<bộ>:first'          {'<mã đề>-<bài>:<câu>': 1|0}   kết quả LẦN ĐẦU: máy dựa vào đây để biết câu nào em làm sai
-     '<bộ>:x:<mã đề>'      phần riêng của trang này: kết quả hiện tại, câu trả lời lần đầu, chấm lại, hỏi thêm, đánh dấu, mốc giờ, số giây làm bài, lp = câu làm trong lần giao nào trên lớp
+     '<bộ>:x:<mã đề>'      phần riêng của trang này: kết quả hiện tại, câu trả lời lần đầu, chấm lại, hỏi thêm, đánh dấu, mốc giờ, số giây làm bài, lp = câu làm trong lần giao nào trên lớp, vt = chỗ em chạm trong bài tìm lỗi
    Gộp theo từng câu, câu nào sửa sau thì lấy bản đó: làm dở ở máy này rồi sang máy kia không mất câu nào. Máy luôn giữ một bản riêng cho từng em, mất mạng vẫn làm tiếp được.
    ?teach=<MÃ LỚP>  màn dạy đề (day.js, đăng nhập của trang giáo viên). Đề lấy ở <bộ>_banned/<mã đề>.d (bản cho giáo viên), không có thì lấy bản của một em
    ?hs=<uid>  giáo viên xem bài của một em (đăng nhập của trang giáo viên), chỉ xem, không ghi gì
@@ -1798,10 +1956,10 @@ const QS=new URLSearchParams(location.search),MA=(QS.get('d')||'').replace(/\W/g
 const bo=id=>{const d=new Date(parseInt(String(id).slice(1),36)||0);return 'de'+String(d.getUTCFullYear()).slice(2)+String(d.getUTCMonth()+1).padStart(2,'0')};
 const BO=bo(MA),K0=BO+':',pj=x=>{try{return JSON.parse(x)}catch(e){return null}},$1=q=>document.querySelector(q),LS={get:k=>{try{return pj(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const man=(t,p,nut)=>{$1('#main').innerHTML=`<div class="col cho"><h1 class="big" style="font-size:26px">${t}</h1><p>${p||''}</p>${nut||''}</div>`},nutGoc=t=>GOC&&!KHUNG?`<a class="b p" href="${GOC}">${t||'Về Góc học'}</a>`:'';
-const MOI=()=>({a:{},g:{},d:{},u:{},c:{},h:{},t:{},f:{},v:{},nb:{},m:{},m1:{},lp:{},o:{},q:{},at:'home',r:50,tg:{}});
+const MOI=()=>({a:{},g:{},d:{},u:{},c:{},h:{},t:{},f:{},v:{},nb:{},m:{},m1:{},lp:{},vt:{},o:{},q:{},at:'home',r:50,tg:{}});
 
 /* ---------- gộp và đổi khuôn ---------- */
-const CAU=['a','g','c','h','t','lp'];
+const CAU=['a','g','c','h','t','lp','vt'];
 function gop(x,y){const z=MOI();for(const k of new Set([...Object.keys(x.m),...Object.keys(y.m)])){const s=(y.m[k]||0)>=(x.m[k]||0)?y:x;z.m[k]=s.m[k];
     /* bài viết: mốc giờ gõ chữ (L:) tách khỏi mốc giờ nộp (N:), để bấm nộp ở máy này không đè mất đoạn vừa viết ở máy kia */
     if(k.startsWith('L:')){const e=k.slice(2);if(e in s.v)z.v[e]=s.v[e];continue}if(k.startsWith('N:')){const e=k.slice(2);z.nb[e]=Math.max(x.nb[e]||0,y.nb[e]||0);continue}
@@ -1811,14 +1969,14 @@ function gop(x,y){const z=MOI();for(const k of new Set([...Object.keys(x.m),...O
     const a=x.m1[k],b=y.m1[k],d=!(k in x.d)?y:!(k in y.d)?x:a===b?s:(b||0)<(a||0)?y:x;for(const f of ['d','u'])if(d[f][k]!==undefined)z[f][k]=d[f][k];if(d.m1[k])z.m1[k]=d.m1[k]}
   const p=x.tg||{},q=y.tg||{};z.tg={...p,...q};if(p.b&&q.b)z.tg.b=Math.min(p.b,q.b);z.tg.s=Math.max(p.s|0,q.s|0);if(p.x&&q.x)z.tg.x=Math.min(p.x,q.x);return z}
 const EXS=D=>D.secs.flatMap(s=>s.ex);
-function nhap(D,d){const z=MOI(),x=pj(d[K0+'x:'+MA])||{},L=pj(d[K0+'first'])||{};for(const f of ['g','u','c','h','t','f','nb','m','m1','lp'])z[f]={...(x[f]||{})};z.tg={...(x.tg||{})};
+function nhap(D,d){const z=MOI(),x=pj(d[K0+'x:'+MA])||{},L=pj(d[K0+'first'])||{};for(const f of ['g','u','c','h','t','f','nb','m','m1','lp','vt'])z[f]={...(x[f]||{})};z.tg={...(x.tg||{})};
   for(const e of EXS(D)){const o=pj(d[K0+MA+'-'+e.id])||{};if(e.type==='write'){if((o.drafts||{}).e)z.v[e.id]=o.drafts.e;continue}
     for(const i of e.items||[]){const k=e.id+'-'+i.n,l=MA+'-'+e.id+':'+i.n;if((o.ans||{})[i.n]!==undefined)z.a[k]=o.ans[i.n];if(l in L)z.d[k]=L[l]}}return z}
 function xuat(D,S,d){const L=pj(d[K0+'first'])||{};
   for(const e of EXS(D)){const id=K0+MA+'-'+e.id;if(e.type==='write'){if(S.v[e.id]||S.nb[e.id])d[id]=JSON.stringify({drafts:{e:S.v[e.id]||''},done:S.nb[e.id]?{v:2}:{}});continue}
     const o={ans:{},done:{}};for(const i of e.items||[]){const k=e.id+'-'+i.n;if(S.a[k]!==undefined)o.ans[i.n]=S.a[k];if(S.g[k]!==undefined||k in S.d)o.done[i.n]=S.g[k]!==undefined?S.g[k]:S.d[k];if(k in S.d)L[MA+'-'+e.id+':'+i.n]=S.d[k]}   // em làm lại câu sai thì câu đó vẫn tính là đã làm, bài không bị bỏ tick
     if(Object.keys(o.ans).length||Object.keys(o.done).length)d[id]=JSON.stringify({...o,checked:(e.items||[]).every(i=>i.n in o.done)})}
-  d[K0+'first']=JSON.stringify(L);d[K0+'x:'+MA]=JSON.stringify(Object.fromEntries(['g','u','c','h','t','f','nb','m','m1','lp','tg'].map(f=>[f,S[f]])));return L}
+  d[K0+'first']=JSON.stringify(L);d[K0+'x:'+MA]=JSON.stringify(Object.fromEntries(['g','u','c','h','t','f','nb','m','m1','lp','vt','tg'].map(f=>[f,S[f]])));return L}
 const het=(D,S)=>EXS(D).every(e=>e.type==='write'?S.nb[e.id]:(e.items||[]).every(i=>S.g[e.id+'-'+i.n]!==undefined));
 
 /* ---------- chạy ---------- */
