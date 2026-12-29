@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><script id="vchk">(function(){var V='20261229183201';window.__BUILD=V;
+<html lang="vi"><head><script id="vchk">(function(){var V='20261230003815';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -285,6 +285,8 @@ textarea{width:100%;border:1.5px solid var(--edge);background:#fff;border-radius
 .nxc{border-left:4px solid var(--pine)}.nxc small{display:block;font-weight:600;color:var(--pine)}
 @container (max-width:300px){.lo{align-items:stretch;flex-direction:column}.lo label{flex:none;max-width:none}.lo>i{display:none}}
 @media(max-width:560px){.lo label{max-width:none}.q>.bd .lo,.q>.bd .ng{grid-column:1/-1}.ng input.g{flex:1 1 9em;width:9em}}
+.bhT{color:var(--mut);font-weight:600;font-size:15px;align-self:center}.ac .b[data-bh]{white-space:nowrap}
+.gk .gc.nt p{font-size:1em;line-height:1.6}.gk .gb+.gx{margin-top:12px}
 /* TÌM LỖI SAI: chạm vào từ ngay trong bài rồi sửa tại chỗ (tim-loi.js) */
 .lxr{position:relative}.tk{border-radius:.28em;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:.08em 0}
 @media(hover:hover){.lxr:not(.khoa) .tk:hover{background:var(--sel)}}
@@ -438,7 +440,7 @@ window.MAU={DS,MD,to,dang:()=>k0};to(doc());addEventListener('storage',e=>{if(e.
 <nav class="pop" id="menu" hidden><button data-go="home">Trang đầu</button><button data-go="res">Kết quả</button><button data-am></button></nav>
 <div class="pop" id="map" role="dialog" aria-label="Tất cả câu" hidden></div><div id="toast" role="status" hidden></div>
 <script>window.__FB={"apiKey":"AIzaSyDHsz_8Qt47_v88vM6rB9b02da2q3Ymw1g","authDomain":"ielts-selfstudy.firebaseapp.com","databaseURL":"https://ielts-selfstudy-default-rtdb.firebaseio.com","projectId":"ielts-selfstudy","storageBucket":"ielts-selfstudy.firebasestorage.app","messagingSenderId":"43736525563","appId":"1:43736525563:web:087e59b0e3f2af8e6e5e5e"};
-window.__LOPJS="lop.js?v=bac285cb";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&](teach|sua)=/.test(location.search))window.__hww=1;
+window.__LOPJS="lop.js?v=b5e4430d";window.__VE="https://phamxuanquang271.github.io/unit1-selfstudy/teacher.html";if(/[?&](teach|sua)=/.test(location.search))window.__hww=1;
 window.__GOC="https://phamxuanquang271.github.io/homework/";window.__GOCD="https://phamxuanquang271.github.io/homework/";
 /* Chặn dán / kéo thả chữ vào ô nhập câu trả lời (tránh chép từ nguồn bên ngoài).
    Nội dung bài vẫn bôi đen, sao chép, chuột phải bình thường. Ô tìm kiếm (type=search) vẫn dán được.
@@ -840,13 +842,18 @@ window.__GOC="https://phamxuanquang271.github.io/homework/";window.__GOCD="https
   } catch (e) { /* không làm hỏng trang bài nếu lỗi */ }
 })();
 
+window.__MAYGIANG="https://asia-southeast1-ielts-selfstudy.cloudfunctions.net/giang";
 window.__AIK="N3A2MzltZmJZRW1EUGRCdWMyZlcwV2N5WUYzYnlkR1dnOWdVU3dMYUp2WDhEUUU5TmJndF9rc2cKeDZFSTl2aHA2YUhsMDNHN1p0QlIxR015WUYzYnlkR1dzeDByYmhyelFER2o3YkZyUGN1Y19rc2cKZzVGbVZ2dVg1U1NEYVpHaFc2OU9tenR5WUYzYnlkR1c3eWZjcGtzY05xQmNMSDJ2N0tUd19rc2c=";
 /* Nhiều khoá Groq dùng luân phiên (kit/groq.key: mỗi dòng một khoá, dòng bắt đầu bằng # bỏ qua).
    window.__AIK = các khoá nối bằng xuống dòng, đảo ngược + base64 (build.py / build_unit.py nhúng vào).
    window.AIF(url, init): như fetch, tự gắn khoá. Mỗi lượt gọi dùng khoá kế tiếp (mỗi máy bắt đầu ở một khoá ngẫu nhiên
    để chia đều cho cả lớp). Khoá bị 429 (hết lượt) thì nghỉ theo retry-after; khoá bị 401/403 (sai / đã xoá) nghỉ 1 giờ;
-   rồi thử ngay khoá khác. Thời gian nghỉ lưu ở localStorage 'aik:cd' để các tab và các bài khác trên máy cùng biết. */
+   rồi thử ngay khoá khác. Thời gian nghỉ lưu ở localStorage 'aik:cd' để các tab và các bài khác trên máy cùng biết.
+   30/12/2026 (user: "đổi hết sang infinity"): mọi lượt chat/completions đi qua hàm Firebase giữ khoá Infinity (kit/may-giang) trước.
+   Chưa đăng nhập, hết lượt, lỗi hay quá giờ thì dùng Groq như cũ. Ghi âm ra chữ vẫn là Groq vì Infinity không có. */
 (function(){
+  const MAY=(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?window.__MAYAI:'')||'https://asia-southeast1-ielts-selfstudy.cloudfunctions.net/giang';
+  let NGHI=0;
   let KEYS=[];
   try{KEYS=atob(window.__AIK||'').split('').reverse().join('').split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&s[0]!=='#')}catch(e){}
   const id=k=>k.slice(-6);
@@ -856,7 +863,7 @@ window.__AIK="N3A2MzltZmJZRW1EUGRCdWMyZlcwV2N5WUYzYnlkR1dnOWdVU3dMYUp2WDhEUUU5Tm
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   // bỏ Authorization trang tự gắn (có thể chứa cả danh sách khoá, sẽ làm Headers báo lỗi): AIF tự gắn từng khoá
   const hdrs=init=>{const x=init&&init.headers;if(!x)return [];if(x instanceof Headers)return [...x.entries()];if(Array.isArray(x))return x;return Object.entries(x)};
-  async function AIF(url,init){
+  async function groq(url,init){
     if(!KEYS.length)throw new Error('no key');
     let last=null;
     for(let round=0;round<2;round++){
@@ -881,7 +888,24 @@ window.__AIK="N3A2MzltZmJZRW1EUGRCdWMyZlcwV2N5WUYzYnlkR1dnOWdVU3dMYUp2WDhEUUU5Tm
     if(last)return last;
     throw new Error('all keys cooling down');
   }
-  window.AIF=AIF;window.AIF.count=KEYS.length;
+  const han=ms=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
+  /* mã đăng nhập: trang bài và trang đề có __TOK hoặc FB, bài đọc nằm trong khung thì hỏi trang ngoài, màn dạy có __TCH */
+  async function ma(){for(const w of [window,parent])try{const u=w.FB&&w.FB.user;const t=w.__TOK?await w.__TOK():u&&u.getIdToken?await u.getIdToken():w.__TCH&&w.__TCH.tok?await w.__TCH.tok():'';if(t)return t}catch(e){}return ''}
+  /* trả null: để Groq làm thay */
+  async function may(init){
+    if(Date.now()<NGHI)return null;let b,t;
+    try{b=JSON.parse(init.body);t=await Promise.race([ma(),wait(5000)])}catch(e){return null}
+    if(!t)return null;
+    try{const r=await fetch(MAY,{method:'POST',signal:han(45000),headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({messages:b.messages})});
+      if(r.ok){const x=await r.text();if(JSON.parse(x).choices)return new Response(x,{status:200,headers:{'Content-Type':'application/json'}})}
+      if(r.status!==400)NGHI=Date.now()+(r.status===429?600e3:60e3)}
+    catch(e){NGHI=Date.now()+60e3}
+    return null}
+  /* trang tự đặt hạn 20-45 giây cho cả lượt; Infinity có câu lâu hơn, nên hạn tính ở đây, riêng cho từng máy */
+  async function AIF(url,init){
+    if(!/chat\/completions/.test(url))return groq(url,init);
+    return await may(init)||groq(url,{...init,signal:han(30000)})}
+  window.AIF=AIF;AIF.count=KEYS.length;AIF.nghi=ms=>{NGHI=Date.now()+ms};
 })();
 
 /* CHAMLAI.hoi: trả lời câu hỏi của em về một câu, dựa trên lời giảng đã soát.
@@ -915,9 +939,9 @@ Put the answer into the gap, read the whole completed sentence, then check step 
 Reply JSON only: {"rule":true|false,"errors":[],"fits":true|false,${FB}}`;
 const doc=(i,t)=>{const j=JSON.parse(t),y=i.kieu==='viet'?j.same:j.fits;if(!Array.isArray(j.errors)||typeof y!=='boolean')throw new Error('bad');
   const ok=!j.errors.length&&y&&j.rule!==false;return {ok,fb:!ok&&typeof j.fb==='string'?j.fb.trim().slice(0,260):''}};
-async function goi(sys,user,max,doc,mh='openai/gpt-oss-120b'){if(!window.AIF||!window.AIF.count)throw new Error('no key');
+async function goi(sys,user,max,doc,mh='openai/gpt-oss-120b',them={}){if(!window.AIF||!window.AIF.count)throw new Error('no key');
   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),30000);
-  try{for(let lan=0;;lan++){const r=await window.AIF('https://api.groq.com/openai/v1/chat/completions',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({model:mh,temperature:0,max_completion_tokens:max,response_format:{type:'json_object'},messages:[{role:'system',content:sys},{role:'user',content:user}]})});
+  try{for(let lan=0;;lan++){const r=await window.AIF('https://api.groq.com/openai/v1/chat/completions',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({model:mh,temperature:0,...them,max_completion_tokens:max,response_format:{type:'json_object'},messages:[{role:'system',content:sys},{role:'user',content:user}]})});
     if(r.status===400&&!lan)continue;  // trả về không đúng mẫu: hỏi lại một lần
     if(!r.ok)throw new Error('http '+r.status);try{return doc((await r.json()).choices[0].message.content)}catch(e){if(lan)throw e}}}finally{clearTimeout(tm)}}
 const cham=async i=>lac(i)?{ok:false,fb:''}:goi(i.kieu==='viet'?viet(i):dien(i),i.em,1400,t=>doc(i,t));
@@ -969,7 +993,53 @@ async function hoi(i,q,xem){let loi='';for(let l=0;l<2;l++){let r;
   if(xem)xem('viết',r);if(r.lac||!r.chac)return r;
   const v=await soat(i,q,r);if(xem)xem('soát',v);if(!v.length)return r;loi=v.join('; ').slice(0,600)}
   return {lac:false,chac:false,a:'',vd:[]}}
-return {cham,hoi,soat,lac}})();
+/* CHAMLAI.giang: giảng kỹ một câu chưa có lời giảng soạn sẵn (giang.txt), dựa trên đáp án và lời giải ngắn đã soát. Một máy viết, máy kia soát; hai lần không qua thì trả chac:false, trang báo thầy/cô.
+   i = {loai, de, doan, hoi, o, dung, khac, em, kq:'right'|'wrong'|'blank', ghi: lời giải ngắn} → {chac, b:[…], s, d:{en,vi}, n} (user, 29/12/2026: "nối cho AI giải thích các câu này"). Không cho máy dịch câu: trang hiện luôn lời giải ngắn đã soát, trong đó có câu dịch */
+const de1=i=>`TASK: ${i.de}${i.doan?`\nTEXT: ${i.doan}`:''}
+QUESTION: ${i.hoi}${i.o?`\nOPTIONS: ${i.o}`:''}
+CORRECT ANSWER: ${i.dung}${i.khac?`\nALSO ACCEPTED: ${i.khac}`:''}
+STUDENT'S ANSWER: ${i.em||'(none)'} (${i.kq})
+VERIFIED NOTE BY THE TEACHER (true, but too short for this student): ${i.ghi||'(none)'}`;
+const gt=(i,loi)=>`You are an English teacher in Vietnam. A 13-15 year old student read the teacher's short note on ONE exam question and still does not understand. Explain the question more slowly and simply.
+${de1(i)}
+
+Write in plain, correct, natural Vietnamese. Call the student em. English words go inside “ ”. No markdown, no emojis, no greeting.
+- b: 2 to 4 short steps that lead from what the student can SEE in the sentence to the answer. Each step is one or two short sentences and quotes the exact words that are the clue. The last step ends with the correct answer. For reading and listening, quote the words of the text that prove it. If the answer is a fixed phrase, collocation, phrasal verb or idiom, say plainly that it is fixed and must be learnt as a whole, then explain its meaning; do not invent a logical reason.
+- s: ${i.kq==='wrong'?'one or two sentences: why the answer the student gave does not fit HERE. Give the meaning or the form of the student’s word, then what the sentence needs instead. Begin with the student’s word itself, never with “Em chọn … vì”. Never guess why the student chose it. Never say it is wrong in general if it is only wrong here.':'must be "".'}
+- d: one short, natural NEW example sentence with the same point, and its exact Vietnamese translation. It must not copy the exam sentence.
+- n: one short line to remember, for example “be exposed to + danh từ/V-ing” = tiếp xúc với, gặp phải.
+- chac: false if you are not completely sure that everything you wrote is true.
+Rules for truth:
+- Trust the correct answer and the note. Never contradict them and never say another option could also be right.
+- Do not name the word class of a word unless the answer depends on it. If you do, be sure: “generosity” is a noun, “home” in “drive it home” is an adverb. For a fixed phrase, never argue with word classes at all.
+- Translate an English word only if the student needs it to reach the answer, and give its real dictionary meaning.
+- State a grammar rule only if every school grammar book has it, and add “thường” when it has exceptions. If you do not know why, say it is a fixed expression.
+- Name word classes and forms correctly (danh từ, động từ nguyên mẫu, V-ing, V-ed/V3, tính từ, trạng từ, giới từ, mạo từ, đại từ quan hệ).
+- Never mention a note, a key, a system, a machine or the teacher.
+${loi?`\nA colleague wrote the version below. A senior teacher rejected it. Fix every problem, keep what is good, and leave out anything you are not sure of.\nVERSION: ${loi[0]}\nPROBLEMS: ${loi[1]}`:''}
+Reply JSON only: {"b":["",""],"s":"","d":{"en":"","vi":""},"n":"","chac":true}`;
+const docGt=(i,t)=>{const j=JSON.parse(t),x=v=>typeof v==='string'?v.replace(/\*\*/g,'').replace(/"([^"]+)"/g,'“$1”').trim().slice(0,600):'',b=(Array.isArray(j.b)?j.b:[]).map(x).map(s=>s.replace(/^(?:bước\s*)?\d+[.:)]\s*/i,'')).filter(Boolean).slice(0,5),d=j.d||{};
+  const r={chac:j.chac!==false,b,s:i.kq==='wrong'?x(j.s):'',d:{en:x(d.en).replace(/[“”]/g,''),vi:x(d.vi).replace(/^[“]|[”]$/g,'')},n:x(j.n)};if(r.chac&&(!b.length||!r.n))throw new Error('bad');return r};
+const soatGt=(i,r)=>goi(`You are a senior English teacher and a native speaker of Vietnamese. You check an explanation before a 13-15 year old Vietnamese student sees it. The student trusts it completely, so nothing false may pass.
+${de1(i)}
+Work in this order:
+1. classes: list EVERY place where the explanation names the word class or the form of an English word or of a gap (danh từ, động từ, tính từ, trạng từ, giới từ, V-ing, V3, số ít, số nhiều...). For each: w = the English word, said = what the explanation says, real = what a dictionary says for this sentence, ok.
+2. meanings: list EVERY English word or phrase that is given a Vietnamese meaning. For each: w, said, ok. ok is false only if the Vietnamese means something else (toes = móng chân is false, it is ngón chân). A looser or freer wording with the same sense is ok.
+3. problems: only these: a grammar rule that is false or stated as always true when it is not; an invented reason for a fixed expression; a contradiction with the correct answer or the teacher's note; a wrong report of the student's answer or the text; an example that is ungrammatical, senseless or does not show the same word or point.
+Never report style, tone, length, a translation that could be more elegant, an odd word that is already in the exam text, or something that could merely be added. Normal school simplifications are fine.
+Reply JSON only: {"classes":[{"w":"","said":"","real":"","ok":true}],"meanings":[{"w":"","said":"","ok":true}],"problems":[{"at":"","p":"short description in English"}]}
+at = where it is: "b" a step, "s" why the student's answer does not fit, "d" the example, "n" the line to remember. Add the same "at" to every item of classes and meanings.`,`${r.b.map((b,k)=>`[b] STEP ${k+1}: ${b}`).join('\n')}${r.s?`\n[s] WHY THE STUDENT'S ANSWER DOES NOT FIT: ${r.s}`:''}\n[d] EXAMPLE: ${r.d.en} = ${r.d.vi}\n[n] REMEMBER: ${r.n}`,3500,t=>{const j=JSON.parse(t);if(!Array.isArray(j.problems))throw new Error('bad');const sai=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.ok===false);
+  const LOAI=[[/tính từ/i,/^adj/i],[/danh từ/i,/^(?:noun|gerund)/i],[/trạng từ/i,/^adv/i],[/động từ/i,/^(?:verb|modal|aux)/i],[/giới từ/i,/^prep/i]],khop=x=>LOAI.some(([a,b])=>a.test(x.said||'')&&b.test(String(x.real||'').trim()));   // “tính từ” với “adjective” là một, đừng tính là lỗi
+  const o=[...sai(j.classes).filter(x=>!khop(x)).map(x=>[x.at,`“${x.w}” is not ${x.said}, it is ${x.real}`]),...sai(j.meanings).map(x=>[x.at,`“${x.w}” does not mean “${x.said}”`]),...j.problems.map(x=>typeof x==='string'?['b',x]:[x.at,String(x.p||'')]).filter(x=>x[1])];
+  if(/\bvì (?:em )?(?:thấy|nghĩ|có thể|nhầm|tưởng)/i.test(r.s))o.push(['s','it guesses why the student chose the answer; just compare the meanings']);return o});
+/* lần đầu Qwen viết; bị bắt lỗi thì gpt-oss viết lại từ bản đó. Cả hai vẫn có lỗi: bản nào chỉ hỏng phần phụ (câu trả lời của em, ví dụ) thì bỏ phần đó mà dùng; hỏng ở các bước hay dòng cần nhớ thì không hiện */
+async function giang(i,xem){let loi=null,du=null;const hoi1='Em chưa hiểu câu này.',viet1=mh=>goi(gt(i,loi),hoi1,2600,t=>docGt(i,t),mh);for(let l=0;l<2;l++){let r,v;
+  try{try{r=await viet1(l?undefined:'qwen/qwen3.8-27b')}catch(e){if(/no key|cooling|abort/i.test(e.message))throw e;r=await viet1(l?'qwen/qwen3.8-27b':undefined)}
+  if(xem)xem('viết',r);if(!r.chac)break;v=await soatGt(i,r)}catch(e){if(du)break;throw e}if(xem)xem('soát',v);if(!v.length)return r;
+  loi=[JSON.stringify({b:r.b,s:r.s,d:r.d,n:r.n}),v.map(x=>`[${x[0]}] ${x[1]}`).join('; ').slice(0,1200)];
+  if(!du&&v.every(x=>/^[sd]$/.test(x[0]))){du={...r};for(const [a] of v)if(a==='d')du.d={en:'',vi:''};else du.s=''}}
+  return du||{chac:false}}
+return {cham,hoi,soat,lac,giang}})();
 
 /* Tô màu (highlight) trong phần Practice của bài đọc — giống thi IELTS trên máy.
    - Tô được: bài đọc (#psg) và phần câu hỏi (#pq: đề bài, câu hỏi, ghi chú, tiêu đề). Không tô chữ của các lựa chọn A/B/C
@@ -1573,6 +1643,8 @@ const gan=(x,v,ro)=>{const W=t=>t.trim().split(/\s+/),a=W(v).map(norm),mau=[cano
  const cap=[];let i=0;h.b.forEach((c,j)=>{while(i<a.length&&a[i]!==c&&h.m[i+1][j]>=h.m[i][j+1])i++;cap[j]=i<a.length&&a[i]===c?i++:-1});
  const khac=h.b.map((c,j)=>{if(cap[j]<0)return 1;return h.b.some((d,q)=>cap[q]<0&&Math.abs(q-j)<4&&a.some((e,p)=>e===d&&!cap.includes(p)&&Math.abs(p-cap[j])<4&&(p<cap[j])!==(q<j)))?1:0});  // chữ em viết đảo chỗ: tô cả cụm
  return h.w.map((w,j)=>(khac[j]&&!khac[j-1]?'<mark>':'')+esc(w)+(khac[j]&&!khac[j+1]?'</mark>':'')).join(' ')+(ro&&!khac.includes(1)?(t=>t.length?`<em lang="vi">Em viết thừa: ${t.map(p=>`<s lang="en">${esc(W(v)[p])}</s>`).join(', ')}</em>`:'')(a.map((_,p)=>p).filter(p=>a[p]&&!cap.includes(p))):'')};
+/* câu chưa có lời giảng kỹ (G): em bấm "Em chưa hiểu" thì câu đó báo về cho thầy/cô (S.h = 3, cùng mục với "Vẫn chưa hiểu"), hiện ở màn dạy đề và ở "Xem bài làm" của trang giáo viên; bấm "Em hiểu rồi" thì rút lại (S.h = 2) (user, 29/12/2026) */
+const BH=x=>G[x.k]||giau(x)||x.e.tm||LUU.sua?'':RUN['g'+x.k]?'<span class="bhT" role="status">Đang giải thích, có thể mất khoảng một phút. Em cứ làm câu khác nhé.</span>':S.h[x.k]===3?`<span class="bhT">${XEM?'Em chưa hiểu câu này':'Đã báo thầy/cô'}</span>${XEM?'':`${CLAI&&!RUN['c'+x.k]?`<button class="b" data-gl="${x.k}">Giải thích lại</button>`:''}<button class="b" data-bh="${x.k}">Em hiểu rồi</button>`}`:XEM?'':`<button class="b" data-bh="${x.k}">Em chưa hiểu</button>`;
 const NUT='<!--nut-->',lyDo=x=>giau(x)?'':x.e.loi?loiO(x).why:x.why||'';
 const lg=x=>{const k=x.k,c=S.c[k]||{},tc=S.o[k]!==undefined,R=right(x),mo=!!MO[k]&&!!G[k],dai=ty(x)==='rewrite',w=lyDo(x);let t='',b='';
  if(!x.o){const da=(!R||c.ok)&&!giau(x);
@@ -1584,18 +1656,20 @@ const lg=x=>{const k=x.k,c=S.c[k]||{},tc=S.o[k]!==undefined,R=right(x),mo=!!MO[k
  else if(tc)t='<p class="rn">Thầy/cô đã chấm lại câu này.</p>';
  if(x.doan&&x.e.au)b+=`<button class="b" data-ngd="${k}">Nghe lại chỗ này</button>`;
  return mo?`<button class="tg" data-gk="${k}" aria-expanded="true" aria-label="Thu gọn lời giải" title="Thu gọn"></button>${t.replace(NUT,b)}${gkHTML(x)}`
-  :t+(w||b||G[k]?`<div class="${b?'':'mn'}">${w?`<div class="nt">${ngan(w)}</div>`:''}${b||G[k]?`<div class="ac">${b}${G[k]?`<button class="b" data-gk="${k}" aria-expanded="false">${S.h[k]?'Xem lại giải thích kỹ':'Em chưa hiểu'}</button>`:''}</div>`:''}</div>`:'')};
+  :t+(w||b||G[k]||BH(x)?`<div class="${b?'':'mn'}">${w?`<div class="nt">${ngan(w)}</div>`:''}${b||G[k]||BH(x)?`<div class="ac">${b}${BH(x)}${G[k]?`<button class="b" data-gk="${k}" aria-expanded="false">${S.h[k]?'Xem lại giải thích kỹ':'Em chưa hiểu'}</button>`:''}</div>`:''}</div>`:'')};
 const why=x=>{if(!graded(x))return '';const h=lg(x);return h?`<div class="w">${h}</div>`:''};
 /* lời giảng kỹ soạn sẵn cho từng câu; chữ trong “ ” là tiếng Anh */
-const G=D.giang||{},CLAI=!!(window.AIF&&window.AIF.count&&window.CHAMLAI);
+const G={...(D.giang||{})},Gs=new Set(Object.keys(G)),CLAI=!!(window.AIF&&window.AIF.count&&window.CHAMLAI),MGI=window.__MAYGIANG||'';
+/* câu chưa có lời giảng soạn sẵn: em bấm "Em chưa hiểu" thì CHAMLAI.giang viết, soát rồi mới hiện; cất ở S.gt nên mở lại không phải viết lại, thầy/cô xem bài cũng thấy. Đổi sang khuôn của giang.txt để dùng chung cách hiện */
+S.gt=S.gt||{};const napGt=()=>{for(const k in G)if(!Gs.has(k)&&!S.gt[k])delete G[k];for(const k in S.gt){const t=S.gt[k];if(!Gs.has(k)&&t&&IT[k])G[k]={c:[],v:'',b:t.b,q:t.b.map(()=>[]),s:t.s?{'':t.s}:{},l:[],d:[t.d.en,t.d.vi],n:t.n,tu:1}}};
 const MP={},trich=t=>an(String(t||'').replace(/(^|[\s(→])[‘“'"]([^‘“”"]+?)[’”'"](?!\p{L})/gu,'$1“$2”'));  // phần phụ đang mở trong thẻ; lời nhận xét khi chấm lại
 const VD=a=>`<ul class="vd">${a.map(v=>`<li><i lang="en">${esc(v.en)}</i><span>${esc(v.vi)}</span></li>`).join('')}</ul>`;
-const gkHTML=x=>{const k=x.k,g=G[k],v=S.a[k],em=v&&(g.s||{})[v]?v:'',con=Object.keys(g.s||{}).filter(l=>l!==em),P=[],dg=b=>g.c.filter(c=>(c[0]==='bai')===b).map(([l,t])=>`<p class="${l||'cau'}" lang="en">${b?'<small lang="vi">Trong bài</small>':''}${t}</p>`).join('');
+const gkHTML=x=>{const k=x.k,g=G[k],v=S.a[k],em=!g.tu&&v&&(g.s||{})[v]?v:'',con=g.tu?[]:Object.keys(g.s||{}).filter(l=>l!==em),P=[],dg=b=>g.c.filter(c=>(c[0]==='bai')===b).map(([l,t])=>`<p class="${l||'cau'}" lang="en">${b?'<small lang="vi">Trong bài</small>':''}${t}</p>`).join('');
  if(con.length)P.push(['s',(g.sh||'Vì sao không chọn {}').replace('{}',con.join(', ')),`<ul>${con.map(l=>`<li><b>${l}</b><span>${an(g.s[l])}</span></li>`).join('')}</ul>`]);
  if((g.l||[]).length)P.push(['l','Dễ sai ở đâu',`<ul>${g.l.map(t=>`<li class="ds">${ICO.no}<span>${an(t)}</span></li>`).join('')}</ul>`]);
- P.push(['d','Ví dụ khác',VD([{en:g.d[0],vi:g.d[1]}])]);
- return `<div class="gk" data-g="${k}" id="gk-${k}"><div class="gc">${dg(false)}<p class="cv">${esc(g.v)}</p>${dg(true)}</div><ol class="gb">${g.b.map((t,i)=>{const q=g.q[i];return `<li class="${q.includes(i+1)?'c'+(i+1):q.includes('=')?'cd':'c0'}"><span>${an(t,q)}</span></li>`}).join('')}</ol>`+
-  (em?`<p class="gx"><b>Em chọn ${em}.</b> ${an(g.s[em])}</p>`:'')+(g.h?`<div class="gh">${g.h.map(([w,n])=>`<span class="${norm(w)===norm(canon(x))?'ok':''}"><b lang="en">${esc(w)}</b>${esc(n)}</span>`).join('')}</div>`:'')+`<p class="gn"><b>Cần nhớ</b>${esc(g.n)}</p>
+ if(g.d[0])P.push(['d','Ví dụ khác',VD([{en:g.d[0],vi:g.d[1]}])]);
+ return `<div class="gk" data-g="${k}" id="gk-${k}">${g.tu?lyDo(x)?`<div class="gc nt">${ngan(lyDo(x))}</div>`:'':`<div class="gc">${dg(false)}<p class="cv">${esc(g.v)}</p>${dg(true)}</div>`}<ol class="gb">${g.b.map((t,i)=>{const q=g.q[i];return `<li class="${q.includes(i+1)?'c'+(i+1):q.includes('=')?'cd':'c0'}"><span>${an(t,q)}</span></li>`}).join('')}</ol>`+
+  (em?`<p class="gx"><b>Em chọn ${em}.</b> ${an(g.s[em])}</p>`:g.tu&&g.s['']?`<p class="gx"><b>Câu trả lời của em.</b> ${an(g.s[''])}</p>`:'')+(g.h?`<div class="gh">${g.h.map(([w,n])=>`<span class="${norm(w)===norm(canon(x))?'ok':''}"><b lang="en">${esc(w)}</b>${esc(n)}</span>`).join('')}</div>`:'')+`<p class="gn"><b>Cần nhớ</b>${esc(g.n)}</p>
  <div class="gm">${P.map(([t,l])=>`<button data-gt="${t}" aria-expanded="${MP[k]===t}">${l}</button>`).join('')}</div>${P.map(([t,,n])=>`<div class="gy" data-gy="${t}" ${MP[k]===t?'':'hidden'}>${n}</div>`).join('')}`+
   (XEM?'':S.h[k]===3?hoiHTML(x):`<div class="hh"><span>Em hiểu câu này chưa?</span><button class="b" data-hh="2" data-k="${k}">Em hiểu rồi</button><button class="b" data-hh="3" data-k="${k}">Vẫn chưa hiểu</button></div>`)+'</div>'};
 function qHTML(x){const g=graded(x),v=S.a[x.k]||'';let t='',b='',l5='';
@@ -1799,7 +1873,7 @@ document.addEventListener('keydown',e=>{if(LX&&LX.b.contains(e.target)){if(e.key
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(LX)LX.b.scrollIntoView({block:'nearest'})});
 addEventListener('resize',()=>{if(LX)l5Dat()});
 
-function render(foc){const m=$('#main'),at=S.at,tp=tmP();tmTat();document.body.className=(typeof at==='number'?'pg':'home')+(XEM?' xem':'')+(LOP?' lop':'')+(LUU.sua?' sua':'')+(tp?' thi':'')+(window.top!==window?' khung':'');/* trong khung của Góc học đã có tên đề ở thanh trên */$('#bot').hidden=typeof at!=='number'||!!tp;$('#map').hidden=$('#menu').hidden=true;
+function render(foc){napGt();const m=$('#main'),at=S.at,tp=tmP();tmTat();document.body.className=(typeof at==='number'?'pg':'home')+(XEM?' xem':'')+(LOP?' lop':'')+(LUU.sua?' sua':'')+(tp?' thi':'')+(window.top!==window?' khung':'');/* trong khung của Góc học đã có tên đề ở thanh trên */$('#bot').hidden=typeof at!=='number'||!!tp;$('#map').hidden=$('#menu').hidden=true;
  if(at==='home')home(m);else if(at==='xl')ketLai(m);else if(at==='res')result(m);else if(tp)return tmVe(m,tp,foc);else{const p=PG[at];
   const kc=khoaCD(p.e);if(kc)m.innerHTML=`<div class="col">${hd(p)}<p style="margin:18px 0 14px">Em làm xong ${esc(ttl(kc))} trước, rồi phần này sẽ mở. Hai phần dùng chung một bài nghe.</p><button class="b p" data-p="${trangCua(kc)}">Tới ${esc(D.tien+' '+kc.no)}</button></div>`;
   else if(p.e.kind==='sp')m.innerHTML=`<div class="sp ${p.e.type==='cloze'?'cz':''}" data-v="${view}" style="--r:${l5D(p)&&S.r===50?60:S.r}%"><div class="sw"><button data-v="p" aria-pressed="${view==='p'}">Đoạn văn</button><button data-v="q" aria-pressed="${view==='q'}">Câu hỏi</button></div><section class="pn pas" tabindex="0" aria-label="Đoạn văn"><div class="in">${hd(p)}${l5D(p)?l5Nhac():''}<div class="tx${l5D(p)?' lxr':''}" lang="en" style="margin-top:18px">${p.e.type==='cloze'?`<p>${esc(p.e.text).replace(/\[\[(.*?)\]\]/g,'<u class="san">$1</u>').replace(/\{(\d+)\}/g,(a,n)=>gapBtn(IT[p.e.id+'-'+n])).replace(/\n\n/g,'</p><p>')}</p>`:p.e.pas}</div></div></section><div class="cut" role="separator" aria-orientation="vertical" aria-label="Kéo để chỉnh độ rộng" aria-valuenow="${Math.round(S.r)}" aria-valuemin="30" aria-valuemax="70" tabindex="0"></div><section class="pn qs" aria-label="Câu hỏi"><div class="in" id="qp"></div></section></div>`,pane();
@@ -1858,11 +1932,30 @@ const deCham=x=>{const e=x.e,v=S.a[x.k].trim(),tx=h=>{const d=document.createEle
  return {kieu:'dien',de:tx(e.inst)+(x.vn?` The gap must mean “${x.vn}” in Vietnamese.`:''),cau:P?tx(P.html.replace(/<\/p>\s*<p>/g,' ').replace(/\{(\d+)\}/g,(m,n)=>n===x.n?'____':canon(IT[e.id+'-'+n]))):tx(x.t.replace('___','____')),dau:'',tu:!P&&w?w[1]:'',dap:x.a[0].slice(0,5),em:v}};
 const veLai=x=>{if(S.at==='res')render();else{paint(x);$$('textarea[data-k]').forEach(grow)}};
 const chuThuong=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<u>(.*?)<\/u>/g,'[$1]').replace(/<\/p>\s*<p>/g,' ');return d.textContent.replace(/\s+/g,' ').trim()};
+/* đề bài gửi đi để giảng: đoạn văn đục lỗ chỉ lấy vài câu quanh chỗ trống, đọc hiểu và nghe lấy cả bài */
+const deGiang=x=>{const e=x.e,tx=chuThuong,v=(S.a[x.k]||'').trim(),P=D.psg[e.id],A=l=>kem(x,l,tx(x.o[L.indexOf(l)])),lap=t=>t.replace(/\{(\d+)\}/g,(m,n)=>n===x.n?'____':(y=>y.o?tx(y.o[L.indexOf(y.a)]):canon(y))(IT[e.id+'-'+n])),
+ quanh=(t,c)=>{const C=t.split(/(?<=[.!?])\s+/),i=C.findIndex(s=>s.includes(c));return i<0?[t.slice(0,2500),'']:[C.slice(Math.max(0,i-1),i+2).join(' '),C[i]]};
+ let doan='',hoi=tx(x.t||'')+(x.ld?`\nThe answer must begin with: ${x.ld}`:''),dung=x.o?A(x.a):canon(x);
+ if(e.type==='cloze'||P){const [a,b]=quanh(tx(lap(P?P.html:e.text)).replace(/\[\[|\]\]/g,''),'____');doan=a;hoi=`Which word or words fill the gap ____ in: ${b}`}
+ else if(e.loi){const l=loiO(x),W=l.p[0][0],t=tx(e.pas||''),c=W.slice().sort((a,b)=>b.length-a.length).find(w=>t.includes(w))||W[0],[a,b]=quanh(t,c);doan=a;hoi=`Find and correct the mistake in this sentence: ${b}`}
+ else if(ty(x)==='loi')hoi='Find and correct the mistake in this sentence: '+tx(x.t);
+ else if(e.pas)doan=tx(e.pas);
+ if(e.au){const T=(window.__NGLOI||{})[e.au.f];if(T)doan='(transcript of the recording) '+T.map(([a,t])=>(a?a+': ':'')+t).join(' ')}
+ const K1=x.o||ty(x)==='loi'?[]:ty(x)==='rewrite'?x.a.slice(1,5):(x.a[0]||[]).slice(1,5);
+ return {de:tx(e.inst.replace(/<br>/g,' ')).slice(0,500),doan:doan.slice(0,9000),hoi,o:x.o?x.o.map((_,i)=>A(L[i])).join(' | '):'',dung,khac:K1.join(' / '),em:!v||lacCho(x)?'':x.o?A(v):full(x,v),kq:right(x)?'right':v&&!lacCho(x)?'wrong':'blank',ghi:tx((lyDo(x)||'').replace(/<br>/g,' '))}};
+let hangG=Promise.resolve();   // Groq: mỗi lúc giảng một câu, gọi dồn thì hết lượt mỗi phút
+/* máy giảng chính (kit/may-giang): khoá nằm ở máy chủ, mỗi câu 15-60 giây, vài câu chạy cùng lúc được. Không có địa chỉ, chưa đăng nhập, lỗi hay quá giờ thì trả null và dùng Groq như trước */
+const giangMay=async i=>{if(!MGI||!window.__TOK)return null;const c=new AbortController(),t=setTimeout(()=>c.abort(),110000);try{const r=await fetch(MGI,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+await window.__TOK()},body:JSON.stringify(i)});if(!r.ok){if(window.AIF&&AIF.nghi)AIF.nghi(60e3);return null}const o=await r.json();return o&&(o.chac===false||Array.isArray(o.b)&&o.b.length&&o.d&&o.n)?o:null}catch(e){if(window.AIF&&AIF.nghi)AIF.nghi(60e3);return null}finally{clearTimeout(t)}};
+async function giangTu(x){const k=x.k;if(RUN['g'+k])return;S.h[k]=3;save(k);if(!CLAI){toast('Đã báo thầy/cô, buổi tới thầy/cô giảng lại câu này.');return veLai(x)}
+ const v=S.a[k],t0=Date.now();RUN['g'+k]=1;delete RUN['c'+k];veLai(x);
+ const o=await giangMay(deGiang(x))||await(hangG=hangG.then(async()=>{for(let l=0;l<3;l++){if(l)await new Promise(r=>setTimeout(r,l*12000));if(!graded(x)||S.a[k]!==v)return null;try{return await CHAMLAI.giang(deGiang(x))}catch(e){if(!navigator.onLine)break}}return null}));delete RUN['g'+k];if(!graded(x)||S.a[k]!==v)return veLai(x);
+ if(o&&o.chac){delete o.chac;S.gt[k]=o;S.h[k]=1;MO[k]=1;save(k);napGt()}else{if(o)RUN['c'+k]=1;toast(o?'Câu này khó nói gọn, đã báo thầy/cô giảng lại cho em.':'Chưa giải thích được lúc này, đã báo thầy/cô.')}
+ veLai(x);const g=$('#gk-'+k);if(!g||S.at!==x.p){if(o&&S.gt[k])toast(`Đã có lời giải thích câu ${x.n}.`)}else if(Date.now()-t0<8000)g.scrollIntoView({block:'nearest'});else toast(`Đã có lời giải thích câu ${x.n}.`)}   // chờ lâu thì em có thể đang làm câu khác: báo, không kéo trang
 const deHoi=x=>{const e=x.e,tx=chuThuong,v=(S.a[x.k]||'').trim(),P=D.psg[e.id],g=G[x.k],A=l=>kem(x,l,tx(x.o[L.indexOf(l)])),
  lap=t=>t.replace(/\{(\d+)\}/g,(m,n)=>n===x.n?'____':(y=>y.o?tx(y.o[L.indexOf(y.a)]):canon(y))(IT[e.id+'-'+n]));
  return {so:x.n,de:tx(e.inst),doan:e.type==='cloze'?tx(lap(e.text)):P?tx(lap(P.html)):e.pas?tx(e.pas):'',hoi:e.type==='cloze'||P?'the word for ____ in the passage':tx(x.t||'')+(x.ld?` (begin with: ${x.ld})`:''),
   o:x.o?x.o.map((_,i)=>A(L[i])).join(' | '):'',dung:x.o?A(x.a):canon(x),em:x.o?(v?A(v):''):v?full(x,v):'',truoc:(S.t[x.k]||[]).filter(t=>t.a),
-  giang:[`Meaning: ${g.v}`,...g.b.map((b,i)=>`Step ${i+1}: ${b}`),...Object.entries(g.s||{}).map(([l,t])=>`Why not ${l}: ${t}`),g.h?`Word family: ${g.h.map(w=>`${w[0]} (${w[1]})`).join(' – ')}`:'',...(g.l||[]).map(t=>`Common mistake: ${t}`),`Example: ${g.d[0]} = ${g.d[1]}`,`Remember: ${g.n}`,`Short note: ${tx(x.why)}`].filter(Boolean).join('\n')}};
+  giang:[g.v?`Meaning: ${g.v}`:'',...g.b.map((b,i)=>`Step ${i+1}: ${b}`),...Object.entries(g.s||{}).map(([l,t])=>`Why not ${l||'the student answer'}: ${t}`),g.h?`Word family: ${g.h.map(w=>`${w[0]} (${w[1]})`).join(' – ')}`:'',...(g.l||[]).map(t=>`Common mistake: ${t}`),`Example: ${g.d[0]} = ${g.d[1]}`,`Remember: ${g.n}`,`Short note: ${tx(x.why)}`].filter(Boolean).join('\n')}};
 /* em hỏi thêm về một câu, tối đa 3 lần (S.t); câu hỏi và câu trả lời thầy/cô đều xem được */
 const NHAP={},traLoiHoi=t=>t.lac?'Ô này chỉ để hỏi về câu đang làm. Em hỏi lại nhé.':!t.chac?'Chỗ này khó nói gọn, thầy/cô sẽ giải thích cho em.':an(t.a)+(v=>v.length?VD(v):'')(t.vd||(t.en?[t]:[]));
 const hoiHTML=x=>{const k=x.k,T=S.t[k]||[],cho=RUN['t'+k];return `<div class="hoi">${T.map(t=>`<div class="hq">${esc(t.q)}</div><div class="ha">${traLoiHoi(t)}</div>`).join('')}${cho?`<div class="hq">${esc(cho)}</div><div class="ha">Đang trả lời…</div>`:T.length<3?`<label for="hoi-${k}">${T.length?'Em muốn hỏi thêm gì?':'Em chưa hiểu chỗ nào?'}</label><div class="o1"><input id="hoi-${k}" data-hoi="${k}" maxlength="200" autocomplete="off" value="${esc(NHAP[k]||'')}"><button class="b p" data-hg="${k}">Gửi</button></div>`:'<p style="margin-top:12px">Em đã hỏi đủ 3 lần. Thầy/cô sẽ giải thích thêm cho em câu này.</p>'}
@@ -1909,16 +2002,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');const m
  else if('am'in d){const v=amB()?'0':'1';try{localStorage.setItem('kc:on',v)}catch(x){}dispatchEvent(new StorageEvent('storage',{key:'kc:on',newValue:v}));amT()}
  else if(d.ng==='chay'){const c=NGH.chay();if(c)NGH.dung();else batN()}else if(d.ng==='lui')NGH.tua(NGH.t()-5);else if(d.ngd){const x=IT[d.ngd];NGH.mo(x.e.au.f);batN(...x.doan)}
  else if(d.ph){phat(IT[d.ph].w);const g=$('#g-'+d.ph);if(g&&!g.readOnly)g.focus({preventScroll:true})}
- else if(XEM&&(d.f||d.cl||d.hh||d.hg||d.nb||'rest'in d||'redo'in d||'again'in d))return;
+ else if(XEM&&(d.f||d.bh||d.cl||d.hh||d.hg||d.nb||'rest'in d||'redo'in d||'again'in d))return;
  else if(d.nb){if(words(d.nb)<30)return toast('Bài viết còn ngắn quá, em viết thêm rồi nộp nhé.');S.nb[d.nb]=Date.now();save('N:'+d.nb);LUU.ngay();b.textContent='Nộp lại bài viết';wc();chrome();toast('Đã nộp bài viết cho thầy/cô.')}
  else if(d.f){S.f[d.f]?delete S.f[d.f]:S.f[d.f]=1;save('F:'+d.f);b.setAttribute('aria-pressed',!!S.f[d.f]);chrome()}
- else if(d.cl)chamLai(IT[d.cl]);else if(d.gk)giangKy(IT[d.gk]);else if(d.hh){S.h[d.k]=+d.hh;if(d.hh==='2')MO[d.k]=0;save(d.k);veLai(IT[d.k]);if(d.hh==='2')nut(d.k);const o=$('#hoi-'+d.k);if(o){o.focus({preventScroll:true});o.scrollIntoView({block:'nearest'})}}else if(d.hg)hoiThem(d.hg);else if(d.gt){const c=b.closest('.gk'),o=b.getAttribute('aria-expanded')!=='true';MP[c.dataset.g]=o?d.gt:'';$$('[data-gt]',c).forEach(t=>t.setAttribute('aria-expanded',o&&t===b));$$('.gy',c).forEach(p=>p.hidden=!o||p.dataset.gy!==d.gt)}
+ else if(d.gl)giangTu(IT[d.gl]);else if(d.bh){const k=d.bh;if(S.h[k]!==3)return void giangTu(IT[k]);S.h[k]=2;save(k);veLai(IT[k]);const o=$(`[data-bh="${k}"]`);if(o)o.focus({preventScroll:true})}else if(d.cl)chamLai(IT[d.cl]);else if(d.gk)giangKy(IT[d.gk]);else if(d.hh){S.h[d.k]=+d.hh;if(d.hh==='2')MO[d.k]=0;save(d.k);veLai(IT[d.k]);if(d.hh==='2')nut(d.k);const o=$('#hoi-'+d.k);if(o){o.focus({preventScroll:true});o.scrollIntoView({block:'nearest'})}}else if(d.hg)hoiThem(d.hg);else if(d.gt){const c=b.closest('.gk'),o=b.getAttribute('aria-expanded')!=='true';MP[c.dataset.g]=o?d.gt:'';$$('[data-gt]',c).forEach(t=>t.setAttribute('aria-expanded',o&&t===b));$$('.gy',c).forEach(p=>p.hidden=!o||p.dataset.gy!==d.gt)}
  else if('start'in d){const x=ORD.find(x=>!graded(x)),v=chuaV();XEM?go('res'):!ORD.some(graded)&&ORD.length?go(0):x?jump(x.k):v?goES(v):go('res')}
  else if('rest'in d){PG[S.at].e.items.forEach(x=>{if(!graded(x)&&!(x.o&&!x.e.au?0:grade(x,S.a[x.k]||'',1))){S.g[x.k]=2;lanDau(x.k,'');save(x.k)}});if(xong())LUU.ngay();render()}
  else if('redo'in d){const it=PG[S.at].e.items;if(!b.classList.contains('x')){b.classList.add('x');b.textContent=`Bấm lần nữa để xoá ${it.filter(graded).length} câu đã làm`;setTimeout(()=>{if(b.isConnected){b.classList.remove('x');b.textContent='Làm lại bài này'}},4000);return}it.forEach(xoa);S.q[it[0].e.id]=0;go(it[0].p)}
  else if('again'in d){const a=ORD.filter(x=>graded(x)&&!right(x));a.forEach(xoa);jump(a[0].k)}
  else if(d.es)goES(EX.find(e=>e.id===d.es))});
-const xoa=x=>{delete S.a[x.k];delete S.vt[x.k];delete S.g[x.k];delete S.c[x.k];delete S.o[x.k];delete MO[x.k];save(x.k)};
+const xoa=x=>{delete S.a[x.k];delete S.vt[x.k];delete S.gt[x.k];if(!Gs.has(x.k))delete G[x.k];delete S.g[x.k];delete S.c[x.k];delete S.o[x.k];delete MO[x.k];save(x.k)};
 /* tiếng gõ phím (kit/keyclick.js): nghe sự kiện storage nên đổi ở đây là có tác dụng ngay */
 const amB=()=>{try{return localStorage.getItem('kc:on')!=='0'}catch(e){return true}},amT=()=>$('#menu [data-am]').textContent=amB()?'Tắt tiếng gõ phím':'Bật tiếng gõ phím';
 const phat=w=>{const may=()=>{try{const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};if(window.LOA)LOA.mo();window.GIONG?GIONG.play(w,may):may()};
@@ -1934,7 +2027,7 @@ LUU.lam={vao(ks,bv,n,lai){LOP={ks:new Set(ks),bv:new Set(bv),n,khoa:0,lai:lai?1:
  ra(){if(!LOP)return;NGH.dung();const L1=ORD.filter(trong);LOP.bv.forEach(id=>{if(words(id)&&!(S.nb[id]>=(S.m['L:'+id]||0))){S.nb[id]=Date.now();save('N:'+id)}});LOP=null;chamHet(L1);if(S.at==='xl')S.at=xong()?'res':'home';LUU.ngay();render()},khoa(k){if(!LOP||!!k===!!LOP.khoa)return;LOP.khoa=k?1:0;const t=$('#main').scrollTop;tmGiu(render);$('#main').scrollTop=t},chot(){if(!XEM&&chamHet(ORD.filter(x=>x.o&&!x.e.tm&&!x.e.au||S.lp[x.k]))){LUU.ngay();render()}}};
 /* mục Sửa lỗi sai (?sua=1): chỉ làm các câu ks; câu khác em đã làm mà sai thì điền sẵn đáp án đúng để đoạn văn đọc được, câu em chưa làm thì để trống, không lộ đáp án */
 LUU.lam.sua=ks=>{ORD.forEach(x=>{if(!ks.includes(x.k)&&x.k in S.d&&S.g[x.k]!==1){S.a[x.k]=canon(x);S.g[x.k]=1}});LUU.lam.vao(ks,[],1,1)};
-LUU.lam.nv=()=>{if(!LOP)return null;const T=ORD.filter(trong),l=!!LOP.lai;return {lam:T.filter(x=>graded(x)||coTL(x)).length,tong:T.length,lai:l,khoa:!!LOP.khoa,dung:l?T.filter(right).length:0,sai:l?T.filter(x=>graded(x)&&!right(x)).length:0}};LUU.lam.dem=()=>{const T=LAI()?ORD.filter(trong):[];return [T.filter(graded).length,T.length]};LUU.lam.cham=k=>{const x=IT[k];return x&&S.a[k]!==undefined?check(x,S.a[k])?1:0:undefined};LUU.phat=w=>phat(w);LUU.bao=t=>toast(t);
+LUU.lam.nv=()=>{if(!LOP)return null;const T=ORD.filter(trong),l=!!LOP.lai;return {lam:T.filter(x=>graded(x)||coTL(x)).length,tong:T.length,lai:l,khoa:!!LOP.khoa,dung:l?T.filter(right).length:0,sai:l?T.filter(x=>graded(x)&&!right(x)).length:0}};LUU.lam.dem=()=>{const T=LAI()?ORD.filter(trong):[];return [T.filter(graded).length,T.length]};LUU.lam.cham=k=>{const x=IT[k];return x&&S.a[k]!==undefined?check(x,S.a[k])?1:0:undefined};LUU.phat=w=>phat(w);LUU.deGiang=k=>deGiang(IT[k]);LUU.bao=t=>toast(t);
 LUU.ve=()=>{const a=document.activeElement;if(a&&a.matches&&a.matches('input.g,textarea,[data-hoi],.lxb input')&&!a.readOnly)return chrome();const t=$('#main').scrollTop;tmGiu(render);$('#main').scrollTop=t};
 document.fonts.addEventListener('loadingdone',()=>$$('textarea[data-k]').forEach(grow));  // phông đậm chỉ tải khi dùng tới: tải xong thì đo lại
 };
@@ -1946,7 +2039,7 @@ document.fonts.addEventListener('loadingdone',()=>$$('textarea[data-k]').forEach
    Bài làm: <bộ>_progress/<uid>.data, cùng khuôn với các trang bài, nên Góc học, trang lớp và email phụ huynh tự đếm được mà không phải sửa gì
      '<bộ>:<mã đề>-<bài>'  {ans:{<câu>:…}, done:{<câu>: 1 đúng, 0 sai, 2 xem đáp án}, checked}  · bài viết: {drafts:{e:…}, done:{v:2} khi đã nộp}
      '<bộ>:first'          {'<mã đề>-<bài>:<câu>': 1|0}   kết quả LẦN ĐẦU: máy dựa vào đây để biết câu nào em làm sai
-     '<bộ>:x:<mã đề>'      phần riêng của trang này: kết quả hiện tại, câu trả lời lần đầu, chấm lại, hỏi thêm, đánh dấu, mốc giờ, số giây làm bài, lp = câu làm trong lần giao nào trên lớp, vt = chỗ em chạm trong bài tìm lỗi
+     '<bộ>:x:<mã đề>'      phần riêng của trang này: kết quả hiện tại, câu trả lời lần đầu, chấm lại, hỏi thêm, đánh dấu, mốc giờ, số giây làm bài, lp = câu làm trong lần giao nào trên lớp, vt = chỗ em chạm trong bài tìm lỗi, gt = lời giảng kỹ viết lúc em bấm Em chưa hiểu
    Gộp theo từng câu, câu nào sửa sau thì lấy bản đó: làm dở ở máy này rồi sang máy kia không mất câu nào. Máy luôn giữ một bản riêng cho từng em, mất mạng vẫn làm tiếp được.
    ?teach=<MÃ LỚP>  màn dạy đề (day.js, đăng nhập của trang giáo viên). Đề lấy ở <bộ>_banned/<mã đề>.d (bản cho giáo viên), không có thì lấy bản của một em
    ?hs=<uid>  giáo viên xem bài của một em (đăng nhập của trang giáo viên), chỉ xem, không ghi gì
@@ -1956,10 +2049,10 @@ const QS=new URLSearchParams(location.search),MA=(QS.get('d')||'').replace(/\W/g
 const bo=id=>{const d=new Date(parseInt(String(id).slice(1),36)||0);return 'de'+String(d.getUTCFullYear()).slice(2)+String(d.getUTCMonth()+1).padStart(2,'0')};
 const BO=bo(MA),K0=BO+':',pj=x=>{try{return JSON.parse(x)}catch(e){return null}},$1=q=>document.querySelector(q),LS={get:k=>{try{return pj(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const man=(t,p,nut)=>{$1('#main').innerHTML=`<div class="col cho"><h1 class="big" style="font-size:26px">${t}</h1><p>${p||''}</p>${nut||''}</div>`},nutGoc=t=>GOC&&!KHUNG?`<a class="b p" href="${GOC}">${t||'Về Góc học'}</a>`:'';
-const MOI=()=>({a:{},g:{},d:{},u:{},c:{},h:{},t:{},f:{},v:{},nb:{},m:{},m1:{},lp:{},vt:{},o:{},q:{},at:'home',r:50,tg:{}});
+const MOI=()=>({a:{},g:{},d:{},u:{},c:{},h:{},t:{},f:{},v:{},nb:{},m:{},m1:{},lp:{},vt:{},gt:{},o:{},q:{},at:'home',r:50,tg:{}});
 
 /* ---------- gộp và đổi khuôn ---------- */
-const CAU=['a','g','c','h','t','lp','vt'];
+const CAU=['a','g','c','h','t','lp','vt','gt'];
 function gop(x,y){const z=MOI();for(const k of new Set([...Object.keys(x.m),...Object.keys(y.m)])){const s=(y.m[k]||0)>=(x.m[k]||0)?y:x;z.m[k]=s.m[k];
     /* bài viết: mốc giờ gõ chữ (L:) tách khỏi mốc giờ nộp (N:), để bấm nộp ở máy này không đè mất đoạn vừa viết ở máy kia */
     if(k.startsWith('L:')){const e=k.slice(2);if(e in s.v)z.v[e]=s.v[e];continue}if(k.startsWith('N:')){const e=k.slice(2);z.nb[e]=Math.max(x.nb[e]||0,y.nb[e]||0);continue}
@@ -1969,14 +2062,14 @@ function gop(x,y){const z=MOI();for(const k of new Set([...Object.keys(x.m),...O
     const a=x.m1[k],b=y.m1[k],d=!(k in x.d)?y:!(k in y.d)?x:a===b?s:(b||0)<(a||0)?y:x;for(const f of ['d','u'])if(d[f][k]!==undefined)z[f][k]=d[f][k];if(d.m1[k])z.m1[k]=d.m1[k]}
   const p=x.tg||{},q=y.tg||{};z.tg={...p,...q};if(p.b&&q.b)z.tg.b=Math.min(p.b,q.b);z.tg.s=Math.max(p.s|0,q.s|0);if(p.x&&q.x)z.tg.x=Math.min(p.x,q.x);return z}
 const EXS=D=>D.secs.flatMap(s=>s.ex);
-function nhap(D,d){const z=MOI(),x=pj(d[K0+'x:'+MA])||{},L=pj(d[K0+'first'])||{};for(const f of ['g','u','c','h','t','f','nb','m','m1','lp','vt'])z[f]={...(x[f]||{})};z.tg={...(x.tg||{})};
+function nhap(D,d){const z=MOI(),x=pj(d[K0+'x:'+MA])||{},L=pj(d[K0+'first'])||{};for(const f of ['g','u','c','h','t','f','nb','m','m1','lp','vt','gt'])z[f]={...(x[f]||{})};z.tg={...(x.tg||{})};
   for(const e of EXS(D)){const o=pj(d[K0+MA+'-'+e.id])||{};if(e.type==='write'){if((o.drafts||{}).e)z.v[e.id]=o.drafts.e;continue}
     for(const i of e.items||[]){const k=e.id+'-'+i.n,l=MA+'-'+e.id+':'+i.n;if((o.ans||{})[i.n]!==undefined)z.a[k]=o.ans[i.n];if(l in L)z.d[k]=L[l]}}return z}
 function xuat(D,S,d){const L=pj(d[K0+'first'])||{};
   for(const e of EXS(D)){const id=K0+MA+'-'+e.id;if(e.type==='write'){if(S.v[e.id]||S.nb[e.id])d[id]=JSON.stringify({drafts:{e:S.v[e.id]||''},done:S.nb[e.id]?{v:2}:{}});continue}
     const o={ans:{},done:{}};for(const i of e.items||[]){const k=e.id+'-'+i.n;if(S.a[k]!==undefined)o.ans[i.n]=S.a[k];if(S.g[k]!==undefined||k in S.d)o.done[i.n]=S.g[k]!==undefined?S.g[k]:S.d[k];if(k in S.d)L[MA+'-'+e.id+':'+i.n]=S.d[k]}   // em làm lại câu sai thì câu đó vẫn tính là đã làm, bài không bị bỏ tick
     if(Object.keys(o.ans).length||Object.keys(o.done).length)d[id]=JSON.stringify({...o,checked:(e.items||[]).every(i=>i.n in o.done)})}
-  d[K0+'first']=JSON.stringify(L);d[K0+'x:'+MA]=JSON.stringify(Object.fromEntries(['g','u','c','h','t','f','nb','m','m1','lp','vt','tg'].map(f=>[f,S[f]])));return L}
+  d[K0+'first']=JSON.stringify(L);d[K0+'x:'+MA]=JSON.stringify(Object.fromEntries(['g','u','c','h','t','f','nb','m','m1','lp','vt','gt','tg'].map(f=>[f,S[f]])));return L}
 const het=(D,S)=>EXS(D).every(e=>e.type==='write'?S.nb[e.id]:(e.items||[]).every(i=>S.g[e.id+'-'+i.n]!==undefined));
 
 /* ---------- chạy ---------- */
@@ -1998,7 +2091,7 @@ else(async()=>{let A,F,initializeApp;
   const app=HS?initializeApp(window.__FB,'teacher'):initializeApp(window.__FB),auth=A.getAuth(app),db=F.getFirestore(app),Dc=(c,i)=>F.doc(db,c,i),doc=async(c,i)=>{const s=await F.getDoc(Dc(c,i));return s.exists()?s.data():null};let da=false;
   A.onAuthStateChanged(auth,async u=>{if(da)return;
     if(!u||u.isAnonymous)return man(HS?'Chưa đăng nhập':'Em chưa đăng nhập',HS?'Đăng nhập ở trang giáo viên trước, rồi mở lại.':'Đăng nhập ở Góc học bằng tài khoản thầy/cô đã gửi, rồi mở lại đề này.',nutGoc('Tới Góc học'));
-    da=true;const uid=HS||u.uid,KM=`de:${uid}:${MA}`,KD=`de:nd:${uid}:${MA}`;let R=null,P=null,ME=null,D=null,loi=false;
+    da=true;window.__TOK=()=>u.getIdToken();const uid=HS||u.uid,KM=`de:${uid}:${MA}`,KD=`de:nd:${uid}:${MA}`;let R=null,P=null,ME=null,D=null,loi=false;
     try{[R,P,ME]=await Promise.all([doc(BO+'_review',uid),doc(BO+'_progress',uid),doc('hw_board',uid).catch(()=>null)]);D=pj(((R||{}).d||{})[MA])}catch(e){loi=true;D=HS?null:(LS.get(KD)||{}).D||null}
     if(!D&&!loi&&!HS)F.onSnapshot(Dc(BO+'_review',uid),s=>{if(s.exists()&&(s.data().d||{})[MA])location.reload()},()=>{});   // vào lớp sớm hơn thầy/cô: đề tới là mở luôn
     if(!D)return man(loi?'Chưa mở được đề':'Không thấy đề này',loi?'Kiểm tra mạng rồi thử lại nhé.':HS?'Đề này giao trước khi có trang làm đề, hoặc không giao cho em đó.':'Có thể thầy/cô đã thu lại đề. Em mở lại từ Góc học nhé.',loi?'<button class="b p" onclick="location.reload()">Thử lại</button>':nutGoc());
