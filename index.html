@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><script id="vchk">(function(){var V='20270101230432';window.__BUILD=V;
+<html lang="vi"><head><script id="vchk">(function(){var V='20270102163436';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -2082,8 +2082,8 @@ const het=(D,S)=>EXS(D).every(e=>e.type==='write'?S.nb[e.id]:(e.items||[]).every
 
 /* ---------- chạy ---------- */
 const chay=(D,S,x)=>{const LUU={S,goc:KHUNG?'':GOC,ghi(){},ngay(){},ve(){},...x};window.__LAMDE(D,LUU);
-  /* bài nghe chép từ: bản thu sẵn của Góc học (giong-bai.js cạnh trang Góc học), tải trước để bấm là nghe được ngay; từ nào không có bản thu thì dùng giọng máy */
-  const tu=EXS(D).filter(e=>e.type==='nghe').flatMap(e=>e.items.map(i=>i.w));if(tu.length&&!window.GIONG&&window.__GOCD){const s=document.createElement('script');s.src=window.__GOCD+'giong-bai.js';s.onload=()=>{window.__TUB=window.__GOCD;if(window.GIONG)GIONG.pre(tu)};document.head.appendChild(s)}return LUU};
+  /* giọng đọc từ: bản thu sẵn của Góc học (giong-bai.js cạnh trang Góc học), đề nào cũng nạp vì câu phát âm, từ thầy/cô thêm đều bấm nghe được; bài nghe chép thì tải trước tiếng. Từ chưa có bản thu: hỏi máy chủ giọng (cần tok), trong lúc chờ dùng giọng máy */
+  const tu=EXS(D).filter(e=>e.type==='nghe').flatMap(e=>e.items.map(i=>i.w));if(!window.GIONG&&window.__GOCD){const s=document.createElement('script');s.src=window.__GOCD+'giong-bai.js';s.onload=()=>{window.__TUB=window.__GOCD;if(window.GIONG){if(LUU.tok)GIONG.setup(LUU.tok);GIONG.pre(tu)}};document.head.appendChild(s)}return LUU};
 if(THU){addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.__de||window.__DAMO)return;window.__DAMO=1;chay(e.data.__de,MOI(),{goc:'',ten:'Làm thử'})});if(window.parent!==window)parent.postMessage({__sanSang:1},location.origin)}
 else if(SUA){const ve=x=>{if(window.parent!==window)parent.postMessage(x,location.origin)};
   addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==window.parent||!e.data||!e.data.__de||!e.data.__sua||window.__DAMO)return;window.__DAMO=1;const D=e.data.__de,Y=e.data.__sua,S=nhap(D,Y.d||{}),da={};
@@ -2119,7 +2119,7 @@ else(async()=>{let A,F,initializeApp;
           tx.set(r,{data:JSON.stringify(d),updated:F.serverTimestamp()});if(ME&&ME.name)tx.set(Dc(BO+'_board',uid),{name:String(ME.name).slice(0,40),cls:String(ME.cls||'').slice(0,20),score:Math.min(n,L.filter(Boolean).length),answered:n,done:Math.min(100,xg),mode:'google',updated:F.serverTimestamp()})});
         hong=false}catch(e){ban=true;hong=true;hen=setTimeout(luu,20000)}finally{dang=false}
       LS.set(KM,S);bao();if(doi)LU.ve();if(ban&&!hong)hen=setTimeout(luu,600)}
-    const LU=chay(D,S,{nx:nhanXet(),ten:(ME||{}).name||'',ghi(k){LS.set(KM,S);if(!k)return;if(!S.tg.b)S.tg.b=Date.now();ban=true;clearTimeout(hen);hen=setTimeout(luu,window.__LIVE?500:1500)},ngay(){if(het(D,S)&&!S.tg.x)S.tg.x=Date.now();ban=true;luu()}});
+    const LU=chay(D,S,{nx:nhanXet(),ten:(ME||{}).name||'',tok:()=>auth.currentUser.getIdToken(),ghi(k){LS.set(KM,S);if(!k)return;if(!S.tg.b)S.tg.b=Date.now();ban=true;clearTimeout(hen);hen=setTimeout(luu,window.__LIVE?500:1500)},ngay(){if(het(D,S)&&!S.tg.x)S.tg.x=Date.now();ban=true;luu()}});
     nut.onclick=()=>{ban=true;luu()};addEventListener('online',luu);addEventListener('pagehide',luu);addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')luu()});if(ban)luu();
     /* đang học cùng thầy/cô, và thầy/cô vừa chấm lại hay nhận xét: cập nhật ngay, không phải tải lại trang */
     const HOC=ME&&ME.cls&&window.__HOC?__HOC({F,db,uid,cls:ME.cls,U:BO+'~'+MA,LU,DE:D}):null;let cuR=JSON.stringify([(R||{}).ov,(R||{}).notes]);
@@ -2139,7 +2139,7 @@ async function dayDe(){const VE=window.__VE||'';let A,F,initializeApp;const veGV
       for(const s of hs){if(goc)break;const r=await doc(BO+'_review',s.id);goc=((r||{}).d||{})[MA]||''}
       const D=pj(goc);if(!D)return man('Không thấy đề này','Có thể đề đã được thu lại. Mở lại từ Ngân hàng đề.',veGV);
       await new Promise((ok,hong)=>{const s=document.createElement('script');s.src=window.__LOPJS;s.onload=ok;s.onerror=hong;document.head.append(s)});
-      const tu=EXS(D).filter(e=>e.type==='nghe').flatMap(e=>e.items.map(i=>i.w));if(tu.length&&!window.GIONG&&window.__GOCD){const s=document.createElement('script');s.src=window.__GOCD+'giong-bai.js';s.onload=()=>{window.__TUB=window.__GOCD;if(window.GIONG)GIONG.pre(tu)};document.head.append(s)}
+      const tu=EXS(D).filter(e=>e.type==='nghe').flatMap(e=>e.items.map(i=>i.w));if(!window.GIONG&&window.__GOCD){const s=document.createElement('script');s.src=window.__GOCD+'giong-bai.js';s.onload=()=>{window.__TUB=window.__GOCD;if(window.GIONG)GIONG.pre(tu)};document.head.append(s)}
       const st=document.querySelector('style[data-rieng]');if(st)st.remove();const U=window.__HWLESSON=BO+'~'+MA;window.__LOP_DAY();window.__DAYDE(D,{F,db,MA,BO,U,g,goc,hs,lop:c,code:LOPD,nhap,MOI,ve:VE||'about:blank',tok:()=>auth.currentUser.getIdToken(),kit:window.__LOP_KIT,tu:window.__LOP_TU});
       F.onSnapshot(F.doc(db,'hw_board','c_'+LOPD),s=>{if(s.exists())Object.assign(c,s.data())},()=>{})}
     catch(e){console.error(e);if($1('#main'))man('Chưa mở được đề','Kiểm tra mạng rồi tải lại trang.')}})}
